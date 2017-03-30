@@ -1,0 +1,132 @@
+# AirtableApiResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public abstract class AirtableApiResponse
+
+The AirtableApiResponseexposes the following members.
+
+## Constructors
+'protected' because AirtableApiResponse is an abstract class
+
+| Name | Description |
+| --- | --- |
+| AirtableApiResponse() | initializes the members of the base class when a derived class is instantiated. |
+| AirtableApiResponse(AirtableApiException) | initializes the members of the base class when a derived class is instantiated. |
+
+## Properties
+| Name | Description |
+| --- | --- |
+| Success| gets the result of the operation |
+| AirtableApiError| gets the exception caught, if any, in the operation |
+
+--------------------------
+
+# AirtableListRecordsResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableListRecordsResponse: AirtableApiResponse
+
+The AirtableListRecordsResponse type exposes the following members.
+
+## Constructor
+
+| Name | Description |
+| --- | --- |
+| AirtableListRecordsResponse (AirtableApiException) | Initializes an instance of AirtableListRecordsResponse |
+| AirtableListRecordsResponse (AirtableRecordList) | Initializes an instance of AirtableListRecordsResponse |
+
+## Properties
+| Name | Description |
+| --- | --- |
+| Records | gets the record list |
+| Offset| gets the offset for the next page of the record list |
+
+----------------------
+
+# AirtableRetrieveRecordResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableRetrieveRecordResponse : AirtableApiResponse
+
+The AirtableRetrieveRecordResponse type exposes the following members.
+
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| AirtableRetrieveRecordResponse (AirtableApiException) | Initializes an instance of AirtableRetrieveRecordResponse |
+| AirtableRetrieveRecordResponse (AirtableRecord) | Initializes an instance of AirtableRetrieveRecordResponse |
+
+## Properties
+| Name | Description |
+| --- | --- |
+| Record | gets the record retrieved |
+
+----------------------
+
+# AirtableCreateUpdateReplaceRecordResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableCreateUpdateReplaceRecordResponse : AirtableApiResponse
+
+The AirtableCreateUpdateReplaceRecordResponse type exposes the following members.
+
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| AirtableCreateUpdateReplaceRecordResponse (AirtableApiException) | Initializes an instance of AirtableCreateUpdateReplaceRecordResponse |
+| AirtableCreateUpdateReplaceRecordResponse (AirtableRecord) | Initializes an instance of AirtableCreateUpdateReplaceRecordResponse |
+
+## Properties
+| Name | Description |
+| --- | --- |
+| Record | gets the record created, updated, or replaced in the operation |
+
+---------------
+# AirtableDeleteRecordResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableDeleteRecordResponse : AirtableApiResponse
+
+The AirtableDeleteRecordResponse type exposes the following members.
+
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| AirtableDeleteRecordResponse (AirtableApiException) | Initializes an instance of AirtableDeleteRecordResponse |
+| AirtableCreateUpdateReplaceRecordResponse (bool, string) | Initializes an instance of AirtableDeleteRecordResponse  |
+
+## Properties
+| Name | Description |
+| --- | --- |
+| Deleted | gets the status of the record |
+| Id | ID of the supposed deleted record |
+
+
+
+
+
+
+
