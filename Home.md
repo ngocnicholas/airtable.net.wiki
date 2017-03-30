@@ -1,1 +1,3 @@
-Welcome to the Airtable.net wiki!
+** Welcome to Airtable.net wiki!**
+
+Please use the sidebar to navigate in the wiki documentation.
