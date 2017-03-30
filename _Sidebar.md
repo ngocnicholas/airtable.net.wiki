@@ -1,4 +1,4 @@
-1. [AirtableBase](https://github.com/ngocnicholas/airtable.net/wiki/Home)
+1. [AirtableBase](https://github.com/ngocnicholas/airtable.net/wiki/Documentation)
 2. [AirtableRecordList](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecordList)
     1. [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
         1. [AirtableAttachment](https://github.com/ngocnicholas/airtable.net/wiki/AirtableAttachment)
