@@ -1,5 +1,3 @@
-**Welcome to the Airtable.net wiki!**
-
 AirtableApiClient.dll Dynamic Link Library is the C# interface of Airtable API client.
 
 It provides the namespace AritableApiClient which make available many classes to the users. The AirtableBase class is by far the most important class of AirtableApiClient.
