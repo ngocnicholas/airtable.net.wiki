@@ -1,5 +1,5 @@
-1. [AirtableBase](https://github.com/ngocnicholas/AirtableAPIClientWiki/wiki/Home)
-2. [AirtableRecordList](https://github.com/ngocnicholas/AirtableAPIClientWiki/wiki/AirtableRecordList)
+1. [AirtableBase](https://github.com/ngocnicholas/Airtable.net/wiki/Home)
+2. [AirtableRecordList](https://github.com/ngocnicholas/Airtable.net/wiki/AirtableRecordList)
     1. [AirtableRecord](https://github.com/ngocnicholas/AirtableAPIClientWiki/wiki/AirtableRecord)
         1. [AirtableAttachment](https://github.com/ngocnicholas/AirtableAPIClientWiki/wiki/AirtableAttachment)
             1. [Thumbnails](https://github.com/ngocnicholas/AirtableAPIClientWiki/wiki/Thumbnails)
