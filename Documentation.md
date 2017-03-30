@@ -1,4 +1,4 @@
-**Welcome to the AirtableApiClient wiki!**
+**Welcome to the Airtable.net wiki!**
 
 AirtableApiClient.dll Dynamic Link Library is the C# interface of Airtable API client.
 
