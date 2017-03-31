@@ -24,5 +24,5 @@ Default constructor
 
 | Name | Description |
 | ---- | --- |
-| GetField(string) | Gets a dictionary of <name, value> pair representing the fields of the record. |
+| GetField(string) | Gets a dictionary of <name, value> pairs representing the fields of the record. |
 | GetAttachmentField(string) | Gets a list of AirtableAttachment(s) of the field with a specific field name. |
