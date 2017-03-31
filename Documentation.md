@@ -98,73 +98,67 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
-```
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
 
 ```
-        readonly string baseId = YOUR_BASE_ID;
-        readonly string appKey = YOUR_APP_KEY;  
+----------------------
 
-        string offset = null;
-        string errorMessage = null;
-        var records = new List<AirtableRecord>();
+```
 
-        try
-        {
-           using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
-           {
-               //
-               // Only use a 'do while' loop if you want to get multiple pages
-               // of records.
-               //
+    string offset = null;
+    string errorMessage = null;
+    var records = new List<AirtableRecord>();
 
-               do
-               {
-                   Task<AirtableListRecordsResponse> task = airtableBase.ListRecords(
-                       YOUR_TABLE_NAME, 
-                       offset, 
-                       fieldsArray, 
-                       filterByFormula, 
-                       maxRecords, 
-                       pageSize, 
-                       sort, 
-                       view);
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+ 
+       // Only use a 'do while' loop if you want to get multiple pages
+       // of records.
+       //
 
-                    AirtableListRecordsResponse response = await task;
+       do
+       {
+            Task<AirtableListRecordsResponse> task = airtableBase.ListRecords(
+                   YOUR_TABLE_NAME, 
+                   offset, 
+                   fieldsArray, 
+                   filterByFormula, 
+                   maxRecords, 
+                   pageSize, 
+                   sort, 
+                   view);
 
-                    if (response.Success)
-                    {
-                        records.AddRange(response.Records.ToList());
-                        offset = response.Offset;
-                    }
-                    else if (response.AirtableApiError is AirtableApiException)
-                    {
-                        errorMessage = response.AirtableApiError.ErrorMessage;
-                        break;
-                    }
-                    else
-                    {
-                        errorMessage = "Unknown error";
-                        break;
-                    }
-                } while (offset != null);
+            AirtableListRecordsResponse response = await task;
+
+            if (response.Success)
+            {
+                records.AddRange(response.Records.ToList());
+                offset = response.Offset;
             }
-        }
-
-        catch (Exception e)
-        {
-            errorMessage = e.Message;
-        }
-
-        if (!string.IsNullOrEmpty(errorMessage))
-        {
-            // Error reporting
-        }
-        else
-        {
-            // Do something with the retrieved 'records' and the 'offset'
-            // for the next page of the record list.
-        } 
+            else if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                break;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+                break;
+            }
+        } while (offset != null);
     }
+
+    if (!string.IsNullOrEmpty(errorMessage))
+    {
+        // Error reporting
+    }
+    else
+    {
+        // Do something with the retrieved 'records' and the 'offset'
+        // for the next page of the record list.
+    } 
 
 ```
 ------------------------------------
@@ -209,36 +203,40 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 
-        readonly string baseId = YOUR_BASE_ID;
-        readonly string appKey = YOUR_APP_KEY;  
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
 
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+```
+---------------------    
+```    
+
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+        Task<AirtableRetrieveRecordResponse> task = airtableBase.RetrieveRecord(YOR_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
+        var response = await task;
+        if (!response.Success)
         {
-            Task<AirtableRetrieveRecordResponse> task = airtableBase.RetrieveRecord(YOR_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
-            var response = await task;
-            if (!response.Success)
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
             {
-                string errorMessage = null;
-                if (response.AirtableApiError is AirtableApiException)
-                {
-                    errorMessage = response.AirtableApiError.ErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-                // Report errorMessage
+                errorMessage = response.AirtableApiError.ErrorMessage;
             }
             else
             {
-                var record = response.Record;
-                // Do something with your retrieved record.
-                // Such as getting the attachmentList of the record if you
-                // know the Attachment field name
-                var attachmentList = response.Record.GetAttachmentField(YOUR_ATTACHMENT_FIELD_NAME);
-
+                errorMessage = "Unknown error";
             }
+            // Report errorMessage
         }
+        else
+        {
+            var record = response.Record;
+            // Do something with your retrieved record.
+            // Such as getting the attachmentList of the record if you
+            // know the Attachment field name
+            var attachmentList = response.Record.GetAttachmentField(YOUR_ATTACHMENT_FIELD_NAME);
+
+        }
+    }   
 
 ```
 ---------------------------
@@ -286,44 +284,47 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 
-        readonly string baseId = YOUR_BASE_ID;
-        readonly string appKey = YOUR_APP_KEY;  
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;  
+```
+-----------------------------------
+```
 
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+        // Create Attachments list
+        var attachmentList = new List<AirtableAttachment>();
+        attachmentList.Add(new AirtableAttachment { Url = "https://upload.wikimedia.org/wikipedia/en/d/d1/Picasso_three_musicians_moma_2006.jpg" });
+
+        var fields = new Fields();
+        fields.AddField("Name", "Pablo Picasso");
+        fields.AddField("Bio", "Spanish expatriate Pablo Picasso was one of the greatest and most influential artists of the 20th century, as well as the co-creator of Cubism.");
+
+        fields.AddField("Attachments", attachmentList);
+        fields.AddField("On Display?", false);
+
+        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.CreateRecord(tableName, fields, true);
+        var response = await task;
+
+        if (!response.Success)
         {
-            // Create Attachments list
-            var attachmentList = new List<AirtableAttachment>();
-            attachmentList.Add(new AirtableAttachment { Url = "https://upload.wikimedia.org/wikipedia/en/d/d1/Picasso_three_musicians_moma_2006.jpg" });
-
-            var fields = new Fields();
-            fields.AddField("Name", "Pablo Picasso");
-            fields.AddField("Bio", "Spanish expatriate Pablo Picasso was one of the greatest and most influential artists of the 20th century, as well as the co-creator of Cubism.");
-    
-            fields.AddField("Attachments", attachmentList);
-            fields.AddField("On Display?", false);
-
-            Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.CreateRecord(tableName, fields, true);
-            var response = await task;
-
-            if (!response.Success)
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
             {
-                string errorMessage = null;
-                if (response.AirtableApiError is AirtableApiException)
-                {
-                    errorMessage = response.AirtableApiError.ErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-                // Report errorMessage
+                errorMessage = response.AirtableApiError.ErrorMessage;
             }
             else
             {
-                var record = response.Record;
-                // Do something with your created record.
+                errorMessage = "Unknown error";
             }
+            // Report errorMessage
         }
+        else
+        {
+            var record = response.Record;
+            // Do something with your created record.
+        }
+    }
 
 ```
 ---------------------
@@ -376,37 +377,41 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 
-        readonly string baseId = YOUR_BASE_ID;
-        readonly string appKey = YOUR_APP_KEY;  
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
 
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+```
+------------------------------
+```  
+
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+        var fields = new Fields();
+        fields.AddField("Name", "Pablo Picasso Updated");
+        fields.AddField("On Display?", true);
+
+        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.UpdateRecord(tableName, fields, ID_OF_RECORD_TO_UPDATE);
+        var response = await task;
+
+        if (!response.Success)
         {
-            var fields = new Fields();
-            fields.AddField("Name", "Pablo Picasso Updated");
-            fields.AddField("On Display?", true);
-
-            Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.UpdateRecord(tableName, fields, ID_OF_RECORD_TO_UPDATE);
-            var response = await task;
-
-            if (!response.Success)
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
             {
-                string errorMessage = null;
-                if (response.AirtableApiError is AirtableApiException)
-                {
-                    errorMessage = response.AirtableApiError.ErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-                // Report errorMessage
+                errorMessage = response.AirtableApiError.ErrorMessage;
             }
             else
             {
-                var record = response.Record;
-                // Do something with your updated record.
+                errorMessage = "Unknown error";
             }
+            // Report errorMessage
         }
+        else
+        {
+            var record = response.Record;
+            // Do something with your updated record.
+        }
+    }
 
 ```
 ------------------
@@ -459,43 +464,47 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 
-        readonly string baseId = YOUR_BASE_ID;
-        readonly string appKey = YOUR_APP_KEY;  
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY; 
 
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+```
+-----------------------------
+``` 
+
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+        var fields = new Fields();
+        fields.AddField("Name", "Pablo Picasso Replaced");
+        fields.AddField("On Display?", true);
+        var attachment1 = new AirtableAttachment { Url = "https://upload.wikimedia.org/wikipedia/en/d/d1/Picasso_three_musicians_moma_2006.jpg" };
+        var attachment2 = new AirtableAttachment { Url = "https://upload.wikimedia.org/wikipedia/en/thumb/6/6a/Pablo_Picasso%2C_1921%2C_Nous_autres_musiciens_%28Three_Musicians%29%2C_oil_on_canvas%2C_204.5_x_188.3_cm%2C_Philadelphia_Museum_of_Art.jpg/800px-Pablo_Picasso%2C_1921%2C_Nous_autres_musiciens_%28Three_Musicians%29%2C_oil_on_canvas%2C_204.5_x_188.3_cm%2C_Philadelphia_Museum_of_Art.jpg" };
+        var attachmentList = new List<AirtableAttachment>();
+        attachmentList.Add(attachment1);
+        attachmentList.Add(attachment1);
+        fields.AddField("Attachments", attachmentList);
+
+        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.ReplaceRecord(tableName, fields, ID_OF_RECORD_TO_BE_REPLACED);
+        var response = await task;
+
+        if (!response.Success)
         {
-            var fields = new Fields();
-            fields.AddField("Name", "Pablo Picasso Replaced");
-            fields.AddField("On Display?", true);
-            var attachment1 = new AirtableAttachment { Url = "https://upload.wikimedia.org/wikipedia/en/d/d1/Picasso_three_musicians_moma_2006.jpg" };
-            var attachment2 = new AirtableAttachment { Url = "https://upload.wikimedia.org/wikipedia/en/thumb/6/6a/Pablo_Picasso%2C_1921%2C_Nous_autres_musiciens_%28Three_Musicians%29%2C_oil_on_canvas%2C_204.5_x_188.3_cm%2C_Philadelphia_Museum_of_Art.jpg/800px-Pablo_Picasso%2C_1921%2C_Nous_autres_musiciens_%28Three_Musicians%29%2C_oil_on_canvas%2C_204.5_x_188.3_cm%2C_Philadelphia_Museum_of_Art.jpg" };
-            var attachmentList = new List<AirtableAttachment>();
-            attachmentList.Add(attachment1);
-            attachmentList.Add(attachment1);
-            fields.AddField("Attachments", attachmentList);
-
-            Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.ReplaceRecord(tableName, fields, ID_OF_RECORD_TO_BE_REPLACED);
-            var response = await task;
-
-            if (!response.Success)
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
             {
-                string errorMessage = null;
-                if (response.AirtableApiError is AirtableApiException)
-                {
-                    errorMessage = response.AirtableApiError.ErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-                // Report errorMessage
+                errorMessage = response.AirtableApiError.ErrorMessage;
             }
             else
             {
-                var record = response.Record;
-                // Do something with your replaced record.
+                errorMessage = "Unknown error";
             }
+            // Report errorMessage
         }
+        else
+        {
+            var record = response.Record;
+            // Do something with your replaced record.
+        }
+    }
 
 ```
 --------------
@@ -539,29 +548,36 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 
-        readonly string baseId = YOUR_BASE_ID;
-        readonly string appKey = YOUR_APP_KEY;  
-
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
-        {
-            Task<AirtableDeleteRecordResponse> task = airtableBase.DeleteRecord(YOUR_TABLE_NAME, ID_OF_RECORD_TO_DELETE);
-            var response = await task;
-            if (!response.Success)
-            {
-                string errorMessage = null;
-                if (response.AirtableApiError is AirtableApiException)
-                {
-                    errorMessage = response.AirtableApiError.ErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-                // Report errorMessage
-            }
-        }
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;  
 
 ```
+
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+        Task<AirtableDeleteRecordResponse> task = airtableBase.DeleteRecord(YOUR_TABLE_NAME, ID_OF_RECORD_TO_DELETE);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+            }
+            // Report errorMessage
+        }
+    }
+
+```
+
 ------------------
 
 # Dispose Method
