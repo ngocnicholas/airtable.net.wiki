@@ -17,4 +17,4 @@ Default constructor
 | Filename | Gets and sets filename, e.g. "foo.jpg" |
 | Size | Gets and sets the file size in bytes |
 | Type | Gets and sets the file type, e.g. "image/jpeg" |
-| Thumbnails | Gets and sets the large and small thumbnails of the attachment |
+| Thumbnails | Gets and sets the large and small [thumbnails](Thumbnails) of the attachment |
