@@ -17,5 +17,5 @@ Default constructor
 | Name | Description |
 | --- | --- |
 | Offset | Gets the offset of record, if non-null, for the next page of the record lists. |
-| Records | Gets the an array of Airtable records. |
+| Records | Gets the an array of [Airtable records](AirtableRecord)|
 | GetAttachmentField(string) | Gets a list of AirtableAttachment(s) of the field with a specific field name. |
