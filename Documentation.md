@@ -37,7 +37,7 @@ The AirtableBase type exposes the following members.
 -----------------------------
 
 # ListRecords Method
-Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<Sort>, string)
+Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string)
 
 Get a list of records in a specific table. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -68,28 +68,46 @@ Get a list of records in a specific table. Start the listing at a specific offse
     offset into the table where the record listing starts
 
 ### fields
-    Type: Fields
+    Type: Inumerable<string>
+    Only data for fields whose names are in this list will be included in the records. If you don't need every field, 
+    you can use this parameter to reduce the amount of data transferred.
 
 ### filterByFormula
     Type: string
+    A formula used to filter records. The formula will be evaluated for each record, and if the result is not 0, false, 
+    "", NaN, [], or #Error! the record will be included in the response.
 
 ### maxRecords
     Type: int
+    The maximum total number of records that will be returned.
 
 ### pageSize
     Type int
+    The number of records returned in each request. Must be less than or equal to 100. Default is 100.
 
 ### sort
     Type: Sort
+    A list of Sort objects that specifies how the records will be ordered. Each Sort object must have a field key 
+    specifying the name of the field to sort on, and an optional direction key that is either Direction.Asc or 
+    Direction.Desc. The default direction is Direction.Asc.
 
 ### view
     Type: string
+    The name or ID of a view in the Artists table. If set, only the records in that view will be returned. 
+    The records will be sorted according to the order of the view.
 
-### Return Value
+##  Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response including content is read.
+
+Returned records do not include any fields with "empty" values, e.g. "", [], or false.
+
+## Pagination
+The server returns one page of records at a time. Each page will contain pageSize records, which is 100 by default.
+
+If there are more records, the response will contain an offset. To fetch the next page of records, include offset in the next request's parameters
 
 ## Example
 ```
@@ -113,13 +131,15 @@ readonly string appKey = YOUR_APP_KEY;
 
     using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
     {
+        //
+        / Use 'offset' and 'pageSize' to specify the records that you want
+        // to retrieve.
+        // Only use a 'do while' loop if you want to get multiple pages
+        // of records.
+        //
  
-       // Only use a 'do while' loop if you want to get multiple pages
-       // of records.
-       //
-
-       do
-       {
+        do
+        {
             Task<AirtableListRecordsResponse> task = airtableBase.ListRecords(
                    YOUR_TABLE_NAME, 
                    offset, 
@@ -189,11 +209,13 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
     Type: string
     ID of the record to be retrieved.
 
-### Return Value
+## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response including content is read.
+Any "empty" fields (e.g. "", [], or false) in the record will not be returned.
+In attachment objects included in the retrieved record (Attachments), only id, url, and filename are always returned. Other attachment properties may not be included.
 
 ## Example
 ```
@@ -242,9 +264,10 @@ readonly string appKey = YOUR_APP_KEY;
 ---------------------------
 
 # CreateRecord Method
-AirtableBase.CreateRecord(string, Fields, bool)
+AirtableBase.CreateRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), bool)
 
-Create a record in a specific table using provided information  as an asynchronous operation.
+Create a record in a specific table using provided information as an asynchronous operation.
+To create new attachments in an attachment field, set the field value to an array of attachment objects. When creating an attachment, url is required, and filename is optional. Airtable will download the file at the given url and keep its own copy of it. All other attachment object properties will be generated server-side soon afterward.
 
 **Namespace:** AirtableApiClient
 
@@ -255,7 +278,7 @@ Create a record in a specific table using provided information  as an asynchrono
         public async Task<AirtableCreateUpdateReplaceRecordResponse> CreateRecord(
             string tableName,
             Fields fields,
-            bool typecast = true)
+            bool typecast = false)
 ```
 
 ## Parameters
@@ -264,17 +287,22 @@ Create a record in a specific table using provided information  as an asynchrono
     Name of the table where the record will be created
 
 ### fields
-    Type: Fields
-    
+    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+    parameter representing the fields in the record to be created.
+  
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Default to 'true'.
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to ensure data integrity, 
+    but it may be helpful for integrating with 3rd party data sources.
 
-### Return Value
+## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response including content is read.
+You can include all, some, or none of the field values. Returns the created record object if the call succeeded, 
+including a record ID which will uniquely identify the record within the specified table.
+
 
 ## Example
 ```
@@ -330,9 +358,12 @@ readonly string appKey = YOUR_APP_KEY;
 ---------------------
 
 # UpdateRecord Method
-AirtableBase.UpdateRecord(string, Fields, string, bool)
+AirtableBase.UpdateRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
 
-Update a record in a specific table using provided information as an asynchronous operation.
+Update some (but not all) fields of a record in a specific table using provided information as an asynchronous operation.
+Any fields that are not included will not be updated.
+
+To add attachments to an attachment field, add new attachment objects to the existing array. Be sure to include all existing attachment objects that you wish to retain. For the new attachments being added, url is required, and filename is optional. To remove attachments, include the existing array of attachment objects, excluding any that you wish to remove.
 
 **Namespace:** AirtableApiClient
 
@@ -344,7 +375,7 @@ Update a record in a specific table using provided information as an asynchronou
             string tableName,
             Fields fields,
             string id,
-            bool typeCast = true)
+            bool typeCast = false)
 
 ```
 
@@ -354,16 +385,19 @@ Update a record in a specific table using provided information as an asynchronou
     Name of the table where the record will be updated
 
 ### fields
-    Type: Fields
+    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+    parameter representing the fields in the record to be updated.
 
 ### id
+    Type: string
     ID of the record to be updated.
     
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Default to 'true'.
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to ensure data integrity, 
+    but it may be helpful for integrating with 3rd party data sources.
 
-### Return Value
+## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
@@ -417,7 +451,7 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------
 
 # ReplaceRecord Method
-AirtableBase.ReplaceRecord(string, Fields, string, bool)
+AirtableBase.ReplaceRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
 
 Replace a record with a specific ID in a specific table using provided information as an asynchronous operation.
 
@@ -431,7 +465,7 @@ Replace a record with a specific ID in a specific table using provided informati
             string tableName,
             Fields fields,
             string id,
-            bool typeCast = true)
+            bool typeCast = false)
 
 ```
 
@@ -441,16 +475,19 @@ Replace a record with a specific ID in a specific table using provided informati
     Name of the table where the record will be replaced with information provided by caller.
 
 ### fields
-    Type: Fields
+    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+    parameter representing the fields in the record to be replaced. Any fields that are not included will be cleared.
 
 ### id
+    Typw: string
     ID of the record to be replaced.
     
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Default to 'true'.
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to ensure data integrity, 
+    but it may be helpful for integrating with 3rd party data sources.
 
-### Return Value
+## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
@@ -532,9 +569,10 @@ Delete a record with a specific ID in a specific table as an asynchronous operat
     Name of the table where the record will be deleted
 
 ### id
+    Type: string
     ID of the record to be deleted.
 
-### Return Value
+## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
