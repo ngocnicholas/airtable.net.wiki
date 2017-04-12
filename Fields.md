@@ -1,13 +1,13 @@
-# Field Class
+# Fields Class
 
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class Field
+public class Fields
 
-The Field type exposes the following members.
+The Fields type exposes the following members.
 
 ## Constructors
 Default constructor
