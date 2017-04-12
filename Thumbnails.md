@@ -12,5 +12,5 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Small | Gets the small thumbnail of the attachment. |
-| Large | Gets the large thumbnail of the attachment. | 
+| Small | Gets the small [thumbnail](Thumbnail) of the [attachment](AirtableAttachment). |
+| Large | Gets the large [thumbnail](Thumbnail) of the [attachment](AirtableAttachment) | 
