@@ -4,7 +4,7 @@
         1. [AirtableAttachment](https://github.com/ngocnicholas/airtable.net/wiki/AirtableAttachment)
             1. [Thumbnails](https://github.com/ngocnicholas/airtable.net/wiki/Thumbnails)
                1. [Thumbnail](https://github.com/ngocnicholas/airtable.net/wiki/Thumbnail)
-        2. [Field](https://github.com/ngocnicholas/airtable.net/wiki/Field)
+        2. [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
             1. [Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)
                 1. [SortDirection](https://github.com/ngocnicholas/airtable.net/wiki/SortDirection)
 3. [AirtableApiException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableApiException)
