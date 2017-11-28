@@ -1,6 +1,6 @@
 # AirtableUnrecognizedException Class
 
-This error has a HTTP status code returned by Airtable then the request was unrecognized.
+This error has a HTTP status code returned by Airtable when the request was unrecognized.
 
 **Namespace:** AirtableApiClient
 
