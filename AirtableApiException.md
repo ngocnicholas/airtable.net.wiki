@@ -174,7 +174,7 @@ The AirtableRequestEntityTooLargeException exposes the following members.
 
 # AirtableInvalidRequestException Class
 
-Error returned when the request data is invalid. This includes most of the base-specific validations. You will receive a detailed error message and code pointing to the exact issue.
+Error returned when the request data is invalid. This includes most of the base-specific validations. The DetailedErrorMessage property contains the detailed error message string.
 
 **Namespace:** AirtableApiClient
 
@@ -191,3 +191,10 @@ The AirtableInvalidRequestException exposes the following members.
 | --- | --- |
 | AirtableInvalidRequestException() | Initializes an instance of AirtableInvalidRequestException. |
 
+
+## Properties  
+  
+  
+| Name | Description |
+| --- | --- |
+| DetailedErrorMessage | gets the detailed error message of the exception. |  
