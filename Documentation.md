@@ -24,8 +24,8 @@ The AirtableBase type exposes the following members.
 ## Properties
 | Name | Description |
 | --- | --- |
-| [ShouldNotRetryIfRateLimited ] | Gets or sets a value which indicates whether retries should not be allowed if the user has sent too many requests in a given amount of time. This value is set to 'false' by default meaning retries are allowed. |
-| [RetryDelayMillisecondsIfRateLimited ] | Gets or sets the initial number of milliseconds to wait before sending the same request again if the previous request resulted in a HttpStatusCode 429 for Too Many Requests. 
+| ShouldNotRetryIfRateLimited | Gets or sets a value which indicates whether retries should not be allowed if the user has sent too many requests in a given amount of time. This value is set to 'false' by default meaning retries are allowed. |
+| RetryDelayMillisecondsIfRateLimited | Gets or sets the initial number of milliseconds to wait before sending the same request again if the previous request resulted in a HttpStatusCode 429 for Too Many Requests. 
 ## Methods
 | Name | Description |
 | --- | --- |
