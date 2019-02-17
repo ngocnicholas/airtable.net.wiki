@@ -19,12 +19,17 @@ The AirtableBase type exposes the following members.
 
 | Name | Description |
 | --- | --- |
-| public AirtableBase(string, baseId) | initializes a new instance of AirtableBase with a specific API key and a specific Base ID |
+| public AirtableBase(string, string) | initializes a new instance of AirtableBase with a specific API key and a specific Base ID |
 
+## Properties
+| Name | Description |
+| --- | --- |
+| ShouldNotRetryIfRateLimited | Gets or sets a value which indicates whether retries should not be allowed if the user has sent too many requests in a given amount of time. This value is set to 'false' by default meaning retries are allowed. |
+| RetryDelayMillisecondsIfRateLimited | Gets or sets the initial number of milliseconds to wait before sending the same request again if the previous request resulted in a HttpStatusCode 429 for Too Many Requests. 
 ## Methods
 | Name | Description |
 | --- | --- |
-| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string) ](#listrecords-method) | Get a list pf records in a specific table as an asynchronous operation. |
+| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
 | [RetrieveRecord(string, string)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
