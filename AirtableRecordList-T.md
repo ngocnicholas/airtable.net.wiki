@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class AirtableRecordList<T>
+public class AirtableRecordList-T-
 
 The AirtableRecordList<T> type exposes the following members.
 
