@@ -1,1 +1,0 @@
-ListRecordResponse`<T>`
