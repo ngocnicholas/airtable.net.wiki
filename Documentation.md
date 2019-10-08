@@ -275,7 +275,7 @@ which is 100 by default.
 If there are more records, the response will contain an offset. To fetch the next page of 
 records, include offset in the next request's parameters
 
-## Example of ListRecords<T> assumes that
+## Example of ListRecords`<T>` assumes that
 ```
         The class Artist is used to encapsulate all fields of a record of the 'Artists'
         table. In this process we need to make sure that all Airtable field names are
