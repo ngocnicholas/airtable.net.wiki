@@ -35,8 +35,8 @@ The AirtableBase type exposes the following members.
 | [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
 | [CreateMultipleRecords(string, Fields[], bool)](#CreateMultipleRecords-method) | Create multiple records in a specific table using information provided by caller in a single asynchronous operation. |
-| [UpdateMultipleRecords(string, IdFields[], bool)(#[UpdateMultipleRecords-method) | Update multiple records in a specific table using information provided by caller in a single asynchronous operations. |
-| [ReplaceMultipleRecords(string, IdFields[], bool)(#[ReplaceMultipleRecords-method) | Replace multiple records in a specifiec table using information provided by caller in a single asynchronous operation. |
+| [UpdateMultipleRecords(string, IdFields[], bool)](#[UpdateMultipleRecords-method) | Update multiple records in a specific table using information provided by caller in a single asynchronous operations. |
+| [ReplaceMultipleRecords(string, IdFields[], bool)](#[ReplaceMultipleRecords-method) | Replace multiple records in a specifiec table using information provided by caller in a single asynchronous operation. |
 | [DeleteRecord(string, string)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
