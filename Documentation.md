@@ -788,7 +788,6 @@ All other attachment object properties will be generated server-side soon afterw
             Fields[] fields,
             bool typecast = false)
 ```
-
 ## Parameters
 ### tableName
     Type: string   
@@ -815,6 +814,19 @@ Each record in the list has a record ID which will uniquely identify the record 
 
 ##Example
 ```
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY; 
+
+```
+------------------
+```
+
         using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
         {
             Fields[] fields = new Fields[2];
