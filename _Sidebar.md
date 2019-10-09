@@ -20,7 +20,7 @@
     8. [AirtableInvalidRequestException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableInvalidRequestException)
 5. [AirtableApiResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableApiResponse)
     1. [AirtableListRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse)
-    2. [AirtableListRecordsResponse`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse<T>)
+    2. [AirtableListRecordsResponse`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse<T>)(https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse<T>)
     2. [AirtableRetrieveRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRetrieveRecordResponse)
     3. [AirtableCreateUpdateReplaceRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceRecordResponse)
     4. [AirtableCreateUpdateReplaceMultipleRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceMultipleRecordsResponse)
