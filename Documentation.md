@@ -767,7 +767,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ---------------
-#CreateMultipleRecords Method
+#CreateMultipleRecords Method  
 AirtableBase.CreateMultipleRecords(string, Fields[], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
@@ -864,7 +864,7 @@ readonly string appKey = YOUR_APP_KEY;
 ```
 --------------
 
-#UpdateMultipleRecords Method
+#UpdateMultipleRecords Method  
 AirtableBase.UpdateMultipleRecords(string, IdFields[], bool)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
@@ -962,7 +962,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ------------------------------
 
-#ReplaceMultipleRecords Method
+#ReplaceMultipleRecords Method  
 AirtableBase.ReplaceMultipleRecords(string, IdFields[], bool)
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
