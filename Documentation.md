@@ -200,8 +200,7 @@ readonly string appKey = YOUR_APP_KEY;
 # ListRecords`<T>` Method
 Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string)
 
-Get a list of record<T> in a specific table as an asynchronous operation. The fields of each record are deserialized to type <T>.
-Get a list of records in a specific table. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
+Get a list of record<T> in a specific table as an asynchronous operation. The fields of each record are deserialized to type <T>. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
 **Namespace:** AirtableApiClient
 
@@ -879,7 +878,7 @@ attachment objects, excluding any that you wish to remove.
 ## Parameters
 ### tableName
     Type: string   
-    Name of the table where the record will be updated
+    Name of the table where the record(s) will be updated
 
 ### fields
     Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
@@ -971,7 +970,7 @@ Replace one or more records in a specific table using provided information in a 
 ## Parameters
 ### tableName
     Type: string   
-    Name of the table where the record will be updated
+    Name of the table where the record(s) will be replaced
 
 ### fields
     Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
