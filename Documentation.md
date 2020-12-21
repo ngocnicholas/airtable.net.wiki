@@ -278,8 +278,9 @@ records, include offset in the next request's parameters
 
 ## Example of ListRecords`<T>` assumes that
 ```
-        The class Artist is used to encapsulate all fields of a record of the 'Artists'
-        table. In this process we need to make sure that all Airtable field names are
+        The class Artist is used to encapsulate all fields of each record of the 
+        Artists table to be used in this example. 
+        In this process we need to make sure that all Airtable field names are
         valid C# field names by making use of the [JsonProperty("AirtableFieldName"] 
         annotation; see JsonProperty("On Display?")] below as an example.
 
@@ -474,6 +475,126 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ---------------------------
+# RetrieveRecord`<T>` Method
+Airtable.RetrieveRecord,T>(string, string)
+
+Retrieve a record with a specific ID from a specific table as an asynchronous operation.
+The fields of the retrieved record are deserialized in type `<T>`.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableRetrieveRecordResponse`<T>`> RetrieveRecord`<T>`(
+            string tableName,
+            string id)
+
+```
+
+## Parameters
+### tableName
+    Type: string   
+    Name of the table of which the record to be retrieved from
+
+### id
+    Type: string
+    ID of the record to be retrieved.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response 
+including content is read.
+Any "empty" fields (e.g. "", [], or false) in the record will not be returned.
+In attachment objects included in the retrieved record (Attachments), only id, url, and filename
+are always returned. Other attachment properties may not be included.
+
+## Example of RetrieveRecord`<T>` assumes that
+```
+        The class Artist is used to encapsulate all fields of each record of the 'Artists'
+        table. In this process we need to make sure that all Airtable field names are
+        valid C# field names by making use of the [JsonProperty("AirtableFieldName"] 
+        annotation; see JsonProperty("On Display?")] below as an example.
+
+        public class Artist
+        {
+            public string Name { get; set; }
+            public List<AirtableAttachment> Attachments { get; set; }
+            public string Bio { get; set; }
+
+            [JsonProperty("On Display?")]
+            public bool OnDisplay { get; set; }
+
+            public List<string> Collection { get; set; }
+            public List<string> Genre { get; set; }
+        }
+
+```
+------------------------------------
+
+```
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
+
+```
+---------------------  
+ 
+```    
+
+    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    {
+        Task<AirtableRetrieveRecordResponse<Artist> task = airtableBase.RetrieveRecord<Artist>(YOR_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+            }
+            // Report errorMessage
+        }
+        else
+        {
+            // Do something with your retrieved record.
+            // See how to extract fields of the retrieved record as an instance of Artist in the example section below
+        }
+    }
+
+```
+----------------------------------------------------------------------
+
+```
+
+            // Assuming ID_OF_RECORD_TO_RETRIEVE is the Id string of Miya Ando then the following tests should all be true.
+            Assert.IsTrue(string.Compare(response.Record.Id, ID_OF_RECORD_TO_RETRIEVE) == 0);
+
+            // Abstract all fields of the record as an instance of Artist.
+            Artist MiyaAndo = response.RecordList.Fields;
+
+            Assert.AreEqual(MiyaAndo .Name, "MiyaAndo");
+            Assert.IsFalse(MiyaAndo .OnDisplay);
+            Assert.AreEqual(MiyaAndo .Collection.Count, 1);
+            Assert.AreEqual(MiyaAndo .Genre.Count, 2);
+            Assert.IsNotNull(MiyaAndo .Bio);
+            Assert.AreEqual(MiyaAndo .Attachments.Count, 4);
+
+
+```
+------------------------------------
 
 # CreateRecord Method
 AirtableBase.CreateRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), bool)
