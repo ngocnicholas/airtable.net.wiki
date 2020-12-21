@@ -201,7 +201,7 @@ readonly string appKey = YOUR_APP_KEY;
 # ListRecords`<T>` Method
 Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string)
 
-Get a list of record<T> in a specific table as an asynchronous operation. The fields of each record are deserialized to type <T>. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
+Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
 **Namespace:** AirtableApiClient
 
@@ -209,7 +209,7 @@ Get a list of record<T> in a specific table as an asynchronous operation. The fi
 
 ## Syntax
 ```
-        public async Task<AirtableListRecordsResponse`<T>`> ListRecords`<T>`(
+        public async Task<AirtableListRecordsResponse<T>> ListRecords<T>(
             string tableName,
             string offset = null,
             IEnumerable<string> fields = null,
@@ -332,7 +332,7 @@ readonly string appKey = YOUR_APP_KEY;
         do
         {
             Task<AirtableListRecordsResponse<Artist>> task = airtableBase.ListRecords<Artist>(
-                   YOUR_TABLE_NAME, 
+                   ARTISTS_TABLE_NAME, 
                    offset, 
                    fieldsArray, 
                    filterByFormula, 
@@ -377,17 +377,16 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 
-            // Retrieve all fields of the 1st record from an instance of Artist. 
-            // If the first Artist record in the list is Al Held then:
+        // Retrieve all fields of the 1st record from an instance of Artist. 
+        // If the first Artist record in the list is Al Held then:
+        Artist AlHeld = response.RecordList[0].Fields;
 
-            Artist AlHeld = response.RecordList[0].Fields;
-
-            Assert.AreEqual(AlHeld.Name, "Al Held");
-            Assert.IsTrue(AlHeld.OnDisplay);
-            Assert.AreEqual(AlHeld.Collection.Count, 1);
-            Assert.AreEqual(AlHeld.Genre.Count, 2);
-            Assert.IsNotNull(AlHeld.Bio);
-            Assert.AreEqual(AlHeld.Attachments.Count, 4);
+        Assert.AreEqual(AlHeld.Name, "Al Held");
+        Assert.IsTrue(AlHeld.OnDisplay);
+        Assert.AreEqual(AlHeld.Collection.Count, 1);
+        Assert.AreEqual(AlHeld.Genre.Count, 2);
+        Assert.IsNotNull(AlHeld.Bio);
+        Assert.AreEqual(AlHeld.Attachments.Count, 4);
 
 
 ```
@@ -487,7 +486,7 @@ The fields of the retrieved record are deserialized in type `<T>`.
 
 ## Syntax
 ```
-        public async Task<AirtableRetrieveRecordResponse`<T>`> RetrieveRecord`<T>`(
+        public async Task<AirtableRetrieveRecordResponse<T>> RetrieveRecord<T>(
             string tableName,
             string id)
 
@@ -552,7 +551,7 @@ readonly string appKey = YOUR_APP_KEY;
 
     using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
     {
-        Task<AirtableRetrieveRecordResponse<Artist> task = airtableBase.RetrieveRecord<Artist>(YOR_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
+        Task<AirtableRetrieveRecordResponse<Artist> task = airtableBase.RetrieveRecord<Artist>(ARTISTS_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
         var response = await task;
         if (!response.Success)
         {
@@ -583,14 +582,14 @@ readonly string appKey = YOUR_APP_KEY;
             Assert.IsTrue(string.Compare(response.Record.Id, ID_OF_RECORD_TO_RETRIEVE) == 0);
 
             // Abstract all fields of the record as an instance of Artist.
-            Artist MiyaAndo = response.RecordList.Fields;
+            Artist MiyaAndo = response.Record.Fields;
 
-            Assert.AreEqual(MiyaAndo .Name, "MiyaAndo");
-            Assert.IsFalse(MiyaAndo .OnDisplay);
-            Assert.AreEqual(MiyaAndo .Collection.Count, 1);
-            Assert.AreEqual(MiyaAndo .Genre.Count, 2);
-            Assert.IsNotNull(MiyaAndo .Bio);
-            Assert.AreEqual(MiyaAndo .Attachments.Count, 4);
+            Assert.AreEqual(MiyaAndo.Name, "MiyaAndo");
+            Assert.IsFalse(MiyaAndo.OnDisplay);
+            Assert.AreEqual(MiyaAndo.Collection.Count, 1);
+            Assert.AreEqual(MiyaAndo.Genre.Count, 2);
+            Assert.IsNotNull(MiyaAndo.Bio);
+            Assert.AreEqual(MiyaAndo.Attachments.Count, 4);
 
 
 ```
