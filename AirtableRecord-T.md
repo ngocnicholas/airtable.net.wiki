@@ -7,7 +7,7 @@
 ## Syntax
 public class AirtableRecord`<T>` 
 
-The AirtableRecord`<T>` type exposes the following members.
+The AirtableRecord`<T>` type exposes the following members. new
 
 ## Constructors
 Default constructor
