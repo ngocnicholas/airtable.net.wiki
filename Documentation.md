@@ -513,7 +513,7 @@ are always returned. Other attachment properties may not be included.
 
 ## Example of RetrieveRecord`<T>` assumes that
 ```
-        The class Artist is used to encapsulate all fields of each record of the 'Artists'
+        The class Artist is used to encapsulate all fields of each record of the Artists
         table. In this process we need to make sure that all Airtable field names are
         valid C# field names by making use of the [JsonProperty("AirtableFieldName"] 
         annotation; see JsonProperty("On Display?")] below as an example.
