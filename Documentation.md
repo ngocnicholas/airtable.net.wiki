@@ -578,7 +578,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 
-            // Assuming ID_OF_RECORD_TO_RETRIEVE is the Id string of Miya Ando then the following tests should all be true.
+            // Assuming ID_OF_RECORD_TO_RETRIEVE is the Id string of Miya Ando then all test results should be as expected.
             Assert.IsTrue(string.Compare(response.Record.Id, ID_OF_RECORD_TO_RETRIEVE) == 0);
 
             // Abstract all fields of the record as an instance of Artist.
