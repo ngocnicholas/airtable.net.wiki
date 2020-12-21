@@ -8,7 +8,7 @@
             1. [Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)
                 1. [SortDirection](https://github.com/ngocnicholas/airtable.net/wiki/SortDirection)
 3. [AirtableRecordList`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecordList<T>)  
-        1. [AirtableRecord`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord<T>)
+        1. [AirtableRecord`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord-T)
 4. [AirtableApiException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableApiException)
     1. [AirtableUnrecognizedException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableUnrecognizedException)
     2. [AirtableBadRequestException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableBadRequestException)
