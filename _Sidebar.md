@@ -22,9 +22,10 @@
     1. [AirtableListRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse)
     2. [AirtableListRecordsResponse`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse<T>)
     2. [AirtableRetrieveRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRetrieveRecordResponse)
-    3. [AirtableCreateUpdateReplaceRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceRecordResponse)
-    4. [AirtableCreateUpdateReplaceMultipleRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceMultipleRecordsResponse)
-    5. [AirtableDeleteRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteRecordResponse)
+    3. [AirtableRetrieveRecordResponse`<T>`](https://github.com/ngocnicholas/aritable.net/wiki/AirtableRetrieveRecordResponse<T>)
+    4. [AirtableCreateUpdateReplaceRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceRecordResponse)
+    5. [AirtableCreateUpdateReplaceMultipleRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceMultipleRecordsResponse)
+    6. [AirtableDeleteRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteRecordResponse)
 
 [Airtable]: http://www.airtable.com
 
