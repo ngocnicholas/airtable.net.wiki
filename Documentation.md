@@ -977,7 +977,7 @@ readonly string appKey = YOUR_APP_KEY;
             }
             else
             {
-                AirtableRecord[] records = response.Record;
+                AirtableRecord[] records = response.Records;
                 // Do something with your created records.
             }
         }   
