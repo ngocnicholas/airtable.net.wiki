@@ -79,7 +79,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 
 ### fields
     Type: Inumerable<string>
-    Only data for fields whose names are in this list will be included in the records. If you 
+    Only data for fields whose names or ID's are in this list will be included in the records. If you 
     don't need every field, you can use this parameter to reduce the amount of data transferred.
 
 ### filterByFormula
@@ -158,7 +158,7 @@ readonly string appKey = YOUR_APP_KEY;
             Task<AirtableListRecordsResponse> task = airtableBase.ListRecords(
                    YOUR_TABLE_NAME, 
                    offset, 
-                   fieldsArray, 
+                   fields, 
                    filterByFormula, 
                    maxRecords, 
                    pageSize, 
@@ -334,7 +334,7 @@ readonly string appKey = YOUR_APP_KEY;
             Task<AirtableListRecordsResponse<Artist>> task = airtableBase.ListRecords<Artist>(
                    ARTISTS_TABLE_NAME, 
                    offset, 
-                   fieldsArray, 
+                   fields, 
                    filterByFormula, 
                    maxRecords, 
                    pageSize, 
