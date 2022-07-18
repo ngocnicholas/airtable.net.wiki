@@ -20,7 +20,7 @@ The AirtableBase type exposes the following members.
 | Name | Description |
 | --- | --- |
 | public AirtableBase(string, string) | initializes a new instance of AirtableBase with a specific API key and a specific Base ID |
-| public AirtaableBase(string, string, DelegatingHandler) | initializes a new instance of AirtableBase with a specific API key, a specific Base ID and a customized HTTP delegating handler |
+| public AirtableBase(string, string, DelegatingHandler) | initializes a new instance of AirtableBase with a specific API key, a specific Base ID and a customized HTTP delegating handler |
 
 ## Properties
 | Name | Description |
@@ -30,8 +30,8 @@ The AirtableBase type exposes the following members.
 ## Methods
 | Name | Description |
 | --- | --- |
-| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
-| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
+| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
+| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
 | [RetrieveRecord(string, string)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
 | [RetrieveRecord`<T>`(sting, string)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. | 
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
@@ -48,7 +48,7 @@ The AirtableBase type exposes the following members.
 -----------------------------
 
 # ListRecords Method
-Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string)
+Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, boolean)
 
 Get a list of records in a specific table. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -238,7 +238,7 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------------------------
 
 # ListRecords`<T>` Method
-Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string)
+Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, boolean)
 
 Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -405,8 +405,12 @@ readonly string appKey = YOUR_APP_KEY;
                    filterByFormula, 
                    maxRecords, 
                    pageSize, 
-                   sort, 
-                   view);
+                   sort,
+                   view, 
+                   cellFormat,
+                   timeZone,
+                   userLocale,
+                   returnFieldsByFieldId);
 
             AirtableListRecordsResponse response = await task;
 
