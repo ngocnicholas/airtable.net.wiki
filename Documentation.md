@@ -1192,12 +1192,8 @@ attachment objects, excluding any that you wish to remove.
     Type: string   
     Name of the table where the record(s) will be updated
 
-### fields
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
-    parameter representing the fields in the record to be updated.
-
 ### idFields
-    Type: IdFields
+    Type: IdFields [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
@@ -1213,6 +1209,7 @@ including content is read.
 ```
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
@@ -1287,7 +1284,7 @@ attachment objects, excluding any that you wish to remove.
 
 ### records
     Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
-    parameter representing the records to be updated.
+    parameter representing the records to be updated with the new fields stored in this parameters.
   
 ### typeCast
     Type: bool
@@ -1313,8 +1310,9 @@ readonly string appKey = YOUR_APP_KEY;
 ```  
         using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
         {
-            // Do something to obtain a AirtableRecord[] records to use as an input argument 
-            // The input records represents the records to be updated.
+            // Do something to obtain a AirtableRecord[] records to use as an input argument. 
+            // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
+            // The fields of input records are the fields to be used in this update operation.
             
             Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.UpdateMultipleRecords(TABLE_NAME, records);
             var response = await task;
@@ -1416,14 +1414,20 @@ readonly string appKey = YOUR_APP_KEY;
                 if (!response.Success)
                 {
                     string errorMessage = null;
-                    if (response.AirtableApiError is AirtableApiException)
+                    else if (response.AirtableApiError is AirtableApiException)
                     {
                         errorMessage = response.AirtableApiError.ErrorMessage;
+                        if (response.AirtableApiError is AirtableInvalidRequestException)
+                        {
+                            errorMessage += "\nDetailed error message: ";
+                            errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                        }
                     }
                     else
                     {
                         errorMessage = "Unknown error";
                     }
+
                     // Report errorMessage
                 }
                 else
@@ -1491,15 +1495,10 @@ readonly string appKey = YOUR_APP_KEY;
 ```  
             using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
             {
-                IdFields[] idFields = new IdFields[2];
-                idFields[0] = new IdFields(ID_MONET_TO_REPLACE);
-                idFields[0].AddField("Name", "Claude Monet");
-                idFields[0].AddField("On Display?", true);
+                // Do something to obtain a AirtableRecord[] records containing records to replace the ones currently in the table.
+                // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
 
-                idFields[1] = new IdFields(ID_VANGOGH_TO_REPLACE);
-                idFields[1].AddField("Name", "Vincent VanGogh replaced");
-
-                Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.ReplaceMultipleRecords(TABLE_NAME, idFields);
+                Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.ReplaceMultipleRecords(TABLE_NAME, records);
                 var response = await task;
 
                 if (!response.Success)
@@ -1508,11 +1507,17 @@ readonly string appKey = YOUR_APP_KEY;
                     if (response.AirtableApiError is AirtableApiException)
                     {
                         errorMessage = response.AirtableApiError.ErrorMessage;
+                        if (response.AirtableApiError is AirtableInvalidRequestException)
+                        {
+                            errorMessage += "\nDetailed error message: ";
+                            errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                        }                        
                     }
                     else
                     {
                         errorMessage = "Unknown error";
                     }
+
                     // Report errorMessage
                 }
                 else
@@ -1521,7 +1526,8 @@ readonly string appKey = YOUR_APP_KEY;
 
                     // Do something with the replaced records
                 }
-            }```
+            }
+```
 ------------------------
 
 # DeleteRecord Method
@@ -1585,11 +1591,17 @@ readonly string appKey = YOUR_APP_KEY;
             if (response.AirtableApiError is AirtableApiException)
             {
                 errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }                        
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
             }
-            else
-            {
-                errorMessage = "Unknown error";
-            }
+
             // Report errorMessage
         }
     }
