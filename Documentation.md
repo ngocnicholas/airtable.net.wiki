@@ -1095,7 +1095,7 @@ All other attachment object properties will be generated server-side soon afterw
     Name of the table where the record will be created
 
 ### records
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
+    Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
     parameter representing the fields information of the records to be created.
   
 ### typeCast
@@ -1161,13 +1161,191 @@ readonly string appKey = YOUR_APP_KEY;
             }
         }   
 
+```
+------------------------------
+```
+# UpdateMultipleRecords Method  
+AirtableBase.UpdateMultipleRecords(string, IdFields[], bool)
 
+Update one or more records in a specific table using provided information in a single asynchronous operation.
+Any fields that are not included in the provided information will not be updated.
 
+To add attachments to an attachment field, add new attachment objects to the existing array. Be sure 
+to include all existing attachment objects that you wish to retain. For the new attachments being added, 
+url is required, and filename is optional. To remove attachments, include the existing array of 
+attachment objects, excluding any that you wish to remove.
 
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
+            string tableName,
+            IdFields[] idFields,
+            bool typeCast = false)
 ```
 
-------------------------------
+## Parameters
+### tableName
+    Type: string   
+    Name of the table where the record(s) will be updated
 
+### fields
+    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+    parameter representing the fields in the record to be updated.
+
+### idFields
+    Type: IdFields
+    An array of ID and fields of the records to be updated.
+    
+### typeCast
+    Type: bool
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
+    ensure data integrity, but it may be helpful for integrating with 3rd party data sources. 
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response 
+including content is read.
+
+## Example
+```
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using AirtableApiClient;
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
+```
+------------------------------
+```  
+        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+        {
+            IdFields[] idFields = new IdFields[2];
+            idFields[0] = new IdFields(ID_MONET_TO_UPDATE);
+            idFields[0].AddField("On Display?", true);
+            idFields[1] = new IdFields(ID_VANGOGH_TO_UPDATE);
+            idFields[1].AddField("Name", "UpdatedNameVincentVanGogh");
+            Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.UpdateMultipleRecords(TABLE_NAME, idFields);
+            var response = await task;
+            if (!response.Success)
+            {
+                string errorMessage = null; 
+                if (response.AirtableApiError is AirtableApiException)
+                {
+                    errorMessage = response.AirtableApiError.ErrorMessage;
+                    if (response.AirtableApiError is AirtableInvalidRequestException)
+                    {
+                        errorMessage += "\nDetailed error message: ";
+                        errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                    }
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+                // Report errorMessage
+            }
+            else
+            {
+                AirtableRecord[] records = response.Records;
+                // Do something with the updated records.
+            }
+        }
+```
+------------------------------
+``` 
+# UpdateMultipleRecords Method  
+AirtableBase.UpdateMultipleRecords(string, AirtableRecord[], bool)
+
+Update one or more records in a specific table using provided information in a single asynchronous operation.
+Any fields (in the input records) that are not included in the provided information will not be updated.
+
+To add attachments to an attachment field, add new attachment objects to the existing array. Be sure 
+to include all existing attachment objects that you wish to retain. For the new attachments being added, 
+url is required, and filename is optional. To remove attachments, include the existing array of 
+attachment objects, excluding any that you wish to remove.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
+            string tableName,
+            AirtableRecord[] records,
+            bool typeCast = false)
+```
+
+## Parameters
+### tableName
+    Type: string   
+    Name of the table where the record(s) will be updated
+
+### records
+    Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
+    parameter representing the records to be updated.
+  
+### typeCast
+    Type: bool
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response 
+including content is read.
+
+## Example
+```
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Linq;
+using System.Threading.Tasks;
+using AirtableApiClient;
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
+```
+------------------------------
+```  
+        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+        {
+            // Do something to obtain a AirtableRecord[] records to use as an input argument 
+            // The input records represents the records to be updated.
+            
+            Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.UpdateMultipleRecords(TABLE_NAME, records);
+            var response = await task;
+            if (!response.Success)
+            {
+                string errorMessage = null; 
+                if (response.AirtableApiError is AirtableApiException)
+                {
+                    errorMessage = response.AirtableApiError.ErrorMessage;
+                    if (response.AirtableApiError is AirtableInvalidRequestException)
+                    {
+                        errorMessage += "\nDetailed error message: ";
+                        errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                    }
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+                // Report error message
+            }
+            else
+            {
+                AirtableRecord[] records = response.Records;
+                // Do something with the updated records.
+            }
+        }
+
+```
+------------------------------
+```           
 # ReplaceMultipleRecords Method  
 AirtableBase.ReplaceMultipleRecords(string, IdFields[], bool)
 
