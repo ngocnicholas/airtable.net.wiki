@@ -26,6 +26,7 @@
     4. [AirtableCreateUpdateReplaceRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceRecordResponse)
     5. [AirtableCreateUpdateReplaceMultipleRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceMultipleRecordsResponse)
     6. [AirtableDeleteRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteRecordResponse)
+5. [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
 
 [Airtable]: http://www.airtable.com
 
