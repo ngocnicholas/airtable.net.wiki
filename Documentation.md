@@ -916,6 +916,7 @@ including content is read.
 ```
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
@@ -1013,6 +1014,7 @@ Each record in the list has a record ID which will uniquely identify the record 
 ```
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
@@ -1044,6 +1046,11 @@ readonly string appKey = YOUR_APP_KEY;
                 if (response.AirtableApiError is AirtableApiException)
                 {
                     errorMessage = response.AirtableApiError.ErrorMessage;
+                    if (response.AirtableApiError is AirtableInvalidRequestException)
+                    {
+                        errorMessage += "\nDetailed error message: ";
+                        errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                    }
                 }
                 else
                 {
@@ -1060,43 +1067,37 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 --------------
+---------------
+# CreateMultipleRecords Method  
+AirtableBase.CreateMultipleRecords(string, AirtableRecord[], bool)
 
-# UpdateMultipleRecords Method  
-AirtableBase.UpdateMultipleRecords(string, IdFields[], bool)
+Create multiple records in a specific table using provided information in a single an asynchronous operation.
+The fields information for the records to be created are provided in a AirtableRecord[]. 
+To create new attachments in an attachment field, set the field value to an array of attachment objects. 
+When creating an attachment, url is required, and filename is optional. 
+Airtable will download the file at the given url and keep its own copy of it. 
+All other attachment object properties will be generated server-side soon afterward.
 
-Update one or more records in a specific table using provided information in a single asynchronous operation.
-Any fields that are not included in the provided information will not be updated.
+**Namespace: AirtableApiClient
 
-To add attachments to an attachment field, add new attachment objects to the existing array. Be sure 
-to include all existing attachment objects that you wish to retain. For the new attachments being added, 
-url is required, and filename is optional. To remove attachments, include the existing array of 
-attachment objects, excluding any that you wish to remove.
+**Assembly: AirtableApiClient.dll
 
-**Namespace:** AirtableApiClient
-
-**Assembly:** AirtableApiClient.dll
-
-## Syntax
-```
-        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
+##Syntax
+``` 
+        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
             string tableName,
-            IdFields[] idFields,
-            bool typeCast = false)
+            AirtableRecord[] records,
+            bool typecast = false)
 ```
-
 ## Parameters
 ### tableName
     Type: string   
-    Name of the table where the record(s) will be updated
+    Name of the table where the record will be created
 
-### fields
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
-    parameter representing the fields in the record to be updated.
-
-### idFields
-    Type: IdFields
-    An array of ID and fields of the records to be updated.
-    
+### records
+    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
+    parameter representing the fields information of the records to be created.
+  
 ### typeCast
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
@@ -1108,53 +1109,61 @@ The task object representing the asynchronous operation.
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response 
 including content is read.
+You can include all, some, or none of the field values. Returns the created record list object if the call succeeded. 
+Each record in the list has a record ID which will uniquely identify the record within the specified table.
 
-## Example
+
+##Example
 ```
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY; 
 
 ```
-------------------------------
-```  
+------------------
+```
 
         using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
         {
-            IdFields[] idFields = new IdFields[2];
-            idFields[0] = new IdFields(ID_MONET_TO_UPDATE);
-            idFields[0].AddField("On Display?", true);
+            // Do something to obtain the fields information of the records to be created and store it in AirtableRecord[] records.
+            // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
 
-            idFields[1] = new IdFields(ID_VANGOGH_TO_UPDATE);
-            idFields[1].AddField("Name", "UpdatedNameVincentVanGogh");
-
-            Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.UpdateMultipleRecords(TABLE_NAME, idFields);
+            Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.CreateMultipleRecords(TABLE_NAME, records);
             var response = await task;
-
             if (!response.Success)
             {
-                string errorMessage = null; 
+                string errorMessage = null;
                 if (response.AirtableApiError is AirtableApiException)
                 {
                     errorMessage = response.AirtableApiError.ErrorMessage;
+                    if (response.AirtableApiError is AirtableInvalidRequestException)
+                    {
+                        errorMessage += "\nDetailed error message: ";
+                        errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                    }
                 }
                 else
                 {
-                    errorMessage = "Unknown error";
+                     errorMessage = "Unknown error";
                 }
                 // Report errorMessage
             }
             else
             {
                 AirtableRecord[] records = response.Records;
-                // Do something with the updated records.
+                // Do something with your created records.
             }
-        }
+        }   
+
+
+
+
 ```
 
 ------------------------------
@@ -1288,6 +1297,7 @@ including content is read.
 ```
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
