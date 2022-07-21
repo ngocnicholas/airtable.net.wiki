@@ -37,12 +37,12 @@ The AirtableBase type exposes the following members.
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
-| [CreateMultipleRecords(string, Fields[], bool)](#CreateMultipleRecords-method) | Create multiple records in a specific table using information stored in Fields[] provided by caller in a single asynchronous operation. |
-| [CreateMultipleRecords(string, AirtableRecord[], bool)](#CreateMultipleRecords-method) | Create multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
-| [UpdateMultipleRecords(string, IdFields[], bool)](#[UpdateMultipleRecords-method) | Update multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operations. |
-| [UpdateMultipleRecords(string, AirtableRecord[], bool)](#[UpdateMultipleRecords-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
-| [ReplaceMultipleRecords(string, IdFields[], bool)](#[ReplaceMultipleRecords-method) | Replace multiple records in a specifiec table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
-| [ReplaceMultipleRecords(string, AirtableRecord[], bool)](#[ReplaceMultipleRecords-method) | Replace multiple records in a specifiec table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
+| [CreateMultipleRecords(string, Fields[], bool)](#createmultiplerecords-method) | Create multiple records in a specific table using information stored in Fields[] provided by caller in a single asynchronous operation. |
+| [CreateMultipleRecords(string, AirtableRecord[], bool)](#createmultiplerecords-overload-method) | Create multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
+| [UpdateMultipleRecords(string, IdFields[], bool)](#updatemultiplerecords-method) | Update multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operations. |
+| [UpdateMultipleRecords(string, AirtableRecord[], bool)](#updatemultiplerecords-overload-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
+| [ReplaceMultipleRecords(string, IdFields[], bool)](#replacemultiplerecords-method) | Replace multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
+| [ReplaceMultipleRecords(string, AirtableRecord[], bool)](#replacemultiplerecords-overload-method) | Replace multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
 | [DeleteRecord(string, string)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
@@ -1071,7 +1071,7 @@ readonly string appKey = YOUR_APP_KEY;
 ```
 --------------
 ---------------
-# CreateMultipleRecords Method  
+# CreateMultipleRecords Overload Method  
 AirtableBase.CreateMultipleRecords(string, AirtableRecord[], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
@@ -1257,7 +1257,7 @@ readonly string appKey = YOUR_APP_KEY;
 ```
 ------------------------------
 ``` 
-# UpdateMultipleRecords Method  
+# UpdateMultipleRecords Overload Method  
 AirtableBase.UpdateMultipleRecords(string, AirtableRecord[], bool)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
@@ -1443,7 +1443,7 @@ readonly string appKey = YOUR_APP_KEY;
 ```
 ------------------------------
 ```           
-# ReplaceMultipleRecords Method  
+# ReplaceMultipleRecords Overload Method  
 AirtableBase.ReplaceMultipleRecords(string, AirtableRecord[], bool)
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
