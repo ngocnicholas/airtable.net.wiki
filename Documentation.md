@@ -1368,12 +1368,9 @@ Replace one or more records in a specific table using provided information in a 
     Type: string   
     Name of the table where the record(s) will be replaced
 
-### fields
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
-    parameter representing the fields in the record to be updated.
-
 ### idFields
     Type: IdFields
+    [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
@@ -1392,6 +1389,7 @@ including content is read.
 ```
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
@@ -1436,6 +1434,94 @@ readonly string appKey = YOUR_APP_KEY;
                 }
             }
 ```
+------------------------------
+```           
+# ReplaceMultipleRecords Method  
+AirtableBase.ReplaceMultipleRecords(string, AirtableRecord[], bool)
+
+Replace one or more records in a specific table using provided information in a single asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
+            string tableName,
+            AirtableRecord[] records,
+            bool typeCast = false)
+```
+
+## Parameters
+### tableName
+    Type: string   
+    Name of the table where the record(s) will be replaced
+
+### records
+    Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
+    parameter representing the fields in the record to be updated.
+
+### typeCast
+    Type: bool
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response 
+including content is read.
+
+## Example
+```
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Linq;
+using System.Threading.Tasks;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY;
+
+```
+------------------------------
+```  
+            using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+            {
+                IdFields[] idFields = new IdFields[2];
+                idFields[0] = new IdFields(ID_MONET_TO_REPLACE);
+                idFields[0].AddField("Name", "Claude Monet");
+                idFields[0].AddField("On Display?", true);
+
+                idFields[1] = new IdFields(ID_VANGOGH_TO_REPLACE);
+                idFields[1].AddField("Name", "Vincent VanGogh replaced");
+
+                Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.ReplaceMultipleRecords(TABLE_NAME, idFields);
+                var response = await task;
+
+                if (!response.Success)
+                {
+                    string errorMessage = null;
+                    if (response.AirtableApiError is AirtableApiException)
+                    {
+                        errorMessage = response.AirtableApiError.ErrorMessage;
+                    }
+                    else
+                    {
+                        errorMessage = "Unknown error";
+                    }
+                    // Report errorMessage
+                }
+                else
+                {
+                    AirtableRecord[] records = response.Records;
+
+                    // Do something with the replaced records
+                }
+            }```
 ------------------------
 
 # DeleteRecord Method
