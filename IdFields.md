@@ -17,7 +17,6 @@ IdFields(string id)
 | Name | Description |
 | --- | --- |
 | Id | Gets and sets the ID of the record | 
-| --- | --- |
 | FieldsCollection | Gets and sets a collection of <field-name, field-value> pairs | 
 
 ## Methods
