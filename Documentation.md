@@ -1196,7 +1196,7 @@ attachment objects, excluding any that you wish to remove.
     Name of the table where the record(s) will be updated
 
 ### idFields
-    Type: IdFields [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+    Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
@@ -1370,8 +1370,7 @@ Replace one or more records in a specific table using provided information in a 
     Name of the table where the record(s) will be replaced
 
 ### idFields
-    Type: IdFields
-    [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+    Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
