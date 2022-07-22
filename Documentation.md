@@ -1,4 +1,4 @@
-AirtableApiClient.dll Dynamic Link Library is the C# interface of Airtable API client.
+AirtableApiClient.dll Dynamic Link Library is the C# interface of [Airtable] API client.
 
 It provides the namespace AritableApiClient which make available many classes to the users. The AirtableBase class is by far the most important class of AirtableApiClient.
 
@@ -46,7 +46,8 @@ The AirtableBase type exposes the following members.
 | [DeleteRecord(string, string)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
-[Airtable]: http://www.airtable.com
+[Airtable]: http://www.airtable.com/
+[Google]: http://www.google.com/
 
 -----------------------------
 
@@ -78,7 +79,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 
 ## Parameters
 ### tableName
-    Type: string   
+    Type: string
     Name of the table of which the records to be retrieved from
 
 ### offset
@@ -1195,8 +1196,8 @@ attachment objects, excluding any that you wish to remove.
     Type: string   
     Name of the table where the record(s) will be updated
 
-### idFields
-    Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
+### idFields [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
+    Type: IdFields
     An array of ID and fields of the records to be updated.
     
 ### typeCast
