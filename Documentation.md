@@ -1084,7 +1084,7 @@ readonly string appKey = YOUR_APP_KEY;
 ---------------
 # CreateMultipleRecords Overload Method  
 AirtableBase.CreateMultipleRecords(string, 
-[AirtableRecord][], bool)
+[AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
 The fields information for the records to be created are provided in a AirtableRecord[]. 
@@ -1110,7 +1110,7 @@ All other attachment object properties will be generated server-side soon afterw
     Name of the table where the record will be created
 
 ### records
-    Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
+Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[]
     parameter representing the fields information of the records to be created.
   
 ### typeCast
@@ -1180,7 +1180,8 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------------------
 ```
 # UpdateMultipleRecords Method  
-AirtableBase.UpdateMultipleRecords(string, IdFields[], bool)
+AirtableBase.UpdateMultipleRecords(string, 
+[IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)[], bool)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
 Any fields that are not included in the provided information will not be updated.
