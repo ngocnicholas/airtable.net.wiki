@@ -979,7 +979,8 @@ readonly string appKey = YOUR_APP_KEY;
 ```
 ---------------
 # CreateMultipleRecords Method  
-AirtableBase.CreateMultipleRecords(string, Fields[], bool)
+AirtableBase.CreateMultipleRecords(string, 
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)[], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
 The fields of each record are provided in a Fields[]. 
@@ -1082,7 +1083,8 @@ readonly string appKey = YOUR_APP_KEY;
 --------------
 ---------------
 # CreateMultipleRecords Overload Method  
-AirtableBase.CreateMultipleRecords(string, AirtableRecord[], bool)
+AirtableBase.CreateMultipleRecords(string, 
+[AirtableRecord][], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
 The fields information for the records to be created are provided in a AirtableRecord[]. 
