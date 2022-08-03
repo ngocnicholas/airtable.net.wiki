@@ -80,7 +80,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 ## Parameters
 ### tableName
     Type: string
-    Name of the table of which the records to be retrieved from
+Name of the table of which the records to be retrieved from
 
 ### offset
     Type: string
@@ -101,7 +101,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
     The maximum total number of records that will be returned.
 
 ### pageSize
-    Type int
+    Type: int
     The number of records returned in each request. Must be less than or equal to 100. 
     Default is 100.
 
@@ -120,19 +120,19 @@ Get a list of records in a specific table. Start the listing at a specific offse
 ### cellFormat
     Type: string
     The format that should be used for cell values. Supported values are:
-        json: cells will be formatted as JSON, depending on the field type.
-        string: cells will be formatted as user-facing strings, regardless of the field type. 
-                The timeZone and userLocale parameters are required when using string as the cellFormat.
+    json: cells will be formatted as JSON, depending on the field type.
+    string: cells will be formatted as user-facing strings, regardless of the field type. 
+            The timeZone and userLocale parameters are required when using string as the cellFormat.
 
 ### timeZone
-    Type: string
-    The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE) 
+    Type: string 
+&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE) 
     that should be used to format dates when using string as the cellFormat. This parameter 
     is required when using string as the cellFormat.
 
 ### userLocale
     Type: string
-    The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE) 
+&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE) 
     that should be used to format dates when using string as the cellFormat. This parameter 
     is required when using string as the cellFormat.
 
@@ -269,8 +269,8 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
 
 ## Parameters
 ### tableName
-    Type: string   
-    Name of the table of which the records to be retrieved from
+    Type: string
+Name of the table of which the records to be retrieved from
 
 ### offset
     Type: string
@@ -278,7 +278,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
 
 ### fields
     Type: Inumerable<string>
-    Only data for fields whose names are in this list will be included in the records. If you 
+    Only data for fields whose names or ID's are in this list will be included in the records. If you 
     don't need every field, you can use this parameter to reduce the amount of data transferred.
 
 ### filterByFormula
@@ -291,7 +291,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
     The maximum total number of records that will be returned.
 
 ### pageSize
-    Type int
+    Type: int
     The number of records returned in each request. Must be less than or equal to 100. 
     Default is 100.
 
@@ -310,19 +310,19 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
 ### cellFormat
     Type: string
     The format that should be used for cell values. Supported values are:
-        json: cells will be formatted as JSON, depending on the field type.
-        string: cells will be formatted as user-facing strings, regardless of the field type. 
-                The timeZone and userLocale parameters are required when using string as the cellFormat.
+    json: cells will be formatted as JSON, depending on the field type.
+    string: cells will be formatted as user-facing strings, regardless of the field type. 
+            The timeZone and userLocale parameters are required when using string as the cellFormat.
 
 ### timeZone
-    Type: string
-    The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE) 
+    Type: string 
+&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE) 
     that should be used to format dates when using string as the cellFormat. This parameter 
     is required when using string as the cellFormat.
 
 ### userLocale
     Type: string
-    The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE) 
+&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE) 
     that should be used to format dates when using string as the cellFormat. This parameter 
     is required when using string as the cellFormat.
 
@@ -330,6 +330,12 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
     Type: boolean
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
+
+### returnFieldsByFieldId
+    Type: boolean
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
+
 ##  Return Value
 The task object representing the asynchronous operation.
 
