@@ -601,8 +601,8 @@ are always returned. Other attachment properties may not be included.
 ```
         The class Artist is used to encapsulate all fields of each record of the Artists
         table. In this process we need to make sure that all Airtable field names are
-        valid C# field names by making use of the [JsonProperty("AirtableFieldName"] 
-        annotation; see JsonProperty("On Display?")] below as an example.
+        valid C# field names by making use of the [JsonProperty("AirtableFieldName")] 
+        annotation; see [JsonProperty("On Display?")] below as an example.
 
         public class Artist
         {
@@ -682,7 +682,8 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------------------------
 
 # CreateRecord Method
-AirtableBase.CreateRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), bool)
+AirtableBase.CreateRecord(string, 
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), bool)
 
 Create a record in a specific table using provided information as an asynchronous operation.
 To create new attachments in an attachment field, set the field value to an array of attachment objects.
@@ -708,7 +709,7 @@ be generated server-side soon afterward.
     Name of the table where the record will be created
 
 ### fields
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     parameter representing the fields in the record to be created.
   
 ### typeCast
@@ -780,7 +781,8 @@ readonly string appKey = YOUR_APP_KEY;
 ---------------------
 
 # UpdateRecord Method
-AirtableBase.UpdateRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
+AirtableBase.UpdateRecord(string, 
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
 
 Update some (but not all) fields of a record in a specific table using provided information as an 
 asynchronous operation.
@@ -811,7 +813,7 @@ attachment objects, excluding any that you wish to remove.
     Name of the table where the record will be updated
 
 ### fields
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     parameter representing the fields in the record to be updated.
 
 ### id
@@ -878,7 +880,8 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------
 
 # ReplaceRecord Method
-AirtableBase.ReplaceRecord(string, [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
+AirtableBase.ReplaceRecord(string, 
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
 
 Replace a record with a specific ID in a specific table using provided information as an asynchronous operation.
 
@@ -902,7 +905,7 @@ Replace a record with a specific ID in a specific table using provided informati
     Name of the table where the record will be replaced with information provided by caller.
 
 ### fields
-    Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
+Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     parameter representing the fields in the record to be replaced. 
     Any fields that are not included will be cleared.
 
