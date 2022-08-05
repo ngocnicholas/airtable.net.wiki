@@ -1177,8 +1177,8 @@ readonly string appKey = YOUR_APP_KEY;
         }   
 
 ```
---------------
 ---------------
+
 # UpdateMultipleRecords Method  
 AirtableBase.UpdateMultipleRecords(string, 
 [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)[], bool)
@@ -1269,8 +1269,8 @@ readonly string appKey = YOUR_APP_KEY;
         }
 ```
 ------------------------------
-``` 
-# UpdateMultipleRecords Overload Method  
+
+# UpdateMultipleRecords Overload Method 
 AirtableBase.UpdateMultipleRecords(string, 
 [AirtableRecord]([AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
 
@@ -1360,7 +1360,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------------------
-```           
+        
 # ReplaceMultipleRecords Method  
 AirtableBase.ReplaceMultipleRecords(string, 
 [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)), bool)
@@ -1385,7 +1385,7 @@ Replace one or more records in a specific table using provided information in a 
     Name of the table where the record(s) will be replaced
 
 ### idFields
-Type: IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
+Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
@@ -1456,9 +1456,10 @@ readonly string appKey = YOUR_APP_KEY;
             }
 ```
 ------------------------------
-```           
-# ReplaceMultipleRecords Overload Method  
-AirtableBase.ReplaceMultipleRecords(string, AirtableRecord[], bool)
+         
+# ReplaceMultipleRecords Overload Method 
+AirtableBase.ReplaceMultipleRecords(string, 
+[AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
 
@@ -1593,7 +1594,6 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY;  
 
 ```
-
 -------------------------------
 
 ```
@@ -1624,7 +1624,6 @@ readonly string appKey = YOUR_APP_KEY;
     }
 
 ```
-
 ------------------
 
 # Dispose Method
