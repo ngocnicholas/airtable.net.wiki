@@ -1177,8 +1177,8 @@ readonly string appKey = YOUR_APP_KEY;
         }   
 
 ```
-------------------------------
-```
+--------------
+---------------
 # UpdateMultipleRecords Method  
 AirtableBase.UpdateMultipleRecords(string, 
 [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)[], bool)
@@ -1208,8 +1208,8 @@ attachment objects, excluding any that you wish to remove.
     Type: string   
     Name of the table where the record(s) will be updated
 
-### idFields [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
-    Type: IdFields
+### idFields
+Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
@@ -1271,7 +1271,8 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------------------
 ``` 
 # UpdateMultipleRecords Overload Method  
-AirtableBase.UpdateMultipleRecords(string, AirtableRecord[], bool)
+AirtableBase.UpdateMultipleRecords(string, 
+[AirtableRecord]([AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
 Any fields (in the input records) that are not included in the provided information will not be updated.
@@ -1299,7 +1300,7 @@ attachment objects, excluding any that you wish to remove.
     Name of the table where the record(s) will be updated
 
 ### records
-    Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
+Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
     parameter representing the records to be updated with the new fields stored in this parameters.
   
 ### typeCast
@@ -1361,7 +1362,8 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------------------
 ```           
 # ReplaceMultipleRecords Method  
-AirtableBase.ReplaceMultipleRecords(string, IdFields[], bool)
+AirtableBase.ReplaceMultipleRecords(string, 
+[IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)), bool)
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
 
@@ -1383,7 +1385,7 @@ Replace one or more records in a specific table using provided information in a 
     Name of the table where the record(s) will be replaced
 
 ### idFields
-    Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
+Type: IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
     
 ### typeCast
