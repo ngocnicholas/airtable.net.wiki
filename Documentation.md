@@ -19,8 +19,8 @@ The AirtableBase type exposes the following members.
 
 | Name | Description |
 | --- | --- |
-| public AirtableBase(string, string) | initializes a new instance of AirtableBase with a specific API key and a specific Base ID |
-| public AirtableBase(string, string, DelegatingHandler) | initializes a new instance of AirtableBase with a specific API key, a specific Base ID and a customized HTTP delegating handler |
+| public AirtableBase(string, string) | initializes a new instance of AirtableBase with a specific API key or an access token, and a specific Base ID |
+| public AirtableBase(string, string, DelegatingHandler) | initializes a new instance of AirtableBase with a specific API key or an access token, a specific Base ID, and a customized HTTP delegating handler |
 
 ## Properties
 | Name | Description |
