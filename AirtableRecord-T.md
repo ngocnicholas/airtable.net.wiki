@@ -19,3 +19,4 @@ Default constructor
 | Id| Gets the unique ID of the record.
 | CreatedTime| Gets the created time of the record. |
 | Fields | Gets an instance of `<T>` which encapsulates fields of this record. |
+| CommentCount | Gets the number of comments of the record. |
