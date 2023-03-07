@@ -25,6 +25,32 @@ The AirtableApiResponseexposes the following members.
 
 --------------------------
 
+# AirtableGetUserIdAndScopesResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableGetUserIdAndScopesResponse: AirtableApiResponse
+
+The AirtableGetUserIdAndScopesResponse type exposes the following members.
+
+## Constructor
+
+| Name | Description |
+| --- | --- |
+| AirtableGetUserIdAndScopesResponse(AirtableApiException) | Initializes an instance of AirtableGetUserIdAndScopesResponse|
+| AirtableGetUserIdAndScopesResponse (UserIdAndScopes) | Initializes an instance of AirtableGetUserIdAndScopesResponse|
+
+## Properties
+| Name | Description |
+| --- | --- |
+| UserId| gets the user ID of the access token |
+| Scopes| gets the scopes granted to the access token. The scopes control what actions a token can perform. |
+
+--------------------------
+
 # AirtableListRecordsResponse Class
 
 **Namespace:** AirtableApiClient
