@@ -177,7 +177,56 @@ The AirtableDeleteCommentResponse type exposes the following members.
 | Deleted | gets the status of the comment |
 | Id | ID of the supposed deleted comment |
 
+---------------
 
+# AirtableCreateUpdateCommentResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableCreateUpdateCommentResponse: AirtableApiResponse
+
+The AirtableCreateUpdateCommentResponse type exposes the following members.
+
+## Constructor
+
+| Name | Description |
+| --- | --- |
+| AirtableCreateUpdateCommentResponse(AirtableApiException) | Initializes an instance of AirtableCreateUpdateCommentResponse|
+| AirtableCreateUpdateCommentResponse(AirtableRecordList) | Initializes an instance of AirtableCreateUpdateCommentResponse|
+
+## Properties
+| Name | Description |
+| --- | --- |
+| Comment | gets the created/updated comment of the record |
+
+---------------
+
+# AirtableListCommentsResponse Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableListCommentsResponse : AirtableApiResponse
+
+The AirtableListCommentsResponse type exposes the following members.
+
+## Constructor
+
+| Name | Description |
+| --- | --- |
+| AirtableListCommentsResponse (AirtableApiException) | Initializes an instance of AirtableListCommentsResponse |
+| AirtableListCommentsResponse (CommentList) | Initializes an instance of AirtableListCommentsResponse |
+
+## Properties
+| Name | Description |
+| --- | --- |
+| CommentList | gets the comment list of the record |
+| Offset | gets the offset for the next page of the comment list |
 
 
 
