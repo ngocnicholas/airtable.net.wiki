@@ -33,7 +33,7 @@ The AirtableBase type exposes the following members.
 | [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
 | [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
 | [RetrieveRecord(string, string)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
-| [RetrieveRecord`<T>`(sting, string)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. | 
+| [RetrieveRecord`<T>`(sting, string)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
@@ -63,7 +63,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 ## Syntax
 ```
         public async Task<AirtableListRecordsResponse> ListRecords(
-            string tableName,
+            string tableIdOrName,
             string offset = null,
             IEnumerable<string> fields = null,
             string filterByFormula = null,
@@ -78,7 +78,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 ```
 
 ## Parameters
-### tableName
+### tableIdOrName
     Type: string
 Name of the table of which the records to be retrieved from
 
@@ -88,7 +88,7 @@ Name of the table of which the records to be retrieved from
 
 ### fields
     Type: Inumerable<string>
-    Only data for fields whose names or ID's are in this list will be included in the records. If you 
+    Only data for fields whose names or ID's are in this list will be included in the records. If you
     don't need every field, you can use this parameter to reduce the amount of data transferred.
 
 ### filterByFormula
@@ -102,38 +102,38 @@ Name of the table of which the records to be retrieved from
 
 ### pageSize
     Type: int
-    The number of records returned in each request. Must be less than or equal to 100. 
+    The number of records returned in each request. Must be less than or equal to 100.
     Default is 100.
 
 ### sort
     Type: Sort
-    A list of Sort objects that specifies how the records will be ordered. Each Sort 
-    object must have a field key specifying the name of the field to sort on, and an 
+    A list of Sort objects that specifies how the records will be ordered. Each Sort
+    object must have a field key specifying the name of the field to sort on, and an
     optional direction key that is either Direction.Asc or Direction.Desc. The default
     direction is Direction.Asc.
 
 ### view
     Type: string
-    The name or ID of a view in the Artists table. If set, only the records in that view 
+    The name or ID of a view in the Artists table. If set, only the records in that view
     will be returned. The records will be sorted according to the order of the view.
 
 ### cellFormat
     Type: string
     The format that should be used for cell values. Supported values are:
     json: cells will be formatted as JSON, depending on the field type.
-    string: cells will be formatted as user-facing strings, regardless of the field type. 
+    string: cells will be formatted as user-facing strings, regardless of the field type.
             The timeZone and userLocale parameters are required when using string as the cellFormat.
 
 ### timeZone
-    Type: string 
-&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE) 
-    that should be used to format dates when using string as the cellFormat. This parameter 
+    Type: string
+&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE)
+    that should be used to format dates when using string as the cellFormat. This parameter
     is required when using string as the cellFormat.
 
 ### userLocale
     Type: string
-&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE) 
-    that should be used to format dates when using string as the cellFormat. This parameter 
+&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE)
+    that should be used to format dates when using string as the cellFormat. This parameter
     is required when using string as the cellFormat.
 
 ### returnFieldsByFieldId
@@ -145,16 +145,16 @@ Name of the table of which the records to be retrieved from
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire 
+This operation will not block. The returned task object will complete once the entire
 response including content is read.
 
 Returned records do not include any fields with "empty" values, e.g. "", [], or false.
 
 ## Pagination
-The server returns one page of records at a time. Each page will contain pageSize records, 
+The server returns one page of records at a time. Each page will contain pageSize records,
 which is 100 by default.
 
-If there are more records, the response will contain an offset. To fetch the next page of 
+If there are more records, the response will contain an offset. To fetch the next page of
 records, include offset in the next request's parameters
 
 ## Example
@@ -186,17 +186,17 @@ readonly string appKey = YOUR_APP_KEY;
         // Only use a 'do while' loop if you want to get multiple pages
         // of records.
         //
- 
+
         do
         {
             Task<AirtableListRecordsResponse> task = airtableBase.ListRecords(
-                   YOUR_TABLE_NAME, 
-                   offset, 
-                   fields, 
-                   filterByFormula, 
-                   maxRecords, 
-                   pageSize, 
-                   sort, 
+                   YOUR_TABLE_NAME,
+                   offset,
+                   fields,
+                   filterByFormula,
+                   maxRecords,
+                   pageSize,
+                   sort,
                    view,
                    cellFormat
                    timeZone,
@@ -236,7 +236,7 @@ readonly string appKey = YOUR_APP_KEY;
     {
         // Do something with the retrieved 'records' and the 'offset'
         // for the next page of the record list.
-    } 
+    }
 
 ```
 ------------------------------------
@@ -253,7 +253,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
 ## Syntax
 ```
         public async Task<AirtableListRecordsResponse<T>> ListRecords<T>(
-            string tableName,
+            string tableIdOrName,
             string offset = null,
             IEnumerable<string> fields = null,
             string filterByFormula = null,
@@ -268,7 +268,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
 ```
 
 ## Parameters
-### tableName
+### tableIdOrName
     Type: string
 Name of the table of which the records to be retrieved from
 
@@ -278,7 +278,7 @@ Name of the table of which the records to be retrieved from
 
 ### fields
     Type: Inumerable<string>
-    Only data for fields whose names or ID's are in this list will be included in the records. If you 
+    Only data for fields whose names or ID's are in this list will be included in the records. If you
     don't need every field, you can use this parameter to reduce the amount of data transferred.
 
 ### filterByFormula
@@ -292,38 +292,38 @@ Name of the table of which the records to be retrieved from
 
 ### pageSize
     Type: int
-    The number of records returned in each request. Must be less than or equal to 100. 
+    The number of records returned in each request. Must be less than or equal to 100.
     Default is 100.
 
 ### sort
     Type: Sort
-    A list of Sort objects that specifies how the records will be ordered. Each Sort 
-    object must have a field key specifying the name of the field to sort on, and an 
+    A list of Sort objects that specifies how the records will be ordered. Each Sort
+    object must have a field key specifying the name of the field to sort on, and an
     optional direction key that is either Direction.Asc or Direction.Desc. The default
     direction is Direction.Asc.
 
 ### view
     Type: string
-    The name or ID of a view in the Artists table. If set, only the records in that view 
+    The name or ID of a view in the Artists table. If set, only the records in that view
     will be returned. The records will be sorted according to the order of the view.
 
 ### cellFormat
     Type: string
     The format that should be used for cell values. Supported values are:
     json: cells will be formatted as JSON, depending on the field type.
-    string: cells will be formatted as user-facing strings, regardless of the field type. 
+    string: cells will be formatted as user-facing strings, regardless of the field type.
             The timeZone and userLocale parameters are required when using string as the cellFormat.
 
 ### timeZone
-    Type: string 
-&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE) 
-    that should be used to format dates when using string as the cellFormat. This parameter 
+    Type: string
+&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE)
+    that should be used to format dates when using string as the cellFormat. This parameter
     is required when using string as the cellFormat.
 
 ### userLocale
     Type: string
-&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE) 
-    that should be used to format dates when using string as the cellFormat. This parameter 
+&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE)
+    that should be used to format dates when using string as the cellFormat. This parameter
     is required when using string as the cellFormat.
 
 ### returnFieldsByFieldId
@@ -340,24 +340,24 @@ Name of the table of which the records to be retrieved from
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire 
+This operation will not block. The returned task object will complete once the entire
 response including content is read.
 
 Returned records do not include any fields with "empty" values, e.g. "", [], or false.
 
 ## Pagination
-The server returns one page of records at a time. Each page will contain pageSize records, 
+The server returns one page of records at a time. Each page will contain pageSize records,
 which is 100 by default.
 
-If there are more records, the response will contain an offset. To fetch the next page of 
+If there are more records, the response will contain an offset. To fetch the next page of
 records, include offset in the next request's parameters
 
 ## Example of ListRecords`<T>` assumes that
 ```
-        The class Artist is used to encapsulate all fields of each record of the 
-        Artists table to be used in this example. 
+        The class Artist is used to encapsulate all fields of each record of the
+        Artists table to be used in this example.
         In this process we need to make sure that all Airtable field names are
-        valid C# field names by making use of the [JsonProperty("AirtableFieldName"] 
+        valid C# field names by making use of the [JsonProperty("AirtableFieldName"]
         annotation; see JsonProperty("On Display?")] below as an example.
 
         public class Artist
@@ -377,7 +377,7 @@ records, include offset in the next request's parameters
 ------------------------------------
 
 ```
-  
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -405,18 +405,18 @@ readonly string appKey = YOUR_APP_KEY;
         // Only use a 'do while' loop if you want to get multiple pages
         // of records.
         //
- 
+
         do
         {
             Task<AirtableListRecordsResponse<Artist>> task = airtableBase.ListRecords<Artist>(
-                   ARTISTS_TABLE_NAME, 
-                   offset, 
-                   fields, 
-                   filterByFormula, 
-                   maxRecords, 
-                   pageSize, 
+                   ARTISTS_TABLE_NAME,
+                   offset,
+                   fields,
+                   filterByFormula,
+                   maxRecords,
+                   pageSize,
                    sort,
-                   view, 
+                   view,
                    cellFormat,
                    timeZone,
                    userLocale,
@@ -456,14 +456,14 @@ readonly string appKey = YOUR_APP_KEY;
         // Do something with the retrieved 'records' and the 'offset'
         // for the next page of the record list.
         // See how to extract fields of each record as an instance of Artist in the example section below
-    } 
+    }
 
 ```
 ----------------------------------------------------------------------
 
 ```
 
-        // Retrieve all fields of the 1st record from an instance of Artist. 
+        // Retrieve all fields of the 1st record from an instance of Artist.
         // If the first Artist record in the list is Al Held then:
         Artist AlHeld = response.RecordList[0].Fields;
 
@@ -491,14 +491,14 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
 ## Syntax
 ```
         public async Task<AirtableRetrieveRecordResponse> RetrieveRecord(
-            string tableName,
+            string tableIdOrName,
             string id)
 
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table of which the record to be retrieved from
 
 ### id
@@ -509,7 +509,7 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 Any "empty" fields (e.g. "", [], or false) in the record will not be returned.
 In attachment objects included in the retrieved record (Attachments), only id, url, and filename
@@ -527,9 +527,9 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY;
 
 ```
----------------------  
-  
-```    
+---------------------
+
+```
 
     using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
     {
@@ -556,7 +556,7 @@ readonly string appKey = YOUR_APP_KEY;
             // know the Attachment field name
             var attachmentList = response.Record.GetAttachmentField(YOUR_ATTACHMENT_FIELD_NAME);
         }
-    }   
+    }
 
 ```
 ---------------------------
@@ -573,14 +573,14 @@ The fields of the retrieved record are deserialized in type `<T>`.
 ## Syntax
 ```
         public async Task<AirtableRetrieveRecordResponse<T>> RetrieveRecord<T>(
-            string tableName,
+            string tableIdOrName,
             string id)
 
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table of which the record to be retrieved from
 
 ### id
@@ -591,7 +591,7 @@ The fields of the retrieved record are deserialized in type `<T>`.
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 Any "empty" fields (e.g. "", [], or false) in the record will not be returned.
 In attachment objects included in the retrieved record (Attachments), only id, url, and filename
@@ -601,7 +601,7 @@ are always returned. Other attachment properties may not be included.
 ```
         The class Artist is used to encapsulate all fields of each record of the Artists
         table. In this process we need to make sure that all Airtable field names are
-        valid C# field names by making use of the [JsonProperty("AirtableFieldName")] 
+        valid C# field names by making use of the [JsonProperty("AirtableFieldName")]
         annotation; see [JsonProperty("On Display?")] below as an example.
 
         public class Artist
@@ -631,9 +631,9 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY;
 
 ```
----------------------  
- 
-```    
+---------------------
+
+```
 
     using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
     {
@@ -682,13 +682,13 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------------------------
 
 # CreateRecord Method
-AirtableBase.CreateRecord(string, 
+AirtableBase.CreateRecord(string,
 [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), bool)
 
 Create a record in a specific table using provided information as an asynchronous operation.
 To create new attachments in an attachment field, set the field value to an array of attachment objects.
-When creating an attachment, url is required, and filename is optional. Airtable will download 
-the file at the given url and keep its own copy of it. All other attachment object properties will 
+When creating an attachment, url is required, and filename is optional. Airtable will download
+the file at the given url and keep its own copy of it. All other attachment object properties will
 be generated server-side soon afterward.
 
 **Namespace:** AirtableApiClient
@@ -698,32 +698,32 @@ be generated server-side soon afterward.
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceRecordResponse> CreateRecord(
-            string tableName,
+            string tableIdOrName,
             Fields fields,
             bool typecast = false)
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record will be created
 
 ### fields
 Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     parameter representing the fields in the record to be created.
-  
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
-You can include all, some, or none of the field values. Returns the created record object if the call succeeded, 
+You can include all, some, or none of the field values. Returns the created record object if the call succeeded,
 including a record ID which will uniquely identify the record within the specified table.
 
 
@@ -736,7 +736,7 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;  
+readonly string appKey = YOUR_APP_KEY;
 ```
 -----------------------------------
 ```
@@ -754,7 +754,7 @@ readonly string appKey = YOUR_APP_KEY;
         fields.AddField("Attachments", attachmentList);
         fields.AddField("On Display?", false);
 
-        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.CreateRecord(tableName, fields, true);
+        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.CreateRecord(tableIdOrName, fields, true);
         var response = await task;
 
         if (!response.Success)
@@ -781,16 +781,16 @@ readonly string appKey = YOUR_APP_KEY;
 ---------------------
 
 # UpdateRecord Method
-AirtableBase.UpdateRecord(string, 
+AirtableBase.UpdateRecord(string,
 [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
 
-Update some (but not all) fields of a record in a specific table using provided information as an 
+Update some (but not all) fields of a record in a specific table using provided information as an
 asynchronous operation.
 Any fields that are not included will not be updated.
 
-To add attachments to an attachment field, add new attachment objects to the existing array. Be sure 
-to include all existing attachment objects that you wish to retain. For the new attachments being added, 
-url is required, and filename is optional. To remove attachments, include the existing array of 
+To add attachments to an attachment field, add new attachment objects to the existing array. Be sure
+to include all existing attachment objects that you wish to retain. For the new attachments being added,
+url is required, and filename is optional. To remove attachments, include the existing array of
 attachment objects, excluding any that you wish to remove.
 
 **Namespace:** AirtableApiClient
@@ -800,7 +800,7 @@ attachment objects, excluding any that you wish to remove.
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceRecordResponse> UpdateRecord(
-            string tableName,
+            string tableIdOrName,
             Fields fields,
             string id,
             bool typeCast = false)
@@ -808,8 +808,8 @@ attachment objects, excluding any that you wish to remove.
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record will be updated
 
 ### fields
@@ -819,17 +819,17 @@ Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
 ### id
     Type: string
     ID of the record to be updated.
-    
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -845,7 +845,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------------------
-```  
+```
 
     using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
     {
@@ -853,7 +853,7 @@ readonly string appKey = YOUR_APP_KEY;
         fields.AddField("Name", "Pablo Picasso Updated");
         fields.AddField("On Display?", true);
 
-        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.UpdateRecord(tableName, fields, ID_OF_RECORD_TO_UPDATE);
+        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.UpdateRecord(tableIdOrName, fields, ID_OF_RECORD_TO_UPDATE);
         var response = await task;
 
         if (!response.Success)
@@ -880,7 +880,7 @@ readonly string appKey = YOUR_APP_KEY;
 ------------------
 
 # ReplaceRecord Method
-AirtableBase.ReplaceRecord(string, 
+AirtableBase.ReplaceRecord(string,
 [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
 
 Replace a record with a specific ID in a specific table using provided information as an asynchronous operation.
@@ -892,7 +892,7 @@ Replace a record with a specific ID in a specific table using provided informati
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceRecordResponse> ReplaceRecord(
-            string tableName,
+            string tableIdOrName,
             Fields fields,
             string id,
             bool typeCast = false)
@@ -900,29 +900,29 @@ Replace a record with a specific ID in a specific table using provided informati
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record will be replaced with information provided by caller.
 
 ### fields
 Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
-    parameter representing the fields in the record to be replaced. 
+    parameter representing the fields in the record to be replaced.
     Any fields that are not included will be cleared.
 
 ### id
     Type: string
     ID of the record to be replaced.
-    
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -935,11 +935,11 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY; 
+readonly string appKey = YOUR_APP_KEY;
 
 ```
 -----------------------------
-``` 
+```
 
     using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
     {
@@ -953,7 +953,7 @@ readonly string appKey = YOUR_APP_KEY;
         attachmentList.Add(attachment1);
         fields.AddField("Attachments", attachmentList);
 
-        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.ReplaceRecord(tableName, fields, ID_OF_RECORD_TO_BE_REPLACED);
+        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.ReplaceRecord(tableIdOrName, fields, ID_OF_RECORD_TO_BE_REPLACED);
         var response = await task;
 
         if (!response.Success)
@@ -978,15 +978,15 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ---------------
-# CreateMultipleRecords Method  
-AirtableBase.CreateMultipleRecords(string, 
+# CreateMultipleRecords Method
+AirtableBase.CreateMultipleRecords(string,
 [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)[], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
-The fields of each record are provided in a Fields[]. 
-To create new attachments in an attachment field, set the field value to an array of attachment objects. 
-When creating an attachment, url is required, and filename is optional. 
-Airtable will download the file at the given url and keep its own copy of it. 
+The fields of each record are provided in a Fields[].
+To create new attachments in an attachment field, set the field value to an array of attachment objects.
+When creating an attachment, url is required, and filename is optional.
+Airtable will download the file at the given url and keep its own copy of it.
 All other attachment object properties will be generated server-side soon afterward.
 
 **Namespace: AirtableApiClient
@@ -994,33 +994,33 @@ All other attachment object properties will be generated server-side soon afterw
 **Assembly: AirtableApiClient.dll
 
 ##Syntax
-``` 
+```
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
-            string tableName,
+            string tableIdOrName,
             Fields[] fields,
             bool typecast = false)
 ```
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record will be created
 
 ### fields
     Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     parameter representing the fields in the record to be created.
-  
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
-You can include all, some, or none of the field values. Returns the created record list object if the call succeeded. 
+You can include all, some, or none of the field values. Returns the created record list object if the call succeeded.
 Each record in the list has a record ID which will uniquely identify the record within the specified table.
 
 
@@ -1034,7 +1034,7 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY; 
+readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------
@@ -1077,20 +1077,20 @@ readonly string appKey = YOUR_APP_KEY;
                 AirtableRecord[] records = response.Records;
                 // Do something with your created records.
             }
-        }   
+        }
 
 ```
 --------------
 ---------------
-# CreateMultipleRecords Overload Method  
-AirtableBase.CreateMultipleRecords(string, 
+# CreateMultipleRecords Overload Method
+AirtableBase.CreateMultipleRecords(string,
 [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[], bool)
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
-The fields information for the records to be created are provided in a AirtableRecord[]. 
-To create new attachments in an attachment field, set the field value to an array of attachment objects. 
-When creating an attachment, url is required, and filename is optional. 
-Airtable will download the file at the given url and keep its own copy of it. 
+The fields information for the records to be created are provided in a AirtableRecord[].
+To create new attachments in an attachment field, set the field value to an array of attachment objects.
+When creating an attachment, url is required, and filename is optional.
+Airtable will download the file at the given url and keep its own copy of it.
 All other attachment object properties will be generated server-side soon afterward.
 
 **Namespace: AirtableApiClient
@@ -1098,33 +1098,33 @@ All other attachment object properties will be generated server-side soon afterw
 **Assembly: AirtableApiClient.dll
 
 ##Syntax
-``` 
+```
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
-            string tableName,
+            string tableIdOrName,
             AirtableRecord[] records,
             bool typecast = false)
 ```
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record will be created
 
 ### records
 Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[]
     parameter representing the fields information of the records to be created.
-  
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
-You can include all, some, or none of the field values. Returns the created record list object if the call succeeded. 
+You can include all, some, or none of the field values. Returns the created record list object if the call succeeded.
 Each record in the list has a record ID which will uniquely identify the record within the specified table.
 
 
@@ -1138,7 +1138,7 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY; 
+readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------
@@ -1174,21 +1174,21 @@ readonly string appKey = YOUR_APP_KEY;
                 AirtableRecord[] records = response.Records;
                 // Do something with your created records.
             }
-        }   
+        }
 
 ```
 ---------------
 
-# UpdateMultipleRecords Method  
-AirtableBase.UpdateMultipleRecords(string, 
+# UpdateMultipleRecords Method
+AirtableBase.UpdateMultipleRecords(string,
 [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)[], bool)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
 Any fields that are not included in the provided information will not be updated.
 
-To add attachments to an attachment field, add new attachment objects to the existing array. Be sure 
-to include all existing attachment objects that you wish to retain. For the new attachments being added, 
-url is required, and filename is optional. To remove attachments, include the existing array of 
+To add attachments to an attachment field, add new attachment objects to the existing array. Be sure
+to include all existing attachment objects that you wish to retain. For the new attachments being added,
+url is required, and filename is optional. To remove attachments, include the existing array of
 attachment objects, excluding any that you wish to remove.
 
 **Namespace:** AirtableApiClient
@@ -1198,27 +1198,27 @@ attachment objects, excluding any that you wish to remove.
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
-            string tableName,
+            string tableIdOrName,
             IdFields[] idFields,
             bool typeCast = false)
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record(s) will be updated
 
 ### idFields
 Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
-    
+
 ### typeCast
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
-    ensure data integrity, but it may be helpful for integrating with 3rd party data sources. 
+    ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -1233,7 +1233,7 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY;
 ```
 ------------------------------
-```  
+```
         using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
         {
             IdFields[] idFields = new IdFields[2];
@@ -1245,7 +1245,7 @@ readonly string appKey = YOUR_APP_KEY;
             var response = await task;
             if (!response.Success)
             {
-                string errorMessage = null; 
+                string errorMessage = null;
                 if (response.AirtableApiError is AirtableApiException)
                 {
                     errorMessage = response.AirtableApiError.ErrorMessage;
@@ -1270,16 +1270,16 @@ readonly string appKey = YOUR_APP_KEY;
 ```
 ------------------------------
 
-# UpdateMultipleRecords Overload Method 
-AirtableBase.UpdateMultipleRecords(string, 
+# UpdateMultipleRecords Overload Method
+AirtableBase.UpdateMultipleRecords(string,
 [AirtableRecord]([AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
 Any fields (in the input records) that are not included in the provided information will not be updated.
 
-To add attachments to an attachment field, add new attachment objects to the existing array. Be sure 
-to include all existing attachment objects that you wish to retain. For the new attachments being added, 
-url is required, and filename is optional. To remove attachments, include the existing array of 
+To add attachments to an attachment field, add new attachment objects to the existing array. Be sure
+to include all existing attachment objects that you wish to retain. For the new attachments being added,
+url is required, and filename is optional. To remove attachments, include the existing array of
 attachment objects, excluding any that you wish to remove.
 
 **Namespace:** AirtableApiClient
@@ -1289,27 +1289,27 @@ attachment objects, excluding any that you wish to remove.
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
-            string tableName,
+            string tableIdOrName,
             AirtableRecord[] records,
             bool typeCast = false)
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record(s) will be updated
 
 ### records
 Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
     parameter representing the records to be updated with the new fields stored in this parameters.
-  
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -1324,18 +1324,18 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY;
 ```
 ------------------------------
-```  
+```
         using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
         {
-            // Do something to obtain a AirtableRecord[] records to use as an input argument. 
+            // Do something to obtain a AirtableRecord[] records to use as an input argument.
             // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
             // The fields of input records are the fields to be used in this update operation.
-            
+
             Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> task = airtableBase.UpdateMultipleRecords(TABLE_NAME, records);
             var response = await task;
             if (!response.Success)
             {
-                string errorMessage = null; 
+                string errorMessage = null;
                 if (response.AirtableApiError is AirtableApiException)
                 {
                     errorMessage = response.AirtableApiError.ErrorMessage;
@@ -1360,9 +1360,9 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------------------
-        
-# ReplaceMultipleRecords Method  
-AirtableBase.ReplaceMultipleRecords(string, 
+
+# ReplaceMultipleRecords Method
+AirtableBase.ReplaceMultipleRecords(string,
 [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)), bool)
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
@@ -1374,30 +1374,30 @@ Replace one or more records in a specific table using provided information in a 
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
-            string tableName,
+            string tableIdOrName,
             IdFields[] idFields,
             bool typeCast = false)
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record(s) will be replaced
 
 ### idFields
 Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     An array of ID and fields of the records to be updated.
-    
+
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -1414,7 +1414,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------------------
-```  
+```
             using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
             {
                 IdFields[] idFields = new IdFields[2];
@@ -1456,9 +1456,9 @@ readonly string appKey = YOUR_APP_KEY;
             }
 ```
 ------------------------------
-         
-# ReplaceMultipleRecords Overload Method 
-AirtableBase.ReplaceMultipleRecords(string, 
+
+# ReplaceMultipleRecords Overload Method
+AirtableBase.ReplaceMultipleRecords(string,
 [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
@@ -1470,14 +1470,14 @@ Replace one or more records in a specific table using provided information in a 
 ## Syntax
 ```
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
-            string tableName,
+            string tableIdOrName,
             AirtableRecord[] records,
             bool typeCast = false)
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record(s) will be replaced
 
 ### records
@@ -1486,14 +1486,14 @@ Replace one or more records in a specific table using provided information in a 
 
 ### typeCast
     Type: bool
-    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to 
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
 ## Return Value
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -1510,7 +1510,7 @@ readonly string appKey = YOUR_APP_KEY;
 
 ```
 ------------------------------
-```  
+```
             using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
             {
                 // Do something to obtain a AirtableRecord[] records containing records to replace the ones currently in the table.
@@ -1529,7 +1529,7 @@ readonly string appKey = YOUR_APP_KEY;
                         {
                             errorMessage += "\nDetailed error message: ";
                             errorMessage += response.AirtableApiError.DetailedErrorMessage;
-                        }                        
+                        }
                     }
                     else
                     {
@@ -1560,14 +1560,14 @@ Delete a record with a specific ID in a specific table as an asynchronous operat
 ## Syntax
 ```
         public async Task<AirtableDeleteRecordResponse> DeleteRecord(
-            string tableName,
+            string tableIdOrName,
             string id)
 
 ```
 
 ## Parameters
-### tableName
-    Type: string   
+### tableIdOrName
+    Type: string
     Name of the table where the record will be deleted
 
 ### id
@@ -1578,7 +1578,7 @@ Delete a record with a specific ID in a specific table as an asynchronous operat
 The task object representing the asynchronous operation.
 
 ## Remarks
-This operation will not block. The returned task object will complete once the entire response 
+This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
@@ -1591,7 +1591,7 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;  
+readonly string appKey = YOUR_APP_KEY;
 
 ```
 -------------------------------
@@ -1612,7 +1612,7 @@ readonly string appKey = YOUR_APP_KEY;
                 {
                     errorMessage += "\nDetailed error message: ";
                     errorMessage += response.AirtableApiError.DetailedErrorMessage;
-                }                        
+                }
                 else
                 {
                     errorMessage = "Unknown error";
