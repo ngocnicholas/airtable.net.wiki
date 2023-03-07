@@ -26,7 +26,8 @@
     4. [AirtableCreateUpdateReplaceRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceRecordResponse)
     5. [AirtableCreateUpdateReplaceMultipleRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateUpdateReplaceMultipleRecordsResponse)
     6. [AirtableDeleteRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteRecordResponse)
-5. [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
+6. [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
+7. [PerformUpsert](https://github.com/ngocnicholas/airtable.net/wiki/PerformUpsert)
 
 [Airtable]: http://www.airtable.com
 
