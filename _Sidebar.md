@@ -28,6 +28,7 @@
     6. [AirtableDeleteRecordResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteRecordResponse)
 6. [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
 7. [PerformUpsert](https://github.com/ngocnicholas/airtable.net/wiki/PerformUpsert)
+8. [UserIdAndScopes](https://github.com/ngocnicholas/airtable.net/wiki/UserIdAndScopes)
 
 [Airtable]: http://www.airtable.com
 
