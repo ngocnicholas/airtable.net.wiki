@@ -147,7 +147,8 @@ Get a list of records in a specific table. Start the listing at a specific offse
             string cellFormat = null,
             string timeZone = null,
             string userLocale = null,
-            returnFieldsByFieldId = false)
+            returnFieldsByFieldId = false,
+            includeCommentCount = null)
 ```
 
 ## Parameters
@@ -240,7 +241,7 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ----------------------
@@ -274,7 +275,9 @@ readonly string appKey = YOUR_APP_KEY;
                    cellFormat
                    timeZone,
                    userLocale,
-                   returnFieldsByFieldId);
+                   returnFieldsByFieldId,
+                   includeCommentCount)
+);
 
             AirtableListRecordsResponse response = await task;
 
@@ -337,7 +340,8 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
             cellFormat = null,
             timeZone = null,
             userLocale = null,
-            returnFieldsByFieldId = false);
+            returnFieldsByFieldId = false,
+            includeCommentCount = null)
 ```
 
 ## Parameters
@@ -459,7 +463,7 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ----------------------
@@ -470,7 +474,7 @@ readonly string appKey = YOUR_APP_KEY;
     string errorMessage = null;
     var records = new List<AirtableRecord<Artist>();
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         //
         / Use 'offset' and 'pageSize' to specify the records that you want
@@ -493,7 +497,8 @@ readonly string appKey = YOUR_APP_KEY;
                    cellFormat,
                    timeZone,
                    userLocale,
-                   returnFieldsByFieldId);
+                   returnFieldsByFieldId,
+                   includeCommentCount);
 
             AirtableListRecordsResponse response = await task;
 
@@ -597,14 +602,14 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ---------------------
 
 ```
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         Task<AirtableRetrieveRecordResponse> task = airtableBase.RetrieveRecord(YOR_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
         var response = await task;
@@ -701,14 +706,14 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ---------------------
 
 ```
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         Task<AirtableRetrieveRecordResponse<Artist> task = airtableBase.RetrieveRecord<Artist>(ARTISTS_TABLE_NAME, ID_OF_RECORD_TO_RETRIEVE);
         var response = await task;
@@ -809,12 +814,12 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -----------------------------------
 ```
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         // Create Attachments list
         var attachmentList = new List<AirtableAttachment>();
@@ -914,13 +919,13 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------------------
 ```
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         var fields = new Fields();
         fields.AddField("Name", "Pablo Picasso Updated");
@@ -1008,13 +1013,13 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 -----------------------------
 ```
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         var fields = new Fields();
         fields.AddField("Name", "Pablo Picasso Replaced");
@@ -1107,13 +1112,13 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------
 ```
 
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+        using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
             Fields[] fields = new Fields[2];
             fields[0] = new Fields();
@@ -1211,13 +1216,13 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------
 ```
 
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+        using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
             // Do something to obtain the fields information of the records to be created and store it in AirtableRecord[] records.
             // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
@@ -1303,11 +1308,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ------------------------------
 ```
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+        using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
             IdFields[] idFields = new IdFields[2];
             idFields[0] = new IdFields(ID_MONET_TO_UPDATE);
@@ -1394,11 +1399,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using AirtableApiClient;
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ------------------------------
 ```
-        using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+        using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
             // Do something to obtain a AirtableRecord[] records to use as an input argument.
             // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
@@ -1483,12 +1488,12 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------------------
 ```
-            using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+            using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
             {
                 IdFields[] idFields = new IdFields[2];
                 idFields[0] = new IdFields(ID_MONET_TO_REPLACE);
@@ -1579,12 +1584,12 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------------------
 ```
-            using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+            using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
             {
                 // Do something to obtain a AirtableRecord[] records containing records to replace the ones currently in the table.
                 // This AirtableRecord[] records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
@@ -1664,14 +1669,14 @@ using System.Threading.Tasks;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 -------------------------------
 
 ```
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         Task<AirtableDeleteRecordResponse> task = airtableBase.DeleteRecord(YOUR_TABLE_NAME, ID_OF_RECORD_TO_DELETE);
         var response = await task;
