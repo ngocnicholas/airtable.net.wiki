@@ -16,7 +16,7 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Type | Gets type of the mentioned object. |
-| Id | Gets the ID of the mentioned object. |
+| Type | Gets type of the user mentioned in the comment. The user type can be "user" or "userGroup" |
+| Id | Gets the user ID or the userGroup ID of the mentioned object. |
 | DisplayName | Gets the display name of the mentioned object. |
-| Email | Gets the Email of the mentioned object. |
+| Email | Gets the Email of the mentioned user. An userGroup does not have an Email. |
