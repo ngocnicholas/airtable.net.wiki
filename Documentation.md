@@ -45,6 +45,10 @@ The AirtableBase type exposes the following members.
 | [UpdateMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert)](#updatemultiplerecords-overload-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
 | [ReplaceMultipleRecords(string, IdFields[], bool, bool, PerformUpsert)](#replacemultiplerecords-method) | Replace multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
 | [ReplaceMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert)](#replacemultiplerecords-overload-method) | Replace multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
+| [ListComments(string, string, string, int?)](#ListComments-method) | Get the comment list for the record specified by caller in a single asynchronous operation. |
+| [CreateComment(string, string, string)](#CreateComment-method) | Create a comment for the record specified by caller in a single asynchronous operation. |
+| [UpdateComment(string, string, string)](#UpdateComment-method) | Update a comment row for the record specified by caller in a single asynchronous operation. |
+| [DeleteComment(string, string, string)](#DeleteComment-method) | Delete a comment row for the record specified by caller in a single asynchronous operation. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
