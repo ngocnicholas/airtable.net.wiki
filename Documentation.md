@@ -30,6 +30,7 @@ The AirtableBase type exposes the following members.
 ## Methods
 | Name | Description |
 | --- | --- |
+| [GetUserIdAndScopes() ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
 | [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
 | [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
 | [RetrieveRecord(string, string)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
@@ -50,6 +51,78 @@ The AirtableBase type exposes the following members.
 [Google]: http://www.google.com/
 
 -----------------------------
+
+# GetUserIdAndScopes Method
+AirtableBase.GetUserIdAndScopes ()
+
+Get the user ID of the access token and the scopes granted to this access token as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableGetUserIdAndScopesResponse> GetUserIdAndScopes()
+
+```
+
+## Parameters
+none
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        Task<AirtableDeleteRecordResponse> task = airtableBase.GetUserIdAndScopes();
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+    }
+
+```
+------------------
 
 # ListRecords Method
 Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, boolean)
@@ -178,7 +251,7 @@ readonly string appKey = YOUR_APP_KEY;
     string errorMessage = null;
     var records = new List<AirtableRecord>();
 
-    using (AirtableBase airtableBase = new AirtableBase(appKey, baseId))
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
         //
         / Use 'offset' and 'pageSize' to specify the records that you want
