@@ -1,7 +1,3 @@
-AirtableApiClient.dll Dynamic Link Library is the C# interface of [Airtable] API client.
-
-It provides the namespace AritableApiClient which make available many classes to the users. The AirtableBase class is by far the most important class of AirtableApiClient.
-
 # Comment Class
 
 Implements all the capabilities of an Airtable Comment.
@@ -33,6 +29,6 @@ The Comment type exposes the following members.
 ## Methods
 | Name | Description |
 | --- | --- |
-| [GetTextWithMentionedDisplayNames() ](#gettextwithmentioneddisplaynames-method) | Replace the user ID in the comment text with the user's Display Name or the group name. |
+| [GetTextWithMentionedDisplayNames() ](#gettextwithmentioneddisplaynames-method) | Replace the user ID or the group ID of the Mentioned object in the comment text with the user's Display Name or the group name. |
 
 -----------------------------
