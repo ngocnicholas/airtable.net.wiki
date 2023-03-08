@@ -18,4 +18,4 @@ Default constructor
 | --- | --- |
 | Id | Gets the ID the author. |
 | Email | Gets the Email of the author. |
-| DisplayName | Gets the display name of the author. |
+| Name | Gets the name of the author. |
