@@ -10,7 +10,7 @@ public class IdFields
 The UserIdAndScopes exposes the following members.
 
 ## Constructors
-UserIdAndScopes ()
+Default Constructor
 
 ## Properties
 
