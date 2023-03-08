@@ -38,13 +38,13 @@ The AirtableBase type exposes the following members.
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
+| [DeleteRecord(string, string)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
 | [CreateMultipleRecords(string, Fields[], bool)](#createmultiplerecords-method) | Create multiple records in a specific table using information stored in Fields[] provided by caller in a single asynchronous operation. |
 | [CreateMultipleRecords(string, AirtableRecord[], bool)](#createmultiplerecords-overload-method) | Create multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
-| [UpdateMultipleRecords(string, IdFields[], bool)](#updatemultiplerecords-method) | Update multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operations. |
-| [UpdateMultipleRecords(string, AirtableRecord[], bool)](#updatemultiplerecords-overload-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
-| [ReplaceMultipleRecords(string, IdFields[], bool)](#replacemultiplerecords-method) | Replace multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
-| [ReplaceMultipleRecords(string, AirtableRecord[], bool)](#replacemultiplerecords-overload-method) | Replace multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
-| [DeleteRecord(string, string)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
+| [UpdateMultipleRecords(string, IdFields[], bool, bool, PerformUpsert)](#updatemultiplerecords-method) | Update multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operations. |
+| [UpdateMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert)](#updatemultiplerecords-overload-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
+| [ReplaceMultipleRecords(string, IdFields[], bool, bool, PerformUpsert)](#replacemultiplerecords-method) | Replace multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
+| [ReplaceMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert)](#replacemultiplerecords-overload-method) | Replace multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
