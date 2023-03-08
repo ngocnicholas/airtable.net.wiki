@@ -26,7 +26,7 @@ The Comment type exposes the following members.
 | --- | --- |
 | Id | Gets the Id of a Comment. |
 | Author | Gets the author of a Comment. |
-| Mentioned | Gets or sets a dictionary of <string, MentionedEntity> pairs. |
+| Mentioned | Gets or sets a Collection of <string, MentionedEntity> pairs. |
 | Text | Gets the comment text itself. Note that this can contain the user mentioned in the text. |
 | CreatedTime | Gets the creation time of a Comment. |
 | LastUpdatedTime | Gets the last updated time of a Comment. |
