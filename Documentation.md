@@ -1702,7 +1702,7 @@ Replace one or more records in a specific table using provided information in a 
             string tableIdOrName,
             AirtableRecord[] records,
             bool typeCast = false,
-            returnFieldsByFieldId,
+            returnFieldsByFieldId = false,
             performUpsert = null)
 ```
 
@@ -1787,6 +1787,359 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
                     // Do something with the replaced records
                 }
             }
+
+```
+---------------
+
+# ListComments Method
+AirtableBase.ListComments(string, string, string, int?)
+
+List all comments for the record with a specific ID in a specific table as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableListCommentsResponse> ListComments(
+            string tableIdOrName,
+            string recordId,
+            string offset = null,
+            int? pageSize = null)
+
+```
+
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record is in.
+
+### recordId
+    Type: string
+    ID of the record to have all its comments listed.
+
+### offset
+    string
+    A pointer to a specific comment. If specified, the returned comments will begin at the specified offset. An offset to the next set of comments will be provided by the API if the number of returned comments exceed the pageSize.
+
+### pageSize
+    Type: int?
+    The number of records returned in each request. Must be less than or equal to 100.
+    Default is 100.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        Task<AirtableListCommentsResponse> task = airtableBase.ListComments(YOUR_TABLE_NAME, recordId);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+    }
+
+
+```
+---------------
+
+# CreateComment Method
+AirtableBase.CreateComment(string, string, string)
+
+Creates a comment on the record with a specific ID in a specific table as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableCreateUpdateCommentResponse> CreateComment(
+            string tableIdOrName,
+            string recordId,
+            string commentText)
+
+```
+
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record is in.
+
+### recordId
+    Type: string
+    ID of the record to have a comment created on.
+
+### commentText
+    string
+    Text of the comment to be created.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        Task<AirtableCreateUpdateCommentResponse> task = airtableBase.CreateComment(YOUR_TABLE_NAME, recordId, commentText);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+    }
+
+```
+---------------
+
+# UpdateComment Method
+AirtableBase.UpdateComment(string, string, string)
+
+Update a comment specified by its ID on the record with a specific ID in a specific table as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableCreateUpdateCommentResponse> UpdateComment(
+            string tableIdOrName,
+            string recordId,
+            string commentText,
+            string rowCommentId)
+
+```
+
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record is in.
+
+### recordId
+    Type: string
+    ID of the record to have its comment updated.
+
+### commentText
+    string
+    Update text of the comment.
+
+### rowCommentId
+    string
+    Id of rowmComment to be updated.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        Task<AirtableCreateUpdateCommentResponse> task = airtableBase.UpdateComment(YOUR_TABLE_NAME, recordId, commentText, rowCommentId);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+    }
+
+
+```
+---------------
+
+# DeleteComment Method
+AirtableBase.DeleteComment(string, string, string)
+
+Delete a comment specified by its ID on the record with a specific ID in a specific table as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableDeleteCommentResponse> UpdateComment(
+            string tableIdOrName,
+            string recordId,
+            string rowCommentId)
+
+```
+
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record is in.
+
+### recordId
+    Type: string
+    ID of the record to have its comment deleted.
+
+### rowCommentId
+    string
+    Id of rowmComment to be delted.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        Task<AirtableDeleteCommentResponse> task = airtableBase.DeleteComment(YOUR_TABLE_NAME, recordId, rowCommentId);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+    }
 
 ```
 ------------------
