@@ -215,6 +215,10 @@ Name of the table of which the records to be retrieved from
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
 
+### includeCommentCount
+    Type: boolean
+    An optional field that, if specified, includes commentCount on each record returned.
+
 ##  Return Value
 The task object representing the asynchronous operation.
 
@@ -410,10 +414,9 @@ Name of the table of which the records to be retrieved from
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
 
-### returnFieldsByFieldId
+### includeCommentCount
     Type: boolean
-    An optional boolean value that lets you return field objects where the key is the field id.
-    This defaults to false, which returns field objects where the key is the field name.
+    An optional field that, if specified, includes commentCount on each record returned.
 
 ##  Return Value
 The task object representing the asynchronous operation.
@@ -1074,6 +1077,87 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ---------------
+
+# DeleteRecord Method
+AirtableBase.DeleteRecord(string, string)
+
+Delete a record with a specific ID in a specific table as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```
+        public async Task<AirtableDeleteRecordResponse> DeleteRecord(
+            string tableIdOrName,
+            string id)
+
+```
+
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record will be deleted
+
+### id
+    Type: string
+    ID of the record to be deleted.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        Task<AirtableDeleteRecordResponse> task = airtableBase.DeleteRecord(YOUR_TABLE_NAME, ID_OF_RECORD_TO_DELETE);
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+    }
+
+
+```
+---------------
 # CreateMultipleRecords Method
 AirtableBase.CreateMultipleRecords(string,
 [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)[], bool)
@@ -1178,8 +1262,8 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
         }
 
 ```
---------------
 ---------------
+
 # CreateMultipleRecords Overload Method
 AirtableBase.CreateMultipleRecords(string,
 [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[], bool)
@@ -1300,7 +1384,9 @@ attachment objects, excluding any that you wish to remove.
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
             string tableIdOrName,
             IdFields[] idFields,
-            bool typeCast = false)
+            bool typeCast = false,
+            returnFieldsByFieldId false,
+            performUpsert = null)
 ```
 
 ## Parameters
@@ -1316,6 +1402,15 @@ Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### returnFieldsByFieldId
+    Type: boolean
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
+
+### performUpsert
+    Type: PerformUpsert
+    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional. 
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response
@@ -1394,7 +1489,9 @@ attachment objects, excluding any that you wish to remove.
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
             string tableIdOrName,
             AirtableRecord[] records,
-            bool typeCast = false)
+            bool typeCast = false,
+            returnFieldsByFieldId = false,
+            performUpsert = null)
 ```
 
 ## Parameters
@@ -1410,6 +1507,15 @@ Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/Airtabl
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### returnFieldsByFieldId
+    Type: boolean
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
+
+### performUpsert
+    Type: PerformUpsert
+    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response
@@ -1482,7 +1588,9 @@ Replace one or more records in a specific table using provided information in a 
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
             string tableIdOrName,
             IdFields[] idFields,
-            bool typeCast = false)
+            bool typeCast = false,
+            returnFieldsByFieldId,
+            performUpsert = null)
 ```
 
 ## Parameters
@@ -1498,6 +1606,15 @@ Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### returnFieldsByFieldId
+    Type: boolean
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
+
+### performUpsert
+    Type: PerformUpsert
+    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -1655,85 +1772,6 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
                     // Do something with the replaced records
                 }
             }
-```
-------------------------
-
-# DeleteRecord Method
-AirtableBase.DeleteRecord(string, string)
-
-Delete a record with a specific ID in a specific table as an asynchronous operation.
-
-**Namespace:** AirtableApiClient
-
-**Assembly:** AirtableApiClient.dll
-
-## Syntax
-```
-        public async Task<AirtableDeleteRecordResponse> DeleteRecord(
-            string tableIdOrName,
-            string id)
-
-```
-
-## Parameters
-### tableIdOrName
-    Type: string
-    Name of the table where the record will be deleted
-
-### id
-    Type: string
-    ID of the record to be deleted.
-
-## Return Value
-The task object representing the asynchronous operation.
-
-## Remarks
-This operation will not block. The returned task object will complete once the entire response
-including content is read.
-
-## Example
-```
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Collections.Generic;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using AirtableApiClient;
-
-readonly string baseId = YOUR_BASE_ID;
-readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
-
-```
--------------------------------
-
-```
-
-    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
-    {
-        Task<AirtableDeleteRecordResponse> task = airtableBase.DeleteRecord(YOUR_TABLE_NAME, ID_OF_RECORD_TO_DELETE);
-        var response = await task;
-        if (!response.Success)
-        {
-            string errorMessage = null;
-            if (response.AirtableApiError is AirtableApiException)
-            {
-                errorMessage = response.AirtableApiError.ErrorMessage;
-                if (response.AirtableApiError is AirtableInvalidRequestException)
-                {
-                    errorMessage += "\nDetailed error message: ";
-                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-            }
-
-            // Report errorMessage
-        }
-    }
 
 ```
 ------------------
