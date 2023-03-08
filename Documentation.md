@@ -31,8 +31,8 @@ The AirtableBase type exposes the following members.
 | Name | Description |
 | --- | --- |
 | [GetUserIdAndScopes() ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
-| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
-| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
+| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean, int? includeCommentCount) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
+| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean, int? includeCommentCount) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
 | [RetrieveRecord(string, string)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
 | [RetrieveRecord`<T>`(sting, string)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
@@ -234,10 +234,12 @@ records, include offset in the next request's parameters
 ## Example
 ```
 using System;
-using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -456,10 +458,12 @@ records, include offset in the next request's parameters
 ```
 
 using System;
-using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -596,9 +600,12 @@ are always returned. Other attachment properties may not be included.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -700,9 +707,12 @@ are always returned. Other attachment properties may not be included.
 
 ```
 using System;
-using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -808,9 +818,12 @@ including a record ID which will uniquely identify the record within the specifi
 ## Example
 ```
 using System;
-using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -913,9 +926,12 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -1006,10 +1022,12 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -1105,10 +1123,12 @@ Each record in the list has a record ID which will uniquely identify the record 
 ##Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -1209,10 +1229,12 @@ Each record in the list has a record ID which will uniquely identify the record 
 ##Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -1302,11 +1324,14 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
+
 readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
@@ -1393,11 +1418,14 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
+
 readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
@@ -1481,10 +1509,12 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -1577,10 +1607,12 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
@@ -1662,10 +1694,12 @@ including content is read.
 ## Example
 ```
 using System;
-using System.Collections.Generic;
-using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using AirtableApiClient;
 
 readonly string baseId = YOUR_BASE_ID;
