@@ -1697,7 +1697,9 @@ Replace one or more records in a specific table using provided information in a 
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
             string tableIdOrName,
             AirtableRecord[] records,
-            bool typeCast = false)
+            bool typeCast = false,
+            returnFieldsByFieldId,
+            performUpsert = null)
 ```
 
 ## Parameters
@@ -1713,6 +1715,15 @@ Replace one or more records in a specific table using provided information in a 
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### returnFieldsByFieldId
+    Type: boolean
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
+
+### performUpsert
+    Type: PerformUpsert
+    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
 
 ## Return Value
 The task object representing the asynchronous operation.
