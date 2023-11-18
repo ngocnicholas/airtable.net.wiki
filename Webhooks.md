@@ -1,4 +1,4 @@
-# CommentList Class
+# Webhooks Class
 
 **Namespace:** AirtableApiClient
 
