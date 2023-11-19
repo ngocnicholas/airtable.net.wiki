@@ -16,4 +16,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Options | A webhook specification contains an Options object.
+| Options | A webhook specification contains an Options object. |
