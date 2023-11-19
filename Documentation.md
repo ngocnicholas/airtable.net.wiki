@@ -35,6 +35,7 @@ The AirtableBase type exposes the following members.
 | [UpdateComment(string, string, string)](#UpdateComment-method) | Update a comment row for the record specified by caller in a single asynchronous operation. |
 | [DeleteComment(string, string, string)](#DeleteComment-method) | Delete a comment row for the record specified by caller in a single asynchronous operation. |
 | [CreateWebhook(WebhooksSpecification, string)](#CreateWebhook-method) | Create a Webhook in the base specified in the specification. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes. |
+| [ListWebhook()](#ListWebhook-method) | Lists all webhooks that are registered for a base, along with their statuses. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
@@ -2224,6 +2225,74 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
         options.Includes = includes;
         return spec;
     }
+
+```
+---------------
+
+# ListWebhooks Method
+AirtableBase.ListWebhooks()
+
+Lists all webhooks that are registered for a base, along with their statuses as an asynchronous operation.
+The base Id was provided when AirtableBase was constructed.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public async Task<AirtableListWebhooksResponse> ListWebhooks()
+
+```
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```cs
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```cs
+
+using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+{
+    Task<AirtableListWebhooksResponse> task = airtableBase.ListWebhooks();
+    var response = await task;
+    if (!response.Success)
+    {
+        string errorMessage = null;
+        if (response.AirtableApiError is AirtableApiException)
+        {
+            errorMessage = response.AirtableApiError.ErrorMessage;
+            if (response.AirtableApiError is AirtableInvalidRequestException)
+            {
+                errorMessage += "\nDetailed error message: ";
+                errorMessage += response.AirtableApiError.DetailedErrorMessage;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+            }
+        }
+
+        // Report errorMessage
+    }
+}
 
 ```
 ------------------
