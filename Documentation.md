@@ -16,10 +16,10 @@ The AirtableBase type exposes the following members.
 | Name | Description |
 | --- | --- |
 | [GetUserIdAndScopes() ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
-| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean, int? includeCommentCount) ](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
-| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, boolean, int? includeCommentCount) ](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
-| [RetrieveRecord(string, string)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
-| [RetrieveRecord`<T>`(sting, string)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
+| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?)](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
+| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?t)](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
+| [RetrieveRecord(string, string, string, string, bool)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
+| [RetrieveRecord`<T>`(string, string, string, string, bool)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
 | [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
