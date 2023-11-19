@@ -37,6 +37,7 @@ The AirtableBase type exposes the following members.
 | [CreateWebhook(WebhooksSpecification, string)](#CreateWebhook-method) | Create a Webhook in the base specified in the specification. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes. |
 | [ListWebhooks()](#ListWebhooks-method) | Lists all webhooks that are registered for a base, along with their statuses. |
 | [ListPayloads(string, int, int?)](#ListPayloads-method) | Enumerate the update messages for a client to consume. Clients should call this after they receive a ping. |
+| [EnableWebhookNotifications(string, bool)](#EnableWebhookNotifications-method) | Enables or disables notification pings for a webhook. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
