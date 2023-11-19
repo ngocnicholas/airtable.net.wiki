@@ -2040,6 +2040,101 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
         }
     }
 
+    ```
+    ---------------
+
+    # CreateWebhook Method
+    AirtableBase.CreateWebhook(WebhooksSpecification, string)
+
+    Creates a new webhook in the specified base. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes.
+
+    **Namespace:** AirtableApiClient
+
+    **Assembly:** AirtableApiClient.dll
+
+    ## Syntax
+    ```cs
+            public async Task<AirtableDeleteCommentResponse> CreateWebhook(
+                WebhooksSpecification spec,
+                string url = null)
+
+    ```
+
+    ## Parameters
+    ### spec
+        Type: WebhooksSpecification
+        A object that describe the types of changes the webhook is interested in.
+
+    ### url
+        Type: string
+        An optional url that can receive notification pings.
+
+    ## Return Value
+    The task object representing the asynchronous operation.
+
+    ## Remarks
+    This operation will not block. The returned task object will complete once the entire response
+    including content is read.
+
+    ## Example
+    ```cs
+    using System;
+    using System.ComponentModel;
+    using System.Linq;
+    using System.Threading.Tasks;
+    using System.Collections.Generic;
+    using System.Text.Json.Serialization;
+    using AirtableApiClient;
+
+    readonly string baseId = YOUR_BASE_ID;
+    readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+    ```
+    -------------------------------
+
+    ```cs
+
+        using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+        {
+            WebhooksSpecification spec = CreateSpecForWebhook("tableData");
+            Task<AirtableCreateWebhookResponse> task = airtableBase.CreateWebhook(spec, YOUR_NOTIFICATION_URL);
+            var response = await task;
+            if (!response.Success)
+            {
+                string errorMessage = null;
+                if (response.AirtableApiError is AirtableApiException)
+                {
+                    errorMessage = response.AirtableApiError.ErrorMessage;
+                    if (response.AirtableApiError is AirtableInvalidRequestException)
+                    {
+                        errorMessage += "\nDetailed error message: ";
+                        errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                    }
+                    else
+                    {
+                        errorMessage = "Unknown error";
+                    }
+                }
+
+                // Report errorMessage
+            }
+        }
+
+        private WebhooksSpecification CreateSpecForWebhook(string dataTypes)
+        {
+            WebhooksSpecification spec = new WebhooksSpecification();
+            Options options = new Options();
+            spec.Options = options;
+            Filters filters = new Filters();
+            options.Filters = filters;
+            filters.RecordChangeScope = YOUR_TABLE_ID;
+            filters.DataTypes = new string[] { "tableData" /* , "tableFields"*/ };
+            Includes includes = new Includes();
+            includes.IncludePreviousCellValues = true;
+            //includes.IncludeCellValuesInFieldIds = new string[] { "all" };
+            options.Includes = includes;
+            return spec;
+        }
 
 ```
 ---------------
