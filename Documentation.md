@@ -277,8 +277,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
                    timeZone,
                    userLocale,
                    returnFieldsByFieldId,
-                   includeCommentCount)
-);
+                   includeCommentCount);
 
             AirtableListRecordsResponse response = await task;
 
