@@ -14,7 +14,7 @@ The AirtableDeleteRecordResponse type exposes the following members.
 | Name | Description |
 | --- | --- |
 | AirtableDeleteRecordResponse (AirtableApiException) | Initializes an instance of AirtableDeleteRecordResponse |
-| AirtableCreateUpdateReplaceRecordResponse (bool, string) | Initializes an instance of AirtableDeleteRecordResponse  |
+| AirtableDeleteRecordResponse (bool, string) | Initializes an instance of AirtableDeleteRecordResponse  |
 
 ## Properties
 | Name | Description |
