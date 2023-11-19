@@ -1,4 +1,4 @@
-# AirtableListRecordsResponse Class
+# AirtableListWebhooksResponse Class
 
 **Namespace:** AirtableApiClient
 
