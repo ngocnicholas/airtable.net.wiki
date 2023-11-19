@@ -20,4 +20,4 @@ The AirtableListCommentsResponse exposes the following members.
 | Name | Description |
 | --- | --- |
 | Comments | gets the Comment list |
-| Offset | offset into the Comment list |
+| Offset | offset for the next page of the Comment list |
