@@ -1,0 +1,21 @@
+# Includes Class
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class Includes 
+
+The Includes type exposes the following members.
+
+## Constructors
+Default Constructor
+
+## Properties
+
+| Name | Description |
+| --- | --- |
+| IncludeCellValuesInFieldIds | A list of fields to include in the payload regardless of whether or not they changed. | 
+| IncludePreviousCellValues | If true, include the previous cell value in the payload. | 
+| IncludePreviousFieldDefinitions | f true, include the previous field definition in the payload. | 
