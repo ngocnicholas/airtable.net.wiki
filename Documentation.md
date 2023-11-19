@@ -2294,6 +2294,80 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
     }
 }
 
+
+```
+---------------
+
+# ListPayloads Method
+AirtableBase.ListPayloads()
+
+Enumerate the update messages for a client to consume. Clients should call this after they receive a ping.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public async Task<AirtableListPayloadsResponse> ListPayloads()
+
+```
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```cs
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```cs
+
+using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+{
+   /* Do something such as adding a record to a table and the Specification
+    * of a previously created Webhook (assuming its ID is WEBHOOK_ID) is for 
+    * filtering "tableData".
+    */  
+    Task<AirtableListPayloadsResponse> task = airtableBase.ListPayloads(WEBHOOK_ID);
+    var response = await task;
+    if (!response.Success)
+    {
+        string errorMessage = null;
+        if (response.AirtableApiError is AirtableApiException)
+        {
+            errorMessage = response.AirtableApiError.ErrorMessage;
+            if (response.AirtableApiError is AirtableInvalidRequestException)
+            {
+                errorMessage += "\nDetailed error message: ";
+                errorMessage += response.AirtableApiError.DetailedErrorMessage;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+            }
+        }
+
+        // Report errorMessage
+    }
+    var payloads = response.Payloads;
+    /* Do something with your WebhooksPayload[] payloads */
+}
+
 ```
 ------------------
 
