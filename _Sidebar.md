@@ -36,6 +36,6 @@
 9. [UserIdAndScopes](https://github.com/ngocnicholas/airtable.net/wiki/UserIdAndScopes)
 10. [Webhooks](https://github.com/ngocnicholas/airtable.net/wiki/Webhooks)
      1. [Webhook](https://github.com/ngocnicholas/airtable.net/wiki/Webhook)
-
+         1. [WebhooksSpecification](https://github.com/ngocnicholas/airtable.net/wiki/Webhooks-Specification)
 [Airtable]: http://www.airtable.com
 
