@@ -2310,10 +2310,27 @@ Enumerate the update messages for a client to consume. Clients should call this 
 
 ## Syntax
 ```cs
-        public async Task<AirtableListPayloadsResponse> ListPayloads()
+        public async Task<AirtableListPayloadsResponse> ListPayloads(
+            string webhookId,
+            int cursor = 1,
+            int? limit = null)
+        )
 
 ```
+## Parameters
+### webhookId
+    Type: string
+    Webhook ID
 
+### cursor
+    Type: int
+    Transaction number of the payload to start listing from.
+
+### limit
+     Type: int?
+     If given the limit parameter specifies the maximum number of payloads to return in the response. 
+     A maximum of 50 payloads can be returned in a single request. A single payload can contain multiple updates.
+          
 ## Return Value
 The task object representing the asynchronous operation.
 
