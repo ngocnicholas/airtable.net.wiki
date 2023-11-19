@@ -14,7 +14,7 @@ The AirtableCreateWebhookResponse type exposes the following members.
 | Name | Description |
 | --- | --- |
 | AirtableCreateWebhookResponse(AirtableApiException) | Initializes an instance of AirtableCreateWebhookResponse|
-| AirtableCreateWebhookResponse(CreateWebhookResponse) | Initializes an instance of AirtableCreateWebhookResponse|
+| AirtableCreateWebhookResponse([CreateWebhookResponse](https://github.com/ngocnicholas/airtable.net/wiki/CreateWebhookResponse)) | Initializes an instance of AirtableCreateWebhookResponse|
 
 ## Properties
 | Name | Description |
