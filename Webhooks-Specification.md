@@ -1,4 +1,4 @@
-# AirtableRecord Class
+# WebhooksSpecification Class
 
 **Namespace:** AirtableApiClient
 
