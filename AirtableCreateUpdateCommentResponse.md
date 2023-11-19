@@ -1,4 +1,4 @@
-# AirtableCreateUpdateReplaceRecordResponse Class
+# AirtableCreateUpdateCommentResponse Class
 
 **Namespace:** AirtableApiClient
 
