@@ -18,4 +18,4 @@ Default Constructor
 | --- | --- |
 | IncludeCellValuesInFieldIds | A list of fields to include in the payload regardless of whether or not they changed. | 
 | IncludePreviousCellValues | If true, include the previous cell value in the payload. | 
-| IncludePreviousFieldDefinitions | f true, include the previous field definition in the payload. | 
+| IncludePreviousFieldDefinitions | If true, include the previous field definition in the payload. | 
