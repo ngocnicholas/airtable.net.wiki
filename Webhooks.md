@@ -16,4 +16,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Hooks | Array of [Webhook]) |
+| Hooks | Array of [Webhook])(Webhook) |
