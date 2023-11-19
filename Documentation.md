@@ -142,8 +142,8 @@ Get a list of records in a specific table. Start the listing at a specific offse
             string cellFormat = null,
             string timeZone = null,
             string userLocale = null,
-            returnFieldsByFieldId = false,
-            includeCommentCount = null)
+            bool returnFieldsByFieldId = false,
+            bool? includeCommentCount = null)
 ```
 
 ## Parameters
@@ -206,12 +206,12 @@ Name of the table of which the records to be retrieved from
     is required when using string as the cellFormat.
 
 ### returnFieldsByFieldId
-    Type: boolean
+    Type: bool
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
 
 ### includeCommentCount
-    Type: boolean
+    Type: bool?
     An optional field that, if specified, includes commentCount on each record returned.
 
 ##  Return Value
@@ -319,7 +319,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------------------------
 
 # ListRecords`<T>` Method
-Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, boolean)
+Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?)
 
 Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -337,12 +337,12 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
             int? maxRecords = null,
             int? pageSize = null,
             IEnumerable<Sort> sort = null,
-            view = null,
-            cellFormat = null,
-            timeZone = null,
-            userLocale = null,
-            returnFieldsByFieldId = false,
-            includeCommentCount = null)
+            string view = null,
+            string cellFormat = null,
+            string timeZone = null,
+            string userLocale = null,
+            bool returnFieldsByFieldId = false,
+            bool? includeCommentCount = null)
 ```
 
 ## Parameters
@@ -405,12 +405,12 @@ Name of the table of which the records to be retrieved from
     is required when using string as the cellFormat.
 
 ### returnFieldsByFieldId
-    Type: boolean
+    Type: bool
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
 
 ### includeCommentCount
-    Type: boolean
+    Type: bool?
     An optional field that, if specified, includes commentCount on each record returned.
 
 ##  Return Value
@@ -572,7 +572,11 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
 ```cs
         public async Task<AirtableRetrieveRecordResponse> RetrieveRecord(
             string tableIdOrName,
-            string id)
+            string id,
+            string cellFormat = "json",
+            string timeZone = null,
+            string userLocale = null,
+            bool returnFieldsByFieldId = false)  
 
 ```
 
@@ -584,6 +588,30 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
 ### id
     Type: string
     ID of the record to be retrieved.
+
+### cellFormat
+    Type: string
+    The format that should be used for cell values. Supported values are:
+    json: cells will be formatted as JSON, depending on the field type.
+    string: cells will be formatted as user-facing strings, regardless of the field type.
+            The timeZone and userLocale parameters are required when using string as the cellFormat.
+
+### timeZone
+    Type: string
+&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE)
+    that should be used to format dates when using string as the cellFormat. This parameter
+    is required when using string as the cellFormat.
+
+### userLocale
+    Type: string
+&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE)
+    that should be used to format dates when using string as the cellFormat. This parameter
+    is required when using string as the cellFormat.
+
+### returnFieldsByFieldId
+    Type: bool
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -657,7 +685,11 @@ The fields of the retrieved record are deserialized in type `<T>`.
 ```cs
         public async Task<AirtableRetrieveRecordResponse<T>> RetrieveRecord<T>(
             string tableIdOrName,
-            string id)
+        string id,
+        string cellFormat = "json",
+        string timeZone = null,
+        string userLocale = null,
+        bool returnFieldsByFieldId = false)
 
 ```
 
@@ -669,6 +701,30 @@ The fields of the retrieved record are deserialized in type `<T>`.
 ### id
     Type: string
     ID of the record to be retrieved.
+
+### cellFormat
+    Type: string
+    The format that should be used for cell values. Supported values are:
+    json: cells will be formatted as JSON, depending on the field type.
+    string: cells will be formatted as user-facing strings, regardless of the field type.
+            The timeZone and userLocale parameters are required when using string as the cellFormat.
+
+### timeZone
+    Type: string
+&nbsp;&nbsp;&nbsp;&nbsp;The [time zone](https://support.airtable.com/hc/en-us/articles/216141558-Supported-timezones-for-SET-TIMEZONE)
+    that should be used to format dates when using string as the cellFormat. This parameter
+    is required when using string as the cellFormat.
+
+### userLocale
+    Type: string
+&nbsp;&nbsp;&nbsp;&nbsp;The [user locale](https://support.airtable.com/hc/en-us/articles/220340268-Supported-locale-modifiers-for-SET-LOCALE)
+    that should be used to format dates when using string as the cellFormat. This parameter
+    is required when using string as the cellFormat.
+
+### returnFieldsByFieldId
+    Type: bool
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -768,8 +824,10 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------------------------
 
 # CreateRecord Method
-AirtableBase.CreateRecord(string,
-[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), bool)
+AirtableBase.CreateRecord(
+    string,
+    [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), 
+    bool)
 
 Create a record in a specific table using provided information as an asynchronous operation.
 To create new attachments in an attachment field, set the field value to an array of attachment objects.
