@@ -38,6 +38,5 @@
      1. [Webhook](https://github.com/ngocnicholas/airtable.net/wiki/Webhook)
          1. [WebhooksSpecification](https://github.com/ngocnicholas/airtable.net/wiki/Webhooks-Specification)
              1. [Options](https://github.com/ngocnicholas/airtable.net/wiki/Options)
-
+                 1. [Filters](https://github.com/ngocnicholas/airtable.net/wiki/Filters)
 <br>[Airtable]: http://www.airtable.com
-
