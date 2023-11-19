@@ -34,6 +34,7 @@ The AirtableBase type exposes the following members.
 | [CreateComment(string, string, string)](#CreateComment-method) | Create a comment for the record specified by caller in a single asynchronous operation. |
 | [UpdateComment(string, string, string)](#UpdateComment-method) | Update a comment row for the record specified by caller in a single asynchronous operation. |
 | [DeleteComment(string, string, string)](#DeleteComment-method) | Delete a comment row for the record specified by caller in a single asynchronous operation. |
+| [CreateWebhook(WebhooksSpecification, string)](#CreateWebhook-method) | Create a Webhook in the base specified in the specification. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
