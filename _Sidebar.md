@@ -33,6 +33,8 @@
     11. [AirtableListPayloadsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListPayloadsResponse)
     12. [AirtableCreateWebhookResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableCreateWebhookResponse)
          1. [CreateWebhookResponse](https://github.com/ngocnicholas/airtable.net/wiki/CreateWebhookResponse) 
+    13. [AirtableDeleteWebhookResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteWebhookResponse)
+    14. [AirtabeEnableWebhookNotificationsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtabeEnableWebhookNotificationsResponse)
 6. [CommentList](https://github.com/ngocnicholas/airtable.net/wiki/CommentList)
     1. [Comment](https://github.com/ngocnicholas/airtable.net/wiki/Comment)
         1. [Author](https://github.com/ngocnicholas/airtable.net/wiki/Author)
