@@ -1,18 +1,3 @@
-AirtableApiClient.dll Dynamic Link Library is the C# interface of [Airtable] API client.
-
-It provides the namespace AritableApiClient which make available many classes to the users. The AirtableBase class is by far the most important class of AirtableApiClient.
-
-# AirtableBase Class
-
-Implements all the capabilities of [Airtable] API client.
-
-**Namespace:** AirtableApiClient
-
-**Assembly:** AirtableApiClient.dll
-
-## Syntax
-public class AirtableBase : IDisposable
-
 The AirtableBase type exposes the following members.
 
 ## Constructor
@@ -66,7 +51,7 @@ Get the user ID of the access token and the scopes granted to this access token 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableGetUserIdAndScopesResponse> GetUserIdAndScopes()
 
 ```
@@ -82,7 +67,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -98,7 +83,7 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -------------------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -138,7 +123,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableListRecordsResponse> ListRecords(
             string tableIdOrName,
             string offset = null,
@@ -240,7 +225,7 @@ If there are more records, the response will contain an offset. To fetch the nex
 records, include offset in the next request's parameters
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -256,7 +241,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ----------------------
 
-```
+```cs
 
     string offset = null;
     string errorMessage = null;
@@ -337,7 +322,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableListRecordsResponse<T>> ListRecords<T>(
             string tableIdOrName,
             string offset = null,
@@ -439,7 +424,7 @@ If there are more records, the response will contain an offset. To fetch the nex
 records, include offset in the next request's parameters
 
 ## Example of ListRecords`<T>` assumes that
-```
+```cs
         The class Artist is used to encapsulate all fields of each record of the
         Artists table to be used in this example.
         In this process we need to make sure that all Airtable field names are
@@ -462,7 +447,7 @@ records, include offset in the next request's parameters
 ```
 ------------------------------------
 
-```
+```cs
 
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -479,7 +464,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ----------------------
 
-```
+```cs
 
     string offset = null;
     string errorMessage = null;
@@ -550,7 +535,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ----------------------------------------------------------------------
 
-```
+```cs
 
         // Retrieve all fields of the 1st record from an instance of Artist.
         // If the first Artist record in the list is Al Held then:
@@ -578,7 +563,7 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableRetrieveRecordResponse> RetrieveRecord(
             string tableIdOrName,
             string id)
@@ -605,7 +590,7 @@ In attachment objects included in the retrieved record (Attachments), only id, u
 are always returned. Other attachment properties may not be included.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -621,7 +606,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ---------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -663,7 +648,7 @@ The fields of the retrieved record are deserialized in type `<T>`.
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableRetrieveRecordResponse<T>> RetrieveRecord<T>(
             string tableIdOrName,
             string id)
@@ -690,7 +675,7 @@ In attachment objects included in the retrieved record (Attachments), only id, u
 are always returned. Other attachment properties may not be included.
 
 ## Example of RetrieveRecord`<T>` assumes that
-```
+```cs
         The class Artist is used to encapsulate all fields of each record of the Artists
         table. In this process we need to make sure that all Airtable field names are
         valid C# field names by making use of the [JsonProperty("AirtableFieldName")]
@@ -712,7 +697,7 @@ are always returned. Other attachment properties may not be included.
 ```
 ------------------------------------
 
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -728,7 +713,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ---------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -757,7 +742,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ----------------------------------------------------------------------
 
-```
+```cs
 
             // Assuming ID_OF_RECORD_TO_RETRIEVE is the Id string of Miya Ando then all test results should be as expected.
             Assert.IsTrue(string.Compare(response.Record.Id, ID_OF_RECORD_TO_RETRIEVE) == 0);
@@ -791,7 +776,7 @@ be generated server-side soon afterward.
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceRecordResponse> CreateRecord(
             string tableIdOrName,
             Fields fields,
@@ -823,7 +808,7 @@ including a record ID which will uniquely identify the record within the specifi
 
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -837,7 +822,7 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -----------------------------------
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -896,7 +881,7 @@ attachment objects, excluding any that you wish to remove.
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceRecordResponse> UpdateRecord(
             string tableIdOrName,
             Fields fields,
@@ -931,7 +916,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -946,7 +931,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------------------
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -991,7 +976,7 @@ Replace a record with a specific ID in a specific table using provided informati
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceRecordResponse> ReplaceRecord(
             string tableIdOrName,
             Fields fields,
@@ -1027,7 +1012,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1042,7 +1027,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 -----------------------------
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -1092,7 +1077,7 @@ Delete a record with a specific ID in a specific table as an asynchronous operat
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableDeleteRecordResponse> DeleteRecord(
             string tableIdOrName,
             string id)
@@ -1116,7 +1101,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1132,7 +1117,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -------------------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -1178,7 +1163,7 @@ All other attachment object properties will be generated server-side soon afterw
 **Assembly: AirtableApiClient.dll
 
 ##Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
             string tableIdOrName,
             Fields[] fields,
@@ -1209,7 +1194,7 @@ Each record in the list has a record ID which will uniquely identify the record 
 
 
 ##Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1224,7 +1209,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------
-```
+```cs
 
         using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
@@ -1284,7 +1269,7 @@ All other attachment object properties will be generated server-side soon afterw
 **Assembly: AirtableApiClient.dll
 
 ##Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
             string tableIdOrName,
             AirtableRecord[] records,
@@ -1315,7 +1300,7 @@ Each record in the list has a record ID which will uniquely identify the record 
 
 
 ##Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1330,7 +1315,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------
-```
+```cs
 
         using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
@@ -1384,7 +1369,7 @@ attachment objects, excluding any that you wish to remove.
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
             string tableIdOrName,
             IdFields[] idFields,
@@ -1414,14 +1399,14 @@ Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
 
 ### performUpsert
     Type: PerformUpsert
-    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional. 
+    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1435,7 +1420,7 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ------------------------------
-```
+```cs
         using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
             IdFields[] idFields = new IdFields[2];
@@ -1489,7 +1474,7 @@ attachment objects, excluding any that you wish to remove.
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> UpdateMultipleRecords(
             string tableIdOrName,
             AirtableRecord[] records,
@@ -1526,7 +1511,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1540,7 +1525,7 @@ readonly string baseId = YOUR_BASE_ID;
 readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ------------------------------
-```
+```cs
         using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
         {
             // Do something to obtain a AirtableRecord[] records to use as an input argument.
@@ -1588,7 +1573,7 @@ Replace one or more records in a specific table using provided information in a 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
             string tableIdOrName,
             IdFields[] idFields,
@@ -1628,7 +1613,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1643,7 +1628,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------------------
-```
+```cs
             using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
             {
                 IdFields[] idFields = new IdFields[2];
@@ -1697,7 +1682,7 @@ Replace one or more records in a specific table using provided information in a 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecords(
             string tableIdOrName,
             AirtableRecord[] records,
@@ -1737,7 +1722,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1752,7 +1737,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
 ------------------------------
-```
+```cs
             using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
             {
                 // Do something to obtain a AirtableRecord[] records containing records to replace the ones currently in the table.
@@ -1801,7 +1786,7 @@ List all comments for the record with a specific ID in a specific table as an as
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableListCommentsResponse> ListComments(
             string tableIdOrName,
             string recordId,
@@ -1836,7 +1821,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1852,7 +1837,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -------------------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -1893,7 +1878,7 @@ Creates a comment on the record with a specific ID in a specific table as an asy
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateCommentResponse> CreateComment(
             string tableIdOrName,
             string recordId,
@@ -1922,7 +1907,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -1938,7 +1923,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -------------------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -1978,7 +1963,7 @@ Update a comment specified by its ID on the record with a specific ID in a speci
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableCreateUpdateCommentResponse> UpdateComment(
             string tableIdOrName,
             string recordId,
@@ -2012,7 +1997,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -2028,7 +2013,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -------------------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -2069,7 +2054,7 @@ Delete a comment specified by its ID on the record with a specific ID in a speci
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public async Task<AirtableDeleteCommentResponse> UpdateComment(
             string tableIdOrName,
             string recordId,
@@ -2098,7 +2083,7 @@ This operation will not block. The returned task object will complete once the e
 including content is read.
 
 ## Example
-```
+```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq;
@@ -2114,7 +2099,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 -------------------------------
 
-```
+```cs
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
@@ -2154,7 +2139,7 @@ Releases the unmanaged resources and disposes of the managed resources used by t
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-```
+```cs
         public void Dispose()
 
 ```
