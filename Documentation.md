@@ -38,6 +38,7 @@ The AirtableBase type exposes the following members.
 | [ListWebhooks()](#ListWebhooks-method) | Lists all webhooks that are registered for a base, along with their statuses. |
 | [ListPayloads(string, int, int?)](#ListPayloads-method) | Enumerate the update messages for a client to consume. Clients should call this after they receive a ping. |
 | [EnableWebhookNotifications(string, bool)](#EnableWebhookNotifications-method) | Enables or disables notification pings for a webhook. |
+| [RefreshWebhook(string)](#RefreshWebhook-method) | Extend the life of a webhook. The new expiration time will be 7 days after the refresh time. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
