@@ -30,6 +30,7 @@
     8. [AirtableListCommentsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListCommentsResponse)
     9. [AirtableDeleteCommentResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableDeleteCommentResponse)
     10. [AirtableListWebhooksResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListWebhooksResponse)
+    11. [AirtableListPayloadsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListPayloadsResponse)
 6. [CommentList](https://github.com/ngocnicholas/airtable.net/wiki/CommentList)
     1. [Comment](https://github.com/ngocnicholas/airtable.net/wiki/Comment)
         1. [Author](https://github.com/ngocnicholas/airtable.net/wiki/Author)
