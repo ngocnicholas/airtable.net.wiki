@@ -120,7 +120,7 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------
 
 # ListRecords Method
-Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, boolean)
+Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?)
 
 Get a list of records in a specific table. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -139,7 +139,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
             int? pageSize = null,
             IEnumerable<Sort> sort = null,
             string view = null,
-            string cellFormat = null,
+            string cellFormat = "json",
             string timeZone = null,
             string userLocale = null,
             bool returnFieldsByFieldId = false,
@@ -337,7 +337,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
             int? pageSize = null,
             IEnumerable<Sort> sort = null,
             string view = null,
-            string cellFormat = null,
+            string cellFormat = "json",
             string timeZone = null,
             string userLocale = null,
             bool returnFieldsByFieldId = false,
