@@ -2466,6 +2466,83 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
     }
 }
 
+
+```
+---------------
+
+# RefreshWebhook Method
+AirtableBase.RefreshWebhook()
+
+Extend the life of a webhook. The new expiration time will be 7 days after the refresh time.
+Note that this endpoint only applies to active webhooks with an expiration time.
+Creator level permissions are required in order to refresh a webhook..
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public async Task<AirtabeRefreshWebhookResponse> RefreshWebhook(
+            string webhookId
+        )
+
+```
+## Parameters
+### webhookId
+    Type: string
+    Webhook ID
+        
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```cs
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+-------------------------------
+
+```cs
+
+using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+{
+    Task<AirtabeRefreshWebhookResponse> task = airtableBase.RefreshWebhook(webhookId);
+    var response = await task;
+    if (!response.Success)
+    {
+        string errorMessage = null;
+        if (response.AirtableApiError is AirtableApiException)
+        {
+            errorMessage = response.AirtableApiError.ErrorMessage;
+            if (response.AirtableApiError is AirtableInvalidRequestException)
+            {
+                errorMessage += "\nDetailed error message: ";
+                errorMessage += response.AirtableApiError.DetailedErrorMessage;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+            }
+        }
+
+        // Report errorMessage
+    }
+    // Code making use of response.ExpirationTime goes here 
+}
+
 ```
 ------------------
 
