@@ -51,6 +51,6 @@
                  1. [Filters](https://github.com/ngocnicholas/airtable.net/wiki/Filters)
                  2. [Includes](https://github.com/ngocnicholas/airtable.net/wiki/Includes)
 11. [PayloadList](https://github.com/ngocnicholas/airtable.net/wiki/PayloadList)
-     1. [WebhookPayload] (https://github.com/ngocnicholas/airtable.net/wiki/WebhookPayload)
+     1. [WebhookPayload](https://github.com/ngocnicholas/airtable.net/wiki/WebhookPayload)
 
 <br>[Airtable]: http://www.airtable.com
