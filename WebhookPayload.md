@@ -25,4 +25,4 @@ Default constructor
 | CreatedTablesById | optional\<object> key: string |
 | DestroyedTableIds | optional\<array of strings> |
 | Error | true - only exits in an error Payload response |
-| Code | "INVALID_FILTERS" | "INVALID_HOOK" - only exists in an error Payload response. Additional error codes may be introduced, and will not be considered a breaking change. In addition INTERNAL_ERROR can be returned if an internal error is encountered |
+| Code | only exists in an error Payload response. Additional error codes may be introduced, and will not be considered a breaking change. In addition INTERNAL_ERROR can be returned if an internal error is encountered |
