@@ -139,7 +139,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
             int? pageSize = null,
             IEnumerable<Sort> sort = null,
             string view = null,
-            string cellFormat = "json",
+            string cellFormat = null,
             string timeZone = null,
             string userLocale = null,
             bool returnFieldsByFieldId = false,
@@ -337,7 +337,7 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
             int? pageSize = null,
             IEnumerable<Sort> sort = null,
             string view = null,
-            string cellFormat = "json",
+            string cellFormat = null,
             string timeZone = null,
             string userLocale = null,
             bool returnFieldsByFieldId = false,
@@ -572,10 +572,10 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
         public async Task<AirtableRetrieveRecordResponse> RetrieveRecord(
             string tableIdOrName,
             string id,
-            string cellFormat = "json",
+            string cellFormat = null,
             string timeZone = null,
             string userLocale = null,
-            bool returnFieldsByFieldId = false)  
+            bool returnFieldsByFieldId = false)
 
 ```
 
@@ -685,7 +685,7 @@ The fields of the retrieved record are deserialized in type `<T>`.
         public async Task<AirtableRetrieveRecordResponse<T>> RetrieveRecord<T>(
             string tableIdOrName,
         string id,
-        string cellFormat = "json",
+        string cellFormat = null,
         string timeZone = null,
         string userLocale = null,
         bool returnFieldsByFieldId = false)
@@ -825,7 +825,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 # CreateRecord Method
 AirtableBase.CreateRecord(
     string,
-    [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), 
+    [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields),
     bool)
 
 Create a record in a specific table using provided information as an asynchronous operation.
@@ -2205,7 +2205,7 @@ Creates a new webhook in the specified base. Payloads may be generated and the n
 ```cs
     public async Task<AirtableDeleteCommentResponse> CreateWebhook(
         WebhooksSpecification spec,
-        string url = null)
+        string notificationUrl = null)
 
 ```
 
@@ -2214,9 +2214,9 @@ Creates a new webhook in the specified base. Payloads may be generated and the n
     Type: WebhooksSpecification
     A object that describe the types of changes the webhook is interested in.
 
-### url
+### notificationUrl
     Type: string
-    An optional url that can receive notification pings.
+    An optional URL that can receive notification pings.
 
 ### Return Value
     The task object representing the asynchronous operation.
@@ -2372,7 +2372,7 @@ Enumerate the update messages for a client to consume. Clients should call this 
 ```cs
         public async Task<AirtableListPayloadsResponse> ListPayloads(
             string webhookId,
-            int cursor = 1,
+            int? cursor = null,
             int? limit = null)
         )
 
@@ -2383,14 +2383,14 @@ Enumerate the update messages for a client to consume. Clients should call this 
     Webhook ID
 
 ### cursor
-    Type: int
+    Type: int?
     Transaction number of the payload to start listing from.
 
 ### limit
      Type: int?
-     If given the limit parameter specifies the maximum number of payloads to return in the response. 
+     If given the limit parameter specifies the maximum number of payloads to return in the response.
      A maximum of 50 payloads can be returned in a single request. A single payload can contain multiple updates.
-          
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2418,9 +2418,9 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
 {
    /* Do something such as adding a record to a table and the Specification
-    * of a previously created Webhook (assuming its ID is WEBHOOK_ID) is for 
+    * of a previously created Webhook (assuming its ID is WEBHOOK_ID) is for
     * filtering "tableData".
-    */  
+    */
     Task<AirtableListPayloadsResponse> task = airtableBase.ListPayloads(WEBHOOK_ID);
     var response = await task;
     if (!response.Success)
@@ -2474,8 +2474,8 @@ Enables or disables notification pings for a webhook.
 
 ### enable
     Type: bool
-    true for enabling, false for disabling 
-        
+    true for enabling, false for disabling
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2551,7 +2551,7 @@ Creator level permissions are required in order to refresh a webhook.
 ### webhookId
     Type: string
     Webhook ID
-        
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2599,7 +2599,7 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
 
         // Report errorMessage
     }
-    // Code making use of response.ExpirationTime goes here 
+    // Code making use of response.ExpirationTime goes here
 }
 
 
@@ -2627,7 +2627,7 @@ Creator level permissions are required in order to delete a webhook.
 ### webhookId
     Type: string
     Webhook ID
-        
+
 ## Return Value
 The task object representing the asynchronous operation.
 
