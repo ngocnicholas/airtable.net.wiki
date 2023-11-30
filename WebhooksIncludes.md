@@ -1,13 +1,13 @@
-# Includes Class
+# WebhooksIncludes Class
 
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class Includes 
+public class WebhooksIncludes
 
-The Includes type exposes the following members.
+The WebhooksIncludes type exposes the following members.
 
 ## Constructors
 Default Constructor
