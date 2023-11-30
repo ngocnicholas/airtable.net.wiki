@@ -2274,15 +2274,15 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
     private WebhooksSpecification CreateSpecForWebhook(string dataTypes)
     {
         WebhooksSpecification spec = new WebhooksSpecification();
-        Options options = new Options();
+        WebhooksOptions options = new WebhooksOptions ();
         spec.Options = options;
-        Filters filters = new Filters();
+        WebhooksFilters filters = new WebhooksFilters ();
         options.Filters = filters;
         filters.RecordChangeScope = YOUR_TABLE_ID;
         filters.DataTypes = new string[] { "tableData" /* , "tableFields"*/ };
-        Includes includes = new Includes();
+        WebhooksIncludes includes = new Includes();
         includes.IncludePreviousCellValues = true;
-        //includes.IncludeCellValuesInFieldIds = new string[] { "all" };
+        includes.IncludeCellValuesInFieldIds = new string[] { "all" };
         options.Includes = includes;
         return spec;
     }
