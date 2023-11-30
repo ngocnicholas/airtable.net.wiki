@@ -19,6 +19,6 @@ The AirtableListRecordsResponse type exposes the following members.
 ## Properties
 | Name | Description |
 | --- | --- |
-| Payloads| gets the payloadlist. |
+| Payloads| gets the payload list. |
 | Cursor | Transaction number of the payload to start listing from for the next ListPayloads() call. |
 | MighHaveMore | if true, there are more payloads to be fetched. |
