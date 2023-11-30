@@ -20,3 +20,5 @@ The AirtableCreateUpdateReplaceMultipleRecordsResponse type exposes the followin
 | Name | Description |
 | --- | --- |
 | Records | gets the records created, updated, or replaced in the operation |
+| CreatedRecords | gets the records created in the operation |
+| UpdatedRecords | gets the records updated in the operation |
