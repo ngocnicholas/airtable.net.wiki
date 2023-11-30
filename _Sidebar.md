@@ -51,7 +51,7 @@
                  1. [WebhooksFilters](https://github.com/ngocnicholas/airtable.net/wiki/WebhooksFilters)
                  2. [WebhooksIncludes](https://github.com/ngocnicholas/airtable.net/wiki/WebhooksIncludes)
 11. [PayloadList](https://github.com/ngocnicholas/airtable.net/wiki/PayloadList)
-     1. [WebhookPayload](https://github.com/ngocnicholas/airtable.net/wiki/WebhookPayload)
+     1. [WebhooksPayload](https://github.com/ngocnicholas/airtable.net/wiki/WebhooksPayload)
 12. [WebhooksNotification](https://github.com/ngocnicholas/airtable.net/wiki/WebhooksNotification)
 
 <br>[Airtable]: http://www.airtable.com
