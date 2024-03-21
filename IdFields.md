@@ -16,7 +16,7 @@ IdFields(string id)
 
 | Name | Description |
 | --- | --- |
-| Id | Gets and sets the ID of the record. When [performUpsert](performupsert) is enabled, the id property of records becomes optional. Records that do not include id will use the fields chosen by fieldsToMergeOn as an external ID to match with existing records 
+| Id | Gets and sets the ID of the record. When [performUpsert](performupsert) is enabled, the id property of records becomes optional. Records that do not include id will use the fields chosen by [fieldsToMergeOn](perfromupsert) as an external ID to match with existing records 
 | FieldsCollection | Gets and sets a collection of <field-name, field-value> pairs | 
 
 ## Methods
