@@ -6,6 +6,7 @@ The AirtableBase type exposes the following members.
 | --- | --- |
 | public AirtableBase(string, string) | initializes a new instance of AirtableBase with a specific API key or an access token, and a specific Base ID |
 | public AirtableBase(string, string, DelegatingHandler) | initializes a new instance of AirtableBase with a specific API key or an access token, a specific Base ID, and a customized HTTP delegating handler |
+| public AirtableBase(HttpClient, string, string) | initializes a new instance of AirtableBase with a HttpClient, a specific API key or an access token, a specific Base ID |
 
 ## Properties
 | Name | Description |
@@ -15,31 +16,31 @@ The AirtableBase type exposes the following members.
 ## Methods
 | Name | Description |
 | --- | --- |
-| [GetUserIdAndScopes() ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
-| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?)](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
-| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?t)](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
-| [RetrieveRecord(string, string, string, string, bool)](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
-| [RetrieveRecord`<T>`(string, string, string, string, bool)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
-| [CreateRecord(string, Fields, bool)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
-| [UpdateRecord(string, Fields, string, bool)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
-| [ReplaceRecord(string, Fields, string, bool)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
-| [DeleteRecord(string, string)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
-| [CreateMultipleRecords(string, Fields[], bool)](#createmultiplerecords-method) | Create multiple records in a specific table using information stored in Fields[] provided by caller in a single asynchronous operation. |
-| [CreateMultipleRecords(string, AirtableRecord[], bool)](#createmultiplerecords-overload-method) | Create multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
-| [UpdateMultipleRecords(string, IdFields[], bool, bool, PerformUpsert)](#updatemultiplerecords-method) | Update multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operations. |
-| [UpdateMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert)](#updatemultiplerecords-overload-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
-| [ReplaceMultipleRecords(string, IdFields[], bool, bool, PerformUpsert)](#replacemultiplerecords-method) | Replace multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
-| [ReplaceMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert)](#replacemultiplerecords-overload-method) | Replace multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
-| [ListComments(string, string, string, int?)](#ListComments-method) | Get the comment list for the record specified by caller in a single asynchronous operation. |
-| [CreateComment(string, string, string)](#CreateComment-method) | Create a comment for the record specified by caller in a single asynchronous operation. |
-| [UpdateComment(string, string, string)](#UpdateComment-method) | Update a comment row for the record specified by caller in a single asynchronous operation. |
-| [DeleteComment(string, string, string)](#DeleteComment-method) | Delete a comment row for the record specified by caller in a single asynchronous operation. |
-| [CreateWebhook(WebhooksSpecification, string)](#CreateWebhook-method) | Create a Webhook in the base specified in the specification. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes. |
-| [ListWebhooks()](#ListWebhooks-method) | Lists all webhooks that are registered for a base, along with their statuses. |
-| [ListPayloads(string, int, int?)](#ListPayloads-method) | Enumerate the update messages for a client to consume. Clients should call this after they receive a ping. |
-| [EnableWebhookNotifications(string, bool)](#EnableWebhookNotifications-method) | Enables or disables notification pings for a webhook. |
-| [RefreshWebhook(string)](#RefreshWebhook-method) | Extend the life of a webhook. The new expiration time will be 7 days after the refresh time. |
-| [DeleteWebhook(string)](#DeleteWebhook-method) | Deletes a webhook. |
+| [GetUserIdAndScopes(CancellationToken) ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
+| [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
+| [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecords`<T>`-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
+| [RetrieveRecord(string, string, string, string, bool), CancellationToken](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
+| [RetrieveRecord`<T>`(string, string, string, string, bool, CancellationToken)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
+| [CreateRecord(string, Fields, bool, CancellationToken)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
+| [UpdateRecord(string, Fields, string, bool, CancellationToken)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
+| [ReplaceRecord(string, Fields, string, bool, CancellationToken)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
+| [DeleteRecord(string, string, CancellationToken)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
+| [CreateMultipleRecords(string, Fields[], bool, CancellationToken)](#createmultiplerecords-method) | Create multiple records in a specific table using information stored in Fields[] provided by caller in a single asynchronous operation. |
+| [CreateMultipleRecords(string, AirtableRecord[], bool, CancellationToken)](#createmultiplerecords-overload-method) | Create multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
+| [UpdateMultipleRecords(string, IdFields[], bool, bool, PerformUpsert, CancellationToken)](#updatemultiplerecords-method) | Update multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operations. |
+| [UpdateMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert, CancellationToken)](#updatemultiplerecords-overload-method) | Update multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operations. |
+| [ReplaceMultipleRecords(string, IdFields[], bool, bool, PerformUpsert, CancellationToken)](#replacemultiplerecords-method) | Replace multiple records in a specific table using information stored in IdFields[] provided by caller in a single asynchronous operation. |
+| [ReplaceMultipleRecords(string, AirtableRecord[], bool, bool, PerformUpsert, CancellationToken)](#replacemultiplerecords-overload-method) | Replace multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
+| [ListComments(string, string, string, int?, CancellationToken)](#ListComments-method) | Get the comment list for the record specified by caller in a single asynchronous operation. |
+| [CreateComment(string, string, string, CancellationToken)](#CreateComment-method) | Create a comment for the record specified by caller in a single asynchronous operation. |
+| [UpdateComment(string, string, string, CancellationToken)](#UpdateComment-method) | Update a comment row for the record specified by caller in a single asynchronous operation. |
+| [DeleteComment(string, string, string, CancellationToken)](#DeleteComment-method) | Delete a comment row for the record specified by caller in a single asynchronous operation. |
+| [CreateWebhook(WebhooksSpecification, string, CancellationToken)](#CreateWebhook-method) | Create a Webhook in the base specified in the specification. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes. |
+| [ListWebhooks(CancellationToken)](#ListWebhooks-method) | Lists all webhooks that are registered for a base, along with their statuses. |
+| [ListPayloads(string, int, int?, CancellationToken)](#ListPayloads-method) | Enumerate the update messages for a client to consume. Clients should call this after they receive a ping. |
+| [EnableWebhookNotifications(string, bool, CancellationToken)](#EnableWebhookNotifications-method) | Enables or disables notification pings for a webhook. |
+| [RefreshWebhook(string, CancellationToken)](#RefreshWebhook-method) | Extend the life of a webhook. The new expiration time will be 7 days after the refresh time. |
+| [DeleteWebhook(string, CancellationToken)](#DeleteWebhook-method) | Deletes a webhook. |
 | [Dispose()](#dispose-method) | Releases the unmanaged resources and disposes of the managed resources used by the class|
 
 [Airtable]: http://www.airtable.com/
@@ -120,7 +121,7 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------
 
 # ListRecords Method
-Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?)
+Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?, CancellationToken)
 
 Get a list of records in a specific table. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -143,7 +144,8 @@ Get a list of records in a specific table. Start the listing at a specific offse
             string timeZone = null,
             string userLocale = null,
             bool returnFieldsByFieldId = false,
-            bool? includeCommentCount = null)
+            bool? includeCommentCount = null,
+            CancellationToken token = default(CancellationToken)
 ```
 
 ## Parameters
@@ -214,6 +216,10 @@ Name of the table of which the records to be retrieved from
     Type: bool?
     An optional field that, if specified, includes commentCount on each record returned.
 
+### token
+    Type: CancellationToken
+    An optional field that, if provided by user, will be used by HttpClient.SendAsync to cancel the operation 
+
 ##  Return Value
 The task object representing the asynchronous operation.
 
@@ -277,7 +283,8 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
                    timeZone,
                    userLocale,
                    returnFieldsByFieldId,
-                   includeCommentCount);
+                   includeCommentCount,
+                   token)
 
             AirtableListRecordsResponse response = await task;
 
