@@ -64,7 +64,9 @@ Get the user ID of the access token and the scopes granted to this access token 
 ```
 
 ## Parameters
-none
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -151,7 +153,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
 ## Parameters
 ### tableIdOrName
     Type: string
-Name of the table of which the records to be retrieved from
+    Name of the table of which the records to be retrieved from
 
 ### offset
     Type: string
@@ -218,7 +220,7 @@ Name of the table of which the records to be retrieved from
 
 ### token
     Type: CancellationToken
-    An optional field that, if provided by user, will be used by HttpClient.SendAsync to cancel the operation 
+    An optional field for providing a means to cancel the operation. 
 
 ##  Return Value
 The task object representing the asynchronous operation.
@@ -419,6 +421,10 @@ Name of the table of which the records to be retrieved from
 ### includeCommentCount
     Type: bool?
     An optional field that, if specified, includes commentCount on each record returned.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ##  Return Value
 The task object representing the asynchronous operation.
@@ -621,6 +627,10 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -734,6 +744,10 @@ The fields of the retrieved record are deserialized in type `<T>`.
     Type: bool
     An optional boolean value that lets you return field objects where the key is the field id.
     This defaults to false, which returns field objects where the key is the field name.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -872,6 +886,10 @@ Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -985,6 +1003,10 @@ Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -1083,6 +1105,10 @@ Type: [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -1172,6 +1198,10 @@ Delete a record with a specific ID in a specific table as an asynchronous operat
 ### id
     Type: string
     ID of the record to be deleted.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -1263,6 +1293,10 @@ All other attachment object properties will be generated server-side soon afterw
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -1370,6 +1404,10 @@ Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/Airtabl
     Type: bool
     Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
     ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -1690,6 +1728,10 @@ Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
     Type: PerformUpsert
     Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -1800,6 +1842,10 @@ Replace one or more records in a specific table using provided information in a 
     Type: PerformUpsert
     Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -1900,6 +1946,10 @@ List all comments for the record with a specific ID in a specific table as an as
     The number of records returned in each request. Must be less than or equal to 100.
     Default is 100.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -1986,6 +2036,10 @@ Creates a comment on the record with a specific ID in a specific table as an asy
 ### commentText
     string
     Text of the comment to be created.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
@@ -2078,6 +2132,10 @@ Update a comment specified by its ID on the record with a specific ID in a speci
     string
     Id of rowmComment to be updated.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2165,6 +2223,10 @@ Delete a comment specified by its ID on the record with a specific ID in a speci
     string
     Id of rowmComment to be delted.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2245,6 +2307,10 @@ Creates a new webhook in the specified base. Payloads may be generated and the n
 ### notificationUrl
     Type: string
     An optional URL that can receive notification pings.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ### Return Value
     The task object representing the asynchronous operation.
@@ -2332,6 +2398,10 @@ The base Id was provided when AirtableBase was constructed.
 ```cs
         public async Task<AirtableListWebhooksResponse> ListWebhooks(Cancellation token = default(CancellationToken))
 
+## Parameters
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 ```
 
 ## Return Value
@@ -2420,6 +2490,10 @@ Enumerate the update messages for a client to consume. Clients should call this 
      If given the limit parameter specifies the maximum number of payloads to return in the response.
      A maximum of 50 payloads can be returned in a single request. A single payload can contain multiple updates.
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2505,6 +2579,10 @@ Enables or disables notification pings for a webhook.
     Type: bool
     true for enabling, false for disabling
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2581,6 +2659,10 @@ Creator level permissions are required in order to refresh a webhook.
     Type: string
     Webhook ID
 
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
 ## Return Value
 The task object representing the asynchronous operation.
 
@@ -2656,6 +2738,10 @@ Creator level permissions are required in order to delete a webhook.
 ### webhookId
     Type: string
     Webhook ID
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
 
 ## Return Value
 The task object representing the asynchronous operation.
