@@ -49,7 +49,7 @@ The AirtableBase type exposes the following members.
 -----------------------------
 
 # GetUserIdAndScopes Method
-AirtableBase.GetUserIdAndScopes ()
+AirtableBase.GetUserIdAndScopes (CancellationToken)
 
 Get the user ID of the access token and the scopes granted to this access token as an asynchronous operation.
 
@@ -59,7 +59,7 @@ Get the user ID of the access token and the scopes granted to this access token 
 
 ## Syntax
 ```cs
-        public async Task<AirtableGetUserIdAndScopesResponse> GetUserIdAndScopes()
+        public async Task<AirtableGetUserIdAndScopesResponse> GetUserIdAndScopes(Cancellation token = default(CancellationToken))
 
 ```
 
@@ -121,7 +121,7 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------
 
 # ListRecords Method
-Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?, CancellationToken)
+Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?, CancellationToken))
 
 Get a list of records in a specific table. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -145,7 +145,7 @@ Get a list of records in a specific table. Start the listing at a specific offse
             string userLocale = null,
             bool returnFieldsByFieldId = false,
             bool? includeCommentCount = null,
-            CancellationToken token = default(CancellationToken)
+            CancellationToken token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -325,7 +325,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------------------------
 
 # ListRecords`<T>` Method
-Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?)
+Airtable.ListRecords`<T>`(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?, CancellationToken)
 
 Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. Start the listing at a specific offset. Specify what fields should be included in the record together with a specific filter formula, the number of records per page. Specify how the record list should be sorted and from which view of the table. This method is an asynchronous operation.
 
@@ -348,7 +348,8 @@ Get a list of record`<T>` in a specific table as an asynchronous operation. The 
             string timeZone = null,
             string userLocale = null,
             bool returnFieldsByFieldId = false,
-            bool? includeCommentCount = null)
+            bool? includeCommentCount = null,
+            Cancellation token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -566,7 +567,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 
 # RetrieveRecord Method
-Airtable.RetrieveRecord(string, string)
+Airtable.RetrieveRecord(string, string, CancellationToken))
 
 Retrieve a record with a specific ID from a specific table as an asynchronous operation.
 
@@ -582,7 +583,8 @@ Retrieve a record with a specific ID from a specific table as an asynchronous op
             string cellFormat = null,
             string timeZone = null,
             string userLocale = null,
-            bool returnFieldsByFieldId = false)
+            bool returnFieldsByFieldId = false,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -678,7 +680,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ```
 ---------------------------
 # RetrieveRecord`<T>` Method
-Airtable.RetrieveRecord,T>(string, string)
+Airtable.RetrieveRecord,T>(string, string, CancellationToken token)
 
 Retrieve a record with a specific ID from a specific table as an asynchronous operation.
 The fields of the retrieved record are deserialized in type `<T>`.
@@ -695,7 +697,8 @@ The fields of the retrieved record are deserialized in type `<T>`.
         string cellFormat = null,
         string timeZone = null,
         string userLocale = null,
-        bool returnFieldsByFieldId = false)
+        bool returnFieldsByFieldId = false,
+        Cancellation token = default(CancellationToken))
 
 ```
 
@@ -833,7 +836,8 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 AirtableBase.CreateRecord(
     string,
     [Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields),
-    bool)
+    bool,
+    CancellationToken)
 
 Create a record in a specific table using provided information as an asynchronous operation.
 To create new attachments in an attachment field, set the field value to an array of attachment objects.
@@ -850,7 +854,8 @@ be generated server-side soon afterward.
         public async Task<AirtableCreateUpdateReplaceRecordResponse> CreateRecord(
             string tableIdOrName,
             Fields fields,
-            bool typecast = false)
+            bool typecast = false,
+            Cancellation token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -935,7 +940,8 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # UpdateRecord Method
 AirtableBase.UpdateRecord(string,
-[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool,
+            CancellationToken)
 
 Update some (but not all) fields of a record in a specific table using provided information as an
 asynchronous operation.
@@ -956,7 +962,8 @@ attachment objects, excluding any that you wish to remove.
             string tableIdOrName,
             Fields fields,
             string id,
-            bool typeCast = false)
+            bool typeCast = false,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -1037,7 +1044,8 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # ReplaceRecord Method
 AirtableBase.ReplaceRecord(string,
-[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool)
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields), string, bool,
+            CancellationToken)
 
 Replace a record with a specific ID in a specific table using provided information as an asynchronous operation.
 
@@ -1051,7 +1059,8 @@ Replace a record with a specific ID in a specific table using provided informati
             string tableIdOrName,
             Fields fields,
             string id,
-            bool typeCast = false)
+            bool typeCast = false,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -1138,7 +1147,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # DeleteRecord Method
-AirtableBase.DeleteRecord(string, string)
+AirtableBase.DeleteRecord(string, string, CancellationToken))
 
 Delete a record with a specific ID in a specific table as an asynchronous operation.
 
@@ -1150,7 +1159,8 @@ Delete a record with a specific ID in a specific table as an asynchronous operat
 ```cs
         public async Task<AirtableDeleteRecordResponse> DeleteRecord(
             string tableIdOrName,
-            string id)
+            string id,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -1219,7 +1229,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 # CreateMultipleRecords Method
 AirtableBase.CreateMultipleRecords(string,
-[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)[], bool)
+[Fields](https://github.com/ngocnicholas/airtable.net/wiki/Fields)[], bool, CancellationToken))
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
 The fields of each record are provided in a Fields[].
@@ -1237,7 +1247,8 @@ All other attachment object properties will be generated server-side soon afterw
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
             string tableIdOrName,
             Fields[] fields,
-            bool typecast = false)
+            bool typecast = false,
+            Cancellation token = default(CancellationToken))
 ```
 ## Parameters
 ### tableIdOrName
@@ -1325,7 +1336,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # CreateMultipleRecords Overload Method
 AirtableBase.CreateMultipleRecords(string,
-[AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[], bool)
+[AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)[], bool, CancellationToken))
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
 The fields information for the records to be created are provided in a AirtableRecord[].
@@ -1343,7 +1354,8 @@ All other attachment object properties will be generated server-side soon afterw
         public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> CreateMultipleRecords(
             string tableIdOrName,
             AirtableRecord[] records,
-            bool typecast = false)
+            bool typecast = false,
+            Cancellation token = default(CancellationToken))
 ```
 ## Parameters
 ### tableIdOrName
@@ -1424,7 +1436,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # UpdateMultipleRecords Method
 AirtableBase.UpdateMultipleRecords(string,
-[IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)[], bool)
+[IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)[], bool, CancellationToken)
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
 Any fields that are not included in the provided information will not be updated.
@@ -1445,7 +1457,8 @@ attachment objects, excluding any that you wish to remove.
             IdFields[] idFields,
             bool typeCast = false,
             returnFieldsByFieldId false,
-            performUpsert = null)
+            performUpsert = null,
+            Cancellation token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -1529,7 +1542,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # UpdateMultipleRecords Overload Method
 AirtableBase.UpdateMultipleRecords(string,
-[AirtableRecord]([AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
+[AirtableRecord]([AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool, CancellationToken))
 
 Update one or more records in a specific table using provided information in a single asynchronous operation.
 Any fields (in the input records) that are not included in the provided information will not be updated.
@@ -1550,7 +1563,8 @@ attachment objects, excluding any that you wish to remove.
             AirtableRecord[] records,
             bool typeCast = false,
             returnFieldsByFieldId = false,
-            performUpsert = null)
+            performUpsert = null,
+            Cancellation token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -1634,7 +1648,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # ReplaceMultipleRecords Method
 AirtableBase.ReplaceMultipleRecords(string,
-[IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)), bool)
+[IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)), bool, CancellationToken))
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
 
@@ -1649,7 +1663,8 @@ Replace one or more records in a specific table using provided information in a 
             IdFields[] idFields,
             bool typeCast = false,
             returnFieldsByFieldId,
-            performUpsert = null)
+            performUpsert = null,
+            Cancellation token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -1743,7 +1758,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 # ReplaceMultipleRecords Overload Method
 AirtableBase.ReplaceMultipleRecords(string,
-[AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool)
+[AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool, CancellationToken))
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
 
@@ -1758,7 +1773,8 @@ Replace one or more records in a specific table using provided information in a 
             AirtableRecord[] records,
             bool typeCast = false,
             returnFieldsByFieldId = false,
-            performUpsert = null)
+            performUpsert = null,
+            Cancellation token = default(CancellationToken))
 ```
 
 ## Parameters
@@ -1847,7 +1863,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # ListComments Method
-AirtableBase.ListComments(string, string, string, int?)
+AirtableBase.ListComments(string, string, string, int?, CancellationToken))
 
 List all comments for the record with a specific ID in a specific table as an asynchronous operation.
 
@@ -1861,7 +1877,8 @@ List all comments for the record with a specific ID in a specific table as an as
             string tableIdOrName,
             string recordId,
             string offset = null,
-            int? pageSize = null)
+            int? pageSize = null,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -1939,7 +1956,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # CreateComment Method
-AirtableBase.CreateComment(string, string, string)
+AirtableBase.CreateComment(string, string, string, CancellationToken)
 
 Creates a comment on the record with a specific ID in a specific table as an asynchronous operation.
 
@@ -1952,7 +1969,8 @@ Creates a comment on the record with a specific ID in a specific table as an asy
         public async Task<AirtableCreateUpdateCommentResponse> CreateComment(
             string tableIdOrName,
             string recordId,
-            string commentText)
+            string commentText,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -2024,7 +2042,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # UpdateComment Method
-AirtableBase.UpdateComment(string, string, string)
+AirtableBase.UpdateComment(string, string, string, CancellationToken))
 
 Update a comment specified by its ID on the record with a specific ID in a specific table as an asynchronous operation.
 
@@ -2038,7 +2056,8 @@ Update a comment specified by its ID on the record with a specific ID in a speci
             string tableIdOrName,
             string recordId,
             string commentText,
-            string rowCommentId)
+            string rowCommentId,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -2115,7 +2134,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # DeleteComment Method
-AirtableBase.DeleteComment(string, string, string)
+AirtableBase.DeleteComment(string, string, string, CancellationToken))
 
 Delete a comment specified by its ID on the record with a specific ID in a specific table as an asynchronous operation.
 
@@ -2128,7 +2147,8 @@ Delete a comment specified by its ID on the record with a specific ID in a speci
         public async Task<AirtableDeleteCommentResponse> UpdateComment(
             string tableIdOrName,
             string recordId,
-            string rowCommentId)
+            string rowCommentId,
+            Cancellation token = default(CancellationToken))
 
 ```
 
@@ -2200,7 +2220,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # CreateWebhook Method
-AirtableBase.CreateWebhook(WebhooksSpecification, string)
+AirtableBase.CreateWebhook(WebhooksSpecification, string, CancellationToken))
 
 Creates a new webhook in the specified base. Payloads may be generated and the notification URL (if given) will get a ping shortly after this completes.
 
@@ -2212,7 +2232,8 @@ Creates a new webhook in the specified base. Payloads may be generated and the n
 ```cs
     public async Task<AirtableDeleteCommentResponse> CreateWebhook(
         WebhooksSpecification spec,
-        string notificationUrl = null)
+        string notificationUrl = null,
+        Cancellation token = default(CancellationToken))
 
 ```
 
@@ -2298,7 +2319,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # ListWebhooks Method
-AirtableBase.ListWebhooks()
+AirtableBase.ListWebhooks(CancellationToken)
 
 Lists all webhooks that are registered for a base, along with their statuses as an asynchronous operation.
 The base Id was provided when AirtableBase was constructed.
@@ -2309,7 +2330,7 @@ The base Id was provided when AirtableBase was constructed.
 
 ## Syntax
 ```cs
-        public async Task<AirtableListWebhooksResponse> ListWebhooks()
+        public async Task<AirtableListWebhooksResponse> ListWebhooks(Cancellation token = default(CancellationToken))
 
 ```
 
@@ -2367,7 +2388,7 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
 ---------------
 
 # ListPayloads Method
-AirtableBase.ListPayloads()
+AirtableBase.ListPayloads(CancellationToken)
 
 Enumerate the update messages for a client to consume. Clients should call this after they receive a ping.
 
@@ -2380,7 +2401,8 @@ Enumerate the update messages for a client to consume. Clients should call this 
         public async Task<AirtableListPayloadsResponse> ListPayloads(
             string webhookId,
             int? cursor = null,
-            int? limit = null)
+            int? limit = null,
+            Cancellation token = default(CancellationToken))
         )
 
 ```
@@ -2458,7 +2480,7 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
 ---------------
 
 # EnableWebhookNotifications Method
-AirtableBase.EnableWebhookNotifications()
+AirtableBase.EnableWebhookNotifications(CancellationToken)
 
 Enables or disables notification pings for a webhook.
 
@@ -2470,8 +2492,8 @@ Enables or disables notification pings for a webhook.
 ```cs
         public async Task<AirtabeEnableWebhookNotificationsResponse> EnableWebhookNotifications(
             string webhookId,
-            bool enable
-        )
+            bool enable,
+            Cancellation token = default(CancellationToken))
 
 ```
 ## Parameters
@@ -2537,7 +2559,7 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
 ---------------
 
 # RefreshWebhook Method
-AirtableBase.RefreshWebhook()
+AirtableBase.RefreshWebhook(CancellationToken)
 
 Extend the life of a webhook. The new expiration time will be 7 days after the refresh time.
 Note that this endpoint only applies to active webhooks with an expiration time.
@@ -2550,8 +2572,8 @@ Creator level permissions are required in order to refresh a webhook.
 ## Syntax
 ```cs
         public async Task<AirtabeRefreshWebhookResponse> RefreshWebhook(
-            string webhookId
-        )
+            string webhookId,
+            Cancellation token = default(CancellationToken))
 
 ```
 ## Parameters
@@ -2614,7 +2636,7 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
 ---------------
 
 # DeleteWebhook Method
-AirtableBase.DeleteWebhook()
+AirtableBase.DeleteWebhook(CancellationToken)
 
 Deletes a webhook.
 Creator level permissions are required in order to delete a webhook.
@@ -2626,8 +2648,8 @@ Creator level permissions are required in order to delete a webhook.
 ## Syntax
 ```cs
         public async Task<AirtableDeleteWebhookResponse> DeleteWebhook(
-            string webhookId
-        )
+            string webhookId,
+            Cancellation token = default(CancellationToken))
 
 ```
 ## Parameters
@@ -2688,7 +2710,7 @@ using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId)
 ------------------
 
 # Dispose Method
-AirtableBase.Dispose()
+AirtableBase.Dispose(CancellationToken)
 
 Releases the unmanaged resources and disposes of the managed resources used by the class.
 
