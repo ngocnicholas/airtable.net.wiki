@@ -1520,7 +1520,10 @@ Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
 
 ### performUpsert
     Type: PerformUpsert
-    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
+    Optional. Enable/Disable upsert behavior.
+    When performUpsert is not null, the id property of records becomes optional.  
+    Records that do not include id will use the fields chosen by fieldsToMergeOn as an external  
+    ID to match with existing records.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response
@@ -1612,7 +1615,9 @@ attachment objects, excluding any that you wish to remove.
 
 ### records
 Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
-    parameter representing the records to be updated with the new fields stored in this parameters.
+    parameter representing the records to be updated with the new fields stored in this parameters.  
+    To obtain an AirtableReord[] easily, use ListRecords() to obtain one and then tailor 
+    them to what you want.
 
 ### typeCast
     Type: bool
@@ -1626,7 +1631,10 @@ Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/Airtabl
 
 ### performUpsert
     Type: PerformUpsert
-    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
+    Optional. Enable/Disable upsert behavior.
+    When performUpsert is not null, the id property of records becomes optional.  
+    Records that do not include id will use the fields chosen by fieldsToMergeOn as an external  
+    ID to match with existing records.
 
 ## Remarks
 This operation will not block. The returned task object will complete once the entire response
@@ -1726,7 +1734,10 @@ Type: [IdFields](https://github.com/ngocnicholas/airtable.net/wiki/IdFields)
 
 ### performUpsert
     Type: PerformUpsert
-    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
+    Optional. Enable/Disable upsert behavior.
+    When performUpsert is not null, the id property of records becomes optional.  
+    Records that do not include id will use the fields chosen by fieldsToMergeOn as an external  
+    ID to match with existing records.  
 
 ### token
     Type: CancellationToken
@@ -1826,7 +1837,8 @@ Replace one or more records in a specific table using provided information in a 
 
 ### records
     Type: [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord)
-    parameter representing the fields in the record to be updated.
+    parameter representing the fields in the record to be updated.  
+    To obtain an AirtableRecord[] easily, use ListRecords to get one and then tailor them to what you need.
 
 ### typeCast
     Type: bool
@@ -1839,8 +1851,11 @@ Replace one or more records in a specific table using provided information in a 
     This defaults to false, which returns field objects where the key is the field name.
 
 ### performUpsert
-    Type: PerformUpsert
-    Optional. Enable/Disable upsert behavior. When upserting is enabled, the id property of records becomes optional.
+    Type: PerformUpsert 
+    Optional. Enable/Disable upsert behavior.
+    When performUpsert is not null, the id property of records becomes optional.  
+    Records that do not include id will use the fields chosen by fieldsToMergeOn as an external ID  
+    to match with existing records.
 
 ### token
     Type: CancellationToken
