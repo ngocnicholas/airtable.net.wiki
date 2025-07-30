@@ -25,7 +25,7 @@ The AirtableBase type exposes the following members.
 | [CreateRecordGeneric`<T>`(string, T, bool, CancellationToken)](#createrecordgeneric`<T>`-method) | Create a record of type T in a specific table as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool, CancellationToken)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool, CancellationToken)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
-| [ReplaceRecordGeneric`<T>`(string, T, string, bool, CancellationToken)](#replacerecordgeneric`<T>`-method) | Replace a record with a specific ID and of type T in a specific table as an asynchronous operation. |
+| [ReplaceRecordGeneric`<T>`(string, T, string, bool, CancellationToken)](#replacerecordgeneric-T-method) | Replace a record with a specific ID and of type T in a specific table as an asynchronous operation. |
 | [DeleteRecord(string, string, CancellationToken)](#deleterecord-method) | Delete a record with a specific ID in a specific table as an asynchronous operation. |
 | [CreateMultipleRecords(string, Fields[], bool, CancellationToken)](#createmultiplerecords-method) | Create multiple records in a specific table using information stored in Fields[] provided by caller in a single asynchronous operation. |
 | [CreateMultipleRecords(string, AirtableRecord[], bool, CancellationToken)](#createmultiplerecords-overload-method) | Create multiple records in a specific table using information stored in AirtableRecord[] provided by caller in a single asynchronous operation. |
