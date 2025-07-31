@@ -203,7 +203,7 @@ The AirtableInvalidRequestException exposes the following members.
 
 # AirtableTooManyRequestsException Class
 
-This error has a HTTP status code returned by Airtable when the request was unrecognized.
+This error has a HTTP status code returned by Airtable to indicate that the client has sent too many requests in a given amount of time. This response is commonly used by servers to enforce rate limits, preventing overload and ensuring fair resource allocation.  
 
 **Namespace:** AirtableApiClient
 
