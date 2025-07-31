@@ -18,6 +18,7 @@
     6. [AirtableNotFoundException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableNotFoundException)
     7. [AirtableRequestEntityTooLargeException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRequestEntityTooLargeException)
     8. [AirtableInvalidRequestException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableInvalidRequestException)
+    9. [AirtableTooManyRequestsException](https://github.com/ngocnicholas/airtable.net/wiki/AirtableTooManyRequestsException)
 5. [AirtableApiResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableApiResponse)
     1. [AirtableListRecordsResponse](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse)
     2. [AirtableListRecordsResponse`<T>`](https://github.com/ngocnicholas/airtable.net/wiki/AirtableListRecordsResponse<T>)
