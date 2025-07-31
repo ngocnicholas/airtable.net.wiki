@@ -1,7 +1,7 @@
 ```
 ------------------------------
 
-# ReplaceMultipleRecordsGeneric&lt;T&gt; Method
+# ReplaceMultipleRecordsGeneric<T> Method
 AirtableBase.ReplaceMultipleRecordsGeneric&lt;T&gt;(string,
 [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool, CancellationToken))
 
