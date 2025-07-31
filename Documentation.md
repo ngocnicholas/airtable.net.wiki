@@ -1663,6 +1663,110 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
                 // Do something with your created records.
             }
         }
+```
+---------------
+
+# CreateMultipleRecordsGeneric<T> Method
+AirtableBase.CreateMultipleRecords(string, T[], bool, bool, CancellationToken))
+
+Create multiple records in a specific table using provided information in a single an asynchronous operation.
+The fields information for the records to be created are provided in a T[].
+
+**Namespace: AirtableApiClient
+
+**Assembly: AirtableApiClient.dll
+
+##Syntax
+```cs
+        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<T>> CreateMultipleRecordsGeneric<T>(
+            string tableIdOrName,
+            T[] records,
+            bool returnFieldsByFieldId = false,
+            bool typecast = false,
+            Cancellation token = default(CancellationToken))
+```
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record will be created
+
+### records
+Type: T[]  
+    parameter representing the fields information of the records to be created.
+
+### typeCast
+    Type: bool
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
+    ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### returnFieldsByFieldId
+    Type: boolean
+    An optional boolean value that lets you return field objects where the key is the field id.
+    This defaults to false, which returns field objects where the key is the field name.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+You can include all, some, or none of the field values. Returns the created record list object if the call succeeded.
+Each record in the list has a record ID which will uniquely identify the record within the specified table.
+
+
+##Example
+```cs
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+------------------
+```cs
+
+        using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+        {
+            // Defined records of YOUR_TYPE_T[].
+            // records has the same syntax as AirtableListRecordsResponse.Records returned by ListRecords().
+
+            Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<YOUR_TYPE_T>> task = airtableBase.CreateMultipleRecordsGeneric<YOUR_TYPE_T>(TABLE_NAME, records, true);
+            var response = await task;
+            if (!response.Success)
+            {
+                string errorMessage = null;
+                if (response.AirtableApiError is AirtableApiException)
+                {
+                    errorMessage = response.AirtableApiError.ErrorMessage;
+                    if (response.AirtableApiError is AirtableInvalidRequestException)
+                    {
+                        errorMessage += "\nDetailed error message: ";
+                        errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                    }
+                }
+                else
+                {
+                     errorMessage = "Unknown error";
+                }
+                // Report errorMessage
+            }
+            else
+            {
+                AirtableRecord<YOUR_TYPE_T>[] recordArr = response.Records;
+                // Do something with your created records.
+            }
+        }
 
 ```
 ---------------
