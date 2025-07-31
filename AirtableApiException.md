@@ -198,3 +198,24 @@ The AirtableInvalidRequestException exposes the following members.
 | Name | Description |
 | --- | --- |
 | DetailedErrorMessage | gets the detailed error message of the exception. |  
+
+--------------------------
+
+# AirtableTooManyRequestsException Class
+
+This error has a HTTP status code returned by Airtable when the request was unrecognized.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+public class AirtableTooManyRequestsException: AirtableApiException
+
+The AirtableTooManyRequestsException type exposes the following members.
+
+## Constructor
+
+| Name | Description |
+| --- | --- |
+| AirtableTooManyRequestsException() | Initializes an instance of AirtableTooManyRequestsException. |
