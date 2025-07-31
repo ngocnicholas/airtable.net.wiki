@@ -1,8 +1,8 @@
 ```
 ------------------------------
 
-# ReplaceMultipleRecordsGeneric\<T\> Method
-AirtableBase.ReplaceMultipleRecordsGeneric`<T>`(string,
+# ReplaceMultipleRecordsGeneric&lt;T&gt; Method
+AirtableBase.ReplaceMultipleRecordsGeneric&lt;T&gt;(string,
 [AirtableRecord](https://github.com/ngocnicholas/airtable.net/wiki/AirtableRecord), bool, CancellationToken))
 
 Replace one or more records in a specific table using provided information in a single asynchronous operation.
