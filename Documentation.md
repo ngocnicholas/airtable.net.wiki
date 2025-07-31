@@ -22,7 +22,7 @@ The AirtableBase type exposes the following members.
 | [RetrieveRecord(string, string, string, string, bool), CancellationToken](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
 | [RetrieveRecord`<T>`(string, string, string, string, bool, CancellationToken)](#retrieverecord`<T>`-method) | Retrieve a record`<T>` with a specific id from a specific table as an asynchronous operation. The fields of the retrieved record are deserialized to type `<T>`. |
 | [CreateRecord(string, Fields, bool, CancellationToken)](#createrecord-method) | Create a record in a specific table using information provided by caller as an asynchronous operation.|
-| [CreateRecordGeneric`<T>`(string, T, bool, CancellationToken)](#createrecordgeneric`<T>`-method) | Create a record of type T in a specific table as an asynchronous operation.|
+| [CreateRecordGeneric`<T>`(string, T, bool, CancellationToken)](#createrecordgeneric-method) | Create a record of type T in a specific table as an asynchronous operation.|
 | [UpdateRecord(string, Fields, string, bool, CancellationToken)](#updaterecord-method) | Update a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecord(string, Fields, string, bool, CancellationToken)](#replacerecord-method) | Replace a record with a specific ID in a specific table as an asynchronous operation. |
 | [ReplaceRecordGeneric`<T>`(string, T, string, bool, CancellationToken)](#replacerecordgeneric-method) | Replace a record with a specific ID and of type T in a specific table as an asynchronous operation. |
@@ -956,6 +956,101 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
             // Do something with your created record.
         }
     }
+```
+------------------------------------
+
+# CreateRecordGeneric<T> Method
+AirtableBase.CreateRecord(
+    string,
+    T record,
+    bool,
+    CancellationToken)
+
+Create a record in a specific table using provided information as an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public async Task<AirtableCreateUpdateReplaceRecordResponse<T>> CreateRecord<T>(
+            string tableIdOrName,
+            T record,
+            bool typecast = false,
+            Cancellation token = default(CancellationToken))
+```
+
+## Parameters
+### tableIdOrName
+    Type: string
+    Name of the table where the record will be created
+
+### record
+Type: T  
+    parameter representing the fields in the record to be created.
+
+### typeCast
+    Type: bool
+    Enable/Disable automatic data conversion. Automatic conversion is disabled by default to
+    ensure data integrity, but it may be helpful for integrating with 3rd party data sources.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+You can include all, some, or none of the field values. Returns the created record object if the call succeeded,
+including a record ID which will uniquely identify the record within the specified table.
+
+
+## Example
+```cs
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string baseId = YOUR_BASE_ID;
+readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
+```
+-----------------------------------
+```cs
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        // Define your record of type YOUR_TYPE_T
+        Task<AirtableCreateUpdateReplaceRecordResponse<YOUR_TYPE_T>> task = airtableBase.CreateRecordGeneric<YOUR_TYPE_T>(tableIdOrName, record, true);
+        var response = await task;
+
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+            }
+            else
+            {
+                errorMessage = "Unknown error";
+            }
+            // Report errorMessage
+        }
+        else
+        {
+            var record = response.Record;
+            // Do something with your created record.
+        }
+    }
 
 ```
 ---------------------
@@ -1245,8 +1340,8 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
-        // Define T record and the ID of the record to be replaced.
-        Task<AirtableCreateUpdateReplaceRecordResponse> task = airtableBase.ReplaceRecordGeneric(tableIdOrName, record, ID_OF_RECORD_TO_BE_REPLACED);
+        // Define record of YOUR_TYPE and the ID of the record to be replaced.
+        Task<AirtableCreateUpdateReplaceRecordResponse<YOUR_TYPE>> task = airtableBase.ReplaceRecordGeneric<YOUR_TYPE>(tableIdOrName, record, ID_OF_RECORD_TO_BE_REPLACED);
         var response = await task;
 
         if (!response.Success)
@@ -2035,7 +2130,7 @@ Replace one or more records in a specific table using provided information in a 
 
 ## Syntax
 ```cs
-        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse> ReplaceMultipleRecordsGeneric(
+        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<T>> ReplaceMultipleRecordsGeneric<T>(
             string tableIdOrName,
             T[] records,
             string[] ids,
