@@ -19,5 +19,5 @@ The AirtableGetUserIdAndScopesResponse exposes the following members.
 ## properties  
 | Name | Description |
 | --- | --- |
-| UserId | user ID |
-| Scopes | scopes |
+| UserId | get the user ID |
+| Scopes | get the scopes which control what actions a token can perform|
