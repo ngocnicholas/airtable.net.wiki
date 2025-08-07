@@ -960,7 +960,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ------------------------------------
 
 # CreateRecordGeneric`<T>` Method
-AirtableBase.CreateRecord(
+AirtableBase.CreateRecordGeneric(
     string,
     T record,
     bool,
@@ -974,7 +974,7 @@ Create a record in a specific table using provided information as an asynchronou
 
 ## Syntax
 ```cs
-        public async Task<AirtableCreateUpdateReplaceRecordResponse<T>> CreateRecord<T>(
+        public async Task<AirtableCreateReplaceRecordGenericResponse<T>> CreateRecordGeneric<T>(
             string tableIdOrName,
             T record,
             bool typecast = false,
@@ -988,7 +988,7 @@ Create a record in a specific table using provided information as an asynchronou
 
 ### record
 Type: T  
-    parameter representing the fields in the record to be created.
+    parameter of type T which has the info representing the fields of the record to be created.
 
 ### typeCast
     Type: bool
@@ -1032,7 +1032,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
-        Task<AirtableCreateUpdateReplaceRecordResponse<YOUR_RECORD_T >> task = airtableBase.CreateRecordGeneric<YOUR_RECORD_T >(tableIdOrName, record, true);
+        Task<AirtableCreateReplaceRecordGenericResponse<YOUR_RECORD_T >> task = airtableBase.CreateRecordGeneric<YOUR_RECORD_T >(tableIdOrName, record, true);
         var response = await task;
 
         if (!response.Success)
@@ -1284,7 +1284,7 @@ Replace a record with a specific ID in a specific table using provided informati
 
 ## Syntax
 ```cs
-        public async Task<AirtableCreateUpdateReplaceRecordResponse<T>> ReplaceRecordGeneric<T>(
+        public async Task<AirtableCreateReplaceRecordGenericResponse<T>> ReplaceRecordGeneric<T>(
             string tableIdOrName,
             T record,
             string id,
@@ -1300,7 +1300,7 @@ Replace a record with a specific ID in a specific table using provided informati
 
 ### record
 Type: T  
-    parameter representing the fields in the record to be replaced.
+    parameter of type T which has the info representing the fields of the record to be replaced.  
     Any fields that are not included will be cleared.
 
 ### id
@@ -1347,7 +1347,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
         // Define your record of type YOUR_RECORD_T and the ID of the record to be replaced.
         //------------------------
 
-        Task<AirtableCreateUpdateReplaceRecordResponse<YOUR_RECORD_T> task = airtableBase.ReplaceRecordGeneric<YOUR_RECORD_T>(tableIdOrName, record, ID_OF_RECORD_TO_BE_REPLACED);
+        Task<AirtableCreateReplaceRecordGenericResponse<YOUR_RECORD_T> task = airtableBase.ReplaceRecordGeneric<YOUR_RECORD_T>(tableIdOrName, record, ID_OF_RECORD_TO_BE_REPLACED);
         var response = await task;
 
         if (!response.Success)
@@ -1673,7 +1673,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 ---------------
 
 # CreateMultipleRecordsGeneric`<T>` Method
-AirtableBase.CreateMultipleRecords`<T>`(string, T[], bool, bool, CancellationToken))
+AirtableBase.CreateMultipleRecordsGeneric`<T>`(string, T[], bool, bool, CancellationToken))
 
 Create multiple records in a specific table using provided information in a single an asynchronous operation.
 The fields information for the records to be created are provided in a T[].
@@ -1684,7 +1684,7 @@ The fields information for the records to be created are provided in a T[].
 
 ##Syntax
 ```cs
-        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<T>> CreateMultipleRecordsGeneric<T>(
+        public async Task<AirtableCreateReplaceMultipleRecordsGenericResponse<T>> CreateMultipleRecordsGeneric<T>(
             string tableIdOrName,
             T[] records,
             bool returnFieldsByFieldId = false,
@@ -1697,8 +1697,8 @@ The fields information for the records to be created are provided in a T[].
     Name of the table where the record will be created
 
 ### records
-Type: T[]  
-    parameter representing the fields information of the records to be created.
+Type: T[] 
+    parameter of type T[] each array element of which has the info representing the fields of the records to be created.   
 
 ### typeCast
     Type: bool
@@ -1748,7 +1748,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
             // Define records of YOUR_RECORD_T.
             //--------------------------------
 
-            Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<YOUR_RECORD_T>> task = airtableBase.CreateMultipleRecordsGeneric<YOUR_RECORD_T>(TABLE_NAME, records, true);
+            Task<AirtableCreateReplaceMultipleRecordsGenericResponse<YOUR_RECORD_T>> task = airtableBase.CreateMultipleRecordsGeneric<YOUR_RECORD_T>(TABLE_NAME, records, true);
             var response = await task;
             if (!response.Success)
             {
@@ -2240,7 +2240,7 @@ Replace one or more records in a specific table using provided information in a 
 
 ## Syntax
 ```cs
-        public async Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<T>> ReplaceMultipleRecordsGeneric<T>(
+        public async Task<AirtableCreateReplaceMultipleRecordsGenericResponse<T>> ReplaceMultipleRecordsGeneric<T>(
             string tableIdOrName,
             T[] records,
             string[] ids,
@@ -2308,7 +2308,7 @@ readonly string appKey = YOUR_APP_KEY_OR_ACCESS_TOKEN;
                 // Define records of YOUR_RECORD_T.
                 //---------------------------
 
-                Task<AirtableCreateUpdateReplaceMultipleRecordsResponse<YOUR_RECORD_T> task = airtableBase.ReplaceMultipleRecordsGeneric<YOUR_RECORD_T>(TABLE_NAME, records, ids);
+                Task<AirtableCreateReplaceMultipleRecordsGenericResponse<YOUR_RECORD_T> task = airtableBase.ReplaceMultipleRecordsGeneric<YOUR_RECORD_T>(TABLE_NAME, records, ids);
                 var response = await task;
 
                 if (!response.Success)
