@@ -126,23 +126,23 @@ The AirtableCreateUpdateReplaceRecordResponse type exposes the following members
 | Record | gets the record created, updated, or replaced in the operation |
 
 ---------------
-# AirtableCreateReplaceRecordResponse`<T>` Class
+# AirtableCreateReplaceRecordGenericResponse`<T>` Class
 
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class AirtableCreateReplaceRecordResponse`<T>` : AirtableApiResponse
+public class AirtableCreateReplaceRecordGenericResponse`<T>` : AirtableApiResponse
 
-The AirtableCreateUpdateReplaceRecordResponse`<T>` type exposes the following members.
+The AirtableCreateReplaceRecordGenericResponse`<T>` type exposes the following members.
 
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| AirtableCreateReplaceRecordResponse`<T>`(AirtableApiException) | Initializes an instance of AirtableCreateReplaceRecordResponse`<T>` |
-| AirtableCreateReplaceRecordResponse`<T>`(AirtableRecord`<T>`) | Initializes an instance of AirtableCreateReplaceRecordResponse`<T>`|
+| AirtableCreateReplaceRecordGenericResponse`<T>`(AirtableApiException) | Initializes an instance of AirtableCreateReplaceRecordGenericResponse`<T>` |
+| AirtableCreateReplaceRecordGenericResponse`<T>`(AirtableRecord`<T>`) | Initializes an instance of AirtableCreateReplaceRecordGenericResponse`<T>`|
 
 ## Properties
 | Name | Description |
@@ -151,23 +151,23 @@ The AirtableCreateUpdateReplaceRecordResponse`<T>` type exposes the following me
 
 ---------------  
 
-# AirtableCreateReplaceMultipleRecordsResponse`<T>` Class
+# AirtableCreateReplaceMultipleRecordsGenericResponse`<T>` Class
 
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class AirtableCreateReplaceMultipleRecordsResponse`<T>` : AirtableApiResponse
+public class AirtableCreateReplaceMultipleRecordsGenericResponse`<T>` : AirtableApiResponse
 
-The AirtableCreateUpdateReplaceRecAirtableCreateReplaceMultipleRecordsResponserdResponse`<T>` type exposes the following members.
+The AirtableCreateReplaceMultipleRecordsGenericResponse`<T>` type exposes the following members.
 
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| AirtableCreateReplaceMultipleRecordsResponse`<T>`(AirtableApiException) | Initializes an instance of AirtableCreateReplaceMultipleRecordsResponse`<T>` |
-| AirtableCreateReplaceMultipleRecordsResponse`<T>`(AirtableRecord`<T>`) | Initializes an instance of AirtableCreateReplaceMultipleRecordsResponse`<T>`|
+| AirtableCreateReplaceMultipleRecordsGenericResponse`<T>`(AirtableApiException) | Initializes an instance of AirtableCreateReplaceMultipleRecordsGenericResponse`<T>` |
+| AirtableCreateReplaceMultipleRecordsGenericResponse`<T>`(AirtableRecord`<T>`) | Initializes an instance of AirtableCreateReplaceMultipleRecordsGenericResponse`<T>`|
 
 ## Properties
 | Name | Description |
