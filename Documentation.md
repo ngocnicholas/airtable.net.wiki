@@ -4,9 +4,9 @@ The AirtableBase type exposes the following members.
 
 | Name | Description |
 | --- | --- |
-| public AirtableBase(string, string) | initializes a new instance of AirtableBase with a specific API key or an access token, and a specific Base ID |
-| public AirtableBase(string, string, DelegatingHandler) | initializes a new instance of AirtableBase with a specific API key or an access token, a specific Base ID, and a customized HTTP delegating handler |
-| public AirtableBase(HttpClient, string, string) | initializes a new instance of AirtableBase with a HttpClient, a specific API key or an access token, a specific Base ID |
+| public AirtableBase(string, string?) | initializes a new instance of AirtableBase with a specific API key or an access token, and an optional Base ID |
+| public AirtableBase(string, string?, DelegatingHandler?) | initializes a new instance of AirtableBase with a specific API key or an access token, an optional Base ID, and an optional customized HTTP delegating handler |
+| public AirtableBase(HttpClient?, string?, string, DelegatingHandler?) | initializes a new instance of AirtableBase with a HttpClient, a specific API key or an access token, an optional Base ID, an optional DelegatingHandler | If the users provide their own HttpClient, they will own it and AirtableBase won't dispose it. | 
 
 ## Properties
 | Name | Description |
@@ -16,7 +16,11 @@ The AirtableBase type exposes the following members.
 ## Methods
 | Name | Description |
 | --- | --- |
+| [SetBaseId(string) ](#setbaseid-method) | Since the base ID is optional in the AirtableBase ctors so that the users can call base related APIs after AirtableBase is constructed.  In this case, if the users want to call the rest of API requiring a specific base ID, the users must call this method once before proceeding. |
 | [GetUserIdAndScopes(CancellationToken) ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
+| [ListBases(string?, CancellationToken) ](#listbases-method) | Returns the list of bases the token can access as an asynchronous operation, 1000 bases at a time. If there is another page to request, pass the offset in your next call to this method. |
+| [GetBaseSchema(BaseSchemaInclude[]?, string?, CancellationToken) ](#getbaseschema-method) | Returns the schema of the tables in the specified base as an asynchronous operation. If no base ID is passed in, the base ID already set in AirtableBase will be used. |
+| [CreateBase(string, string, TableConfig[], CancellationToken) ](#createbase-method) | Creates a new base with the provided tables and returns the schema for the newly created base as an asynchronous operation. |
 | [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
 | [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecordst-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
 | [RetrieveRecord(string, string, string, string, bool), CancellationToken](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
