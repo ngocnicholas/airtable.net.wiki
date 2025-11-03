@@ -131,7 +131,7 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
     using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
     {
-        Task<AirtableDeleteRecordResponse> task = airtableBase.GetUserIdAndScopes();
+        Task<AirtableGetUserIdAndScopesResponse> task = airtableBase.GetUserIdAndScopes();
         var response = await task;
         if (!response.Success)
         {
@@ -151,6 +151,22 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
             }
 
             // Report errorMessage
+        }
+        else
+        {
+            Assert.IsFalse(string.IsNullOrEmpty(response.UserId));
+            Console.WriteLine($"UserId is {response.UserId}");
+            if ((response.Scopes != null) && (response.Scopes.ToList<string>()).Count > 0)
+            {
+                foreach (var scope in response.Scopes)
+                {
+                    Console.WriteLine("Scope is {0}", scope);
+                }
+            }
+            else
+            {
+                Console.WriteLine("Scopes are empty");
+            }
         }
     }
 
@@ -298,6 +314,50 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using AirtableApiClient;
 
+## Syntax
+```cs
+        public async Task<AirtableGetBaseSchemaResponse> GetBaseSchema(
+            string? baseId = null,
+            BaseSchemaInclude[]? baseSchemaInclude = null, 
+            CancellationToken token = default(CancellationToken))
+```
+
+## Parameters
+### baseId
+    Type: string?
+    Optional, if specified, the schema of tables of this base will be returned. 
+    Otherwise, the schema of the tables of the base ID specified by SetBaseId(baseId).
+    SetBaseId may be called by the Airtable ctor of directly by users.
+ 
+### baseSchemaInclude 
+    Type: BaseSchemaInclude[]?
+    An optional field that, if specified, indicates the additional fields to include in the views object response.
+    Currently, this list only allows a single literal value visibleFieldIds (for views of type grid only)
+    For this reason BaseSchemaInclude is an enum with one single literal value visibleFieldIds.
+    See usage example in the Example section below.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation. 
+
+##  Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire
+response including content is read.
+
+## Example
+```cs
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
 readonly string appKeyOrAccessToken= YOUR_APP_KEY_OR_ACCESS_TOKEN;
 readonly string baseId = YOUR_BASE_ID;
 
@@ -346,7 +406,166 @@ readonly string baseId = YOUR_BASE_ID;
     }
 
 ```
-------------------
+----------------------
+
+# CreateBase Method
+Airtable.CreateBase(string, string, TableConfig[], CancellationToken)
+
+Creates a new base with the provided tables and returns the schema for the newly created base.
+
+Refer to field types for supported field types, the write format for field options, and other specifics for certain field types. Supported field types have a write format shown.
+
+At least one table and field must be specified. The first field in the fields array will be used as the table's primary field and must be a supported primary field type. Fields must have case-insensitive unique names within the table.
+
+A default grid view will be created with all fields visible for each provided table.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+   public async CreateTable(string nameOfBaseToCreate, string workspaceIdofBase, TableConfig[] tablesToCreate, CancellationToken token = default(CancellationToken))
+
+```
+
+## Parameters
+### nameOfBaseToCreate
+    Type: string
+    Name of base to be created
+
+### workspaceIdofBase
+    Type: string
+    ID of workspace that the base to be created will be in
+
+### tablesToCreate
+    Type: TableConfig[]
+    Array of TableConfig, each element of the array contains the list of fields for each table to be created in the new base.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation.
+
+## Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire response
+including content is read.
+
+## Example
+```cs
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string appKeyOrAccessToken= YOUR_APP_KEY_OR_ACCESS_TOKEN;
+readonly string baseName = YOUR_BASE_NAME;
+readonly string workspaceId = YOUR_WORKSPACE_ID;
+readonly string tableName = NAME_OF_TABLE_TO_BE_CREATED;
+
+```
+----------------------
+
+```cs
+
+    IFieldConfig[] fieldsForTable0 = new IFieldConfig[10];    // In this example, we have 10 fields in the 1st table to be created.
+
+    fieldsForTable0[0] = new SingleLineTextFieldConfig
+    {
+        Name = "Name",
+    };
+
+    fieldsForTable0[1] = new LongTextFieldConfig() { Name = "Notes" };
+    fieldsForTable0[2] = new AttachmentFieldConfig { Name = "Attachments" };
+
+    fieldsForTable0[3] = new CheckboxFieldConfig
+    {
+                Name = "Checkbox",
+                ConfigOptions = new CheckboxConfigOptions
+                {
+                    Icon = "xCheckbox",
+                    Color = "cyanBright"
+                }
+    };
+
+    fieldsForTable0[4] = new UrlFieldConfig() { Name = "URL" };
+
+    fieldsForTable0[5] = new PhoneFieldConfig { Name = "Phone Number" };
+
+    fieldsForTable0[6] = new NumberFieldConfig
+    {
+        Name = "Our House Worth",
+        ConfigOptions = new NumberConfigOptions { Precision = 3 }
+    };
+
+    fieldsForTable0[7] = new NumberFieldConfig { Name = "My savings", ConfigOptions = new NumberConfigOptions { Precision = 2 } };
+
+    fieldsForTable0[8] = new PercentFieldConfig { Name = "Percent", ConfigOptions = new PercentConfigOptions { Precision = 1 } }; 
+
+    fieldsForTable0[9] = new RatingFieldConfig
+    {
+        Name = "Rating",
+        ConfigOptions = new RatingConfigOptions
+        {
+            Max = 5,
+            Color = "orangeBright",
+            Icon = "star"
+        }
+    };
+
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken))
+    {
+        TableConfig[] tableConfigs = new TableConfig[1];    // In this example we will create only one table in the new base to be created
+        tableConfigs[0] = new TableConfig
+        {
+            Name = NAME_OF_TABLE_TO_BE_CREATED,
+            Description = "Some description for this table",
+            Fields = fieldsForTable0!
+        };
+
+        Task<AirtableCreateBaseResponse> task = airtableBase.CrateBase(NAME_OF_BASE_TO_BE_CREATED, YOUR_WORKSPACE_ID, tableConfigs);
+
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+        else
+        {
+            IEnumerable<TableModel>? tables = response!.Tables;
+            Assert.IsNotNull(tables);
+            Assert.IsTrue(tables.Count() > 0);
+            var tableModel = tables.First();  // In this example, we only created one table in the newly created new base.
+                                              // tableModel represents the schema of the new table.
+            var fields = tableModel.Fields;
+
+            // now you can do something with the table schema such as using all the fields in tis table.
+        }
+    }
+
+```
+----------------------
 
 # ListRecords Method
 Airtable.ListRecords(string, string, IEnumerable<string>, string, int?, int?, IEnumerable<[Sort](https://github.com/ngocnicholas/airtable.net/wiki/Sort)>, string, string, string, string, bool, bool?, CancellationToken))
