@@ -19,7 +19,7 @@ The AirtableBase type exposes the following members.
 | [SetBaseId(string) ](#setbaseid-method) | Since the base ID is optional in the AirtableBase ctors so that the users can call base related APIs after AirtableBase is constructed.  In this case, if the users want to call the rest of API requiring a specific base ID, the users must call this method once before proceeding. |
 | [GetUserIdAndScopes(CancellationToken) ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
 | [ListBases(string?, CancellationToken) ](#listbases-method) | Returns the list of bases the token can access as an asynchronous operation, 1000 bases at a time. If there is another page to request, pass the offset in your next call to this method. |
-| [GetBaseSchema(BaseSchemaInclude[]?, string?, CancellationToken) ](#getbaseschema-method) | Returns the schema of the tables in the specified base as an asynchronous operation. If no base ID is passed in, the base ID already set in AirtableBase will be used. |
+| [GetBaseSchema(string?, BaseSchemaInclude[]?, CancellationToken) ](#getbaseschema-method) | Returns the schema of the tables in the specified base as an asynchronous operation. If no base ID is passed in, the base ID already set in AirtableBase will be used. |
 | [CreateBase(string, string, TableConfig[], CancellationToken) ](#createbase-method) | Creates a new base with the provided tables and returns the schema for the newly created base as an asynchronous operation. |
 | [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
 | [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecordst-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
@@ -55,6 +55,33 @@ The AirtableBase type exposes the following members.
 [Google]: http://www.google.com/
 
 -----------------------------
+
+# SetBaseId Method
+AirtableBase.SetBaseId (string)
+
+Since the base ID is optional in the AirtableBase ctors so that the users can call base related APIs after AirtableBase is constructed.
+In this case, if the users want to call any of the APIs requiring a specific base ID, the users must call this method once
+to set the base ID before proceeding.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public void SetBaseId(string baseId)
+
+```
+
+## Parameters
+### baseId
+    Type: string
+    The base ID to be use from now on.
+
+## Return Value
+void
+
+-------------------------------
 
 # GetUserIdAndScopes Method
 AirtableBase.GetUserIdAndScopes (CancellationToken)
@@ -124,6 +151,197 @@ readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
             }
 
             // Report errorMessage
+        }
+    }
+
+```
+------------------
+
+# ListBases Method
+Airtable.ListBases(string?, CancellationToken)
+
+Returns the list of bases the token can access, 1000 bases at a time. If there is another page to request, pass the offset into subsequence calls. This method is an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public async Task<AirtableListBasesResponse> ListBases(
+            string? offset = null, 
+            CancellationToken token = default(CancellationToken))
+```
+
+## Parameters
+### offset
+    Type: string?
+    An optional field that, if specified, list bases starting from this offset.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation. 
+
+##  Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire
+response including content is read.
+
+## Example
+```cs
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string appKeyOrAccessToken= YOUR_APP_KEY_OR_ACCESS_TOKEN;
+
+```
+----------------------
+
+```cs
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken))
+    {
+        Task<AirtableListBasesResponse> task = airtableBase.ListBases();    // List bases, 1000 at a time, your token can access
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+        else
+        {
+            string? offset = response!.Offset;  // Save this offset. If non null, use it in your subsequent calls of ListBases()
+            IEnumerable<BaseModel>? bases = response!.Bases;
+            Assert.IsNotNull(bases);
+            Assert.IsTrue(bases.Count() > 0);
+            foreach (var airBase in bases)
+            {
+                // Do something with each base in the list.
+            }
+        }
+    }
+
+```
+------------------
+
+# GetBaseSchema Method
+Airtable.GetBaseSchema(string?, BaseSchemaInclude[]?, CancellationToken)
+
+Returns the schema of the tables in the specified base. This method is an asynchronous operation.
+
+**Namespace:** AirtableApiClient
+
+**Assembly:** AirtableApiClient.dll
+
+## Syntax
+```cs
+        public async Task<AirtableGetBaseSchemaResponse> GetBaseSchema(
+            string? baseId = null,
+            BaseSchemaInclude[]? baseSchemaInclude = null, 
+            CancellationToken token = default(CancellationToken))
+```
+
+## Parameters
+### baseId
+    Type: string?
+    Optional, if specified, the schema of tables of this base will be returned. 
+    Otherwise, the schema of the tables of the base ID specified by SetBaseId(baseId).
+    SetBaseId may be called by the Airtable ctor of directly by users.
+ 
+### baseSchemaInclude 
+    Type: BaseSchemaInclude[]?
+    An optional field that, if specified, indicates the additional fields to include in the views object response.
+    Currently, this list only allows a single literal value visibleFieldIds (for views of type grid only)
+    For this reason BaseSchemaInclude is an enum with one single literal value visibleFieldIds.
+    See usage example in the Example section below.
+
+### token
+    Type: CancellationToken
+    An optional field for providing a means to cancel the operation. 
+
+##  Return Value
+The task object representing the asynchronous operation.
+
+## Remarks
+This operation will not block. The returned task object will complete once the entire
+response including content is read.
+
+## Example
+```cs
+using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AirtableApiClient;
+
+readonly string appKeyOrAccessToken= YOUR_APP_KEY_OR_ACCESS_TOKEN;
+readonly string baseId = YOUR_BASE_ID;
+
+```
+----------------------
+
+```cs
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        BaseSchemaInclude[] scInclude = new BaseSchemaInclude[1];
+        scInclude[0] = BaseSchemaInclude.visibleFieldIds;
+
+        // Base ID passed in AirtableBase ctor earlier will be used so no need to pass in baseId here.
+        Task<AirtableGetBaseSchemaResponse> task = airtableBase.GetBaseSchema(baseId: null, scInclude);
+
+        var response = await task;
+        if (!response.Success)
+        {
+            string errorMessage = null;
+            if (response.AirtableApiError is AirtableApiException)
+            {
+                errorMessage = response.AirtableApiError.ErrorMessage;
+                if (response.AirtableApiError is AirtableInvalidRequestException)
+                {
+                    errorMessage += "\nDetailed error message: ";
+                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
+                }
+                else
+                {
+                    errorMessage = "Unknown error";
+                }
+            }
+
+            // Report errorMessage
+        }
+        else
+        {
+            IEnumerable<TableModel>? tables = response!.Tables;
+            Assert.IsNotNull(tables);
+            Assert.IsTrue(tables.Count() > 0);
+            foreach (var tableModel in tables)
+            {
+                // do something with each tableModel which is the table schema
+            }
         }
     }
 
