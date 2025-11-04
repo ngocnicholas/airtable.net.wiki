@@ -16,4 +16,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| ModelOptions | options of the specific FieldModel |
+| ModelOptions | options of the specific FieldModel such as CreatedTimeModelOptions, CurrencyModelOptions, DateModelOptions...|
