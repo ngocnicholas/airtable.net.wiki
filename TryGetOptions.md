@@ -1,5 +1,5 @@
 # TryGetOptions Method
-AirtableBase.TryGetOptions (CancellationToken)
+AirtableBase.TryGetOptions
 
 Get the FieldModel options without throwing.
 
