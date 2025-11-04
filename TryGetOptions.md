@@ -21,6 +21,7 @@ Get the FieldModel options without throwing.
 f.ModelOptions if it's not null.
 
 ## Example
+
 ```cs
 using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -31,54 +32,38 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using AirtableApiClient;
 
+readonly string appKeyOrAccessToken= YOUR_APP_KEY_OR_ACCESS_TOKEN;
 readonly string baseId = YOUR_BASE_ID;
-readonly string appKeyOrAccessToken = YOUR_APP_KEY_OR_ACCESS_TOKEN;
 
 ```
--------------------------------
+----------------------
 
 ```cs
+    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
+    {
+        BaseSchemaInclude[] scInclude = new BaseSchemaInclude[1];
+        scInclude[0] = BaseSchemaInclude.visibleFieldIds;
 
-    using (AirtableBase airtableBase = new AirtableBase(appKeyOrAccessToken, baseId))
-    {
-        Task<AirtableGetUserIdAndScopesResponse> task = airtableBase.GetUserIdAndScopes();
-        var response = await task;
-        if (!response.Success)
-        {
-            string errorMessage = null;
-            if (response.AirtableApiError is AirtableApiException)
-            {
-                errorMessage = response.AirtableApiError.ErrorMessage;
-                if (response.AirtableApiError is AirtableInvalidRequestException)
-                {
-                    errorMessage += "\nDetailed error message: ";
-                    errorMessage += response.AirtableApiError.DetailedErrorMessage;
-                }
-                else
-                {
-                    errorMessage = "Unknown error";
-                }
-            }
+        // Base ID passed in AirtableBase ctor earlier will be used so no need to pass in baseId here.
+        Task<AirtableGetBaseSchemaResponse> task = airtableBase.GetBaseSchema(baseId: null, scInclude);
 
-            // Report errorMessage
+        var response = await task;
+        if (!response.Success)
+        {
+           // report error
         }
         else
-        {
-            Assert.IsFalse(string.IsNullOrEmpty(response.UserId));
-            Console.WriteLine($"UserId is {response.UserId}");
-            if ((response.Scopes != null) && (response.Scopes.ToList<string>()).Count > 0)
+        {
+            IEnumerable<TableModel>? tables = response!.Tables;
+            Assert.IsNotNull(tables);
+            Assert.IsTrue(tables.Count() > 0);
+            // Assume that we knew the field below is a LookupModelOptions, let's get its value:
+            if (tables[0].Fields[18].TryGetOptions<LookupModelOptions>(out var opts))
             {
-                foreach (var scope in response.Scopes)
-                {
-                    Console.WriteLine("Scope is {0}", scope);
-                }
+                Console.WriteLine("Type of Result is:{0}", opts.Result!.GetType().Name);
             }
-            else
-            {
-                Console.WriteLine("Scopes are empty");
-            }
-        }
-    }
+        }
+    }
 
 ```
-------------------
+----------------------
