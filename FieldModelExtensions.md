@@ -16,5 +16,5 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| RequireOptions |
-| TryGetOptions |
+| [RequireOptions\<TOpts\>(this, FieldModel f)](#requireOptions-method) | Helper function for accessing Field Options |
+| [TryGetOptions(this FieldModel f, out TOpts? options)](#trygetoptions-method) | Non-throwing Helper function for accessing Field Options |
