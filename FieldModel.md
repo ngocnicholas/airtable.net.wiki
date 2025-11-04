@@ -1,4 +1,4 @@
-# CreatedBase Class
+# FieldModel Class
 
 **Namespace:** AirtableApiClient
 
