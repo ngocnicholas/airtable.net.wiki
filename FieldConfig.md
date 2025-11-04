@@ -16,4 +16,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| ConfigOptions | options of the specific FieldConfig |
+| ConfigOptions | options of the specific FieldConfig such as AiTextModelOptions, AttachmentModelOptions, CheckboxModelOptions ... |
