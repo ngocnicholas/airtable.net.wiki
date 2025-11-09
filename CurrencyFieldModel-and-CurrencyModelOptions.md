@@ -24,5 +24,5 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Precision | Indicates the number of digits shown to right of the decimal point (0-7 inclusive) 
+| Precision | Indicates the number of digits shown to right of the decimal point (0-7 inclusive) |
 | Symbol | 
