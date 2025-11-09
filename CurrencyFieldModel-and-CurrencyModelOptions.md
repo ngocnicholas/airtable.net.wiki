@@ -1,4 +1,4 @@
-# CurrencyFieldModel Class and CurrencyModelOptions class
+# CurrencyFieldModel Class and CurrencyModelOptions Class
 
 **Namespace:** AirtableApiClient
 
