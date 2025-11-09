@@ -5,6 +5,7 @@
 
 ## Syntax
 public class ChoiceModelOptions
+
 public class ChoiceConfigOptions 
 
 The ChoiceModelOptions and ChoiceConfigOptions types expose the following members.
