@@ -108,5 +108,9 @@
      4. [FieldModelExtensions](https://github.com/ngocnicholas/airtable.net/wiki/FieldModelExtensions)
          1. [TryGetOptions](https://github.com/ngocnicholas/airtable.net/wiki/TryGetOptions)
          2. [RequireOptions](https://github.com/ngocnicholas/airtable.net/wiki/RequireOptions)
+16. [TableConfig](https://github.com/ngocnicholas/airtable.net/wiki/TableConfig)
+     1. [IFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/IFieldConfig)
+         1. [FieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/FieldConfig)
+            1. [AttachmentFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/AttachmentFieldConfig)
 
 <br>[Airtable]: http://www.airtable.com
