@@ -73,7 +73,7 @@
              4. [BarcodeFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/BarcodeFieldModel)
              5. [ButtonFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/ButtonFieldModel)
              6. [CheckboxFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/CheckboxFieldModel)
-                 1. [CheckboxModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/CheckboxModelOPtions-and-CheckboxConfigOptions)
+                 1. [CheckboxModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/CheckboxModelOptions-and-CheckboxConfigOptions)
              7. [CollaboratorFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/CollaboratorFieldModel)
              8. [CountFieldModel-and-CountModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/CountFieldModel-and-CountModelOptions)
              9. [CreatedByFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/CreatedByFieldModel)
