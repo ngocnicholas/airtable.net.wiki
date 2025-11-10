@@ -105,5 +105,8 @@
              32. [SyncSourceFieldModel-and-SyncSourceModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/SyncSourceFieldModel-and-SyncSourceModelOptions)
              33. [UrlFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/UrlFieldModel)
              34. [UnknownFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/UnknownFieldModel)
+     4. [FieldModelExtensions](https://github.com/ngocnicholas/airtable.net/wiki/FieldModelExtensions)
+         1. [TryGetOptions](https://github.com/ngocnicholas/airtable.net/wiki/TryGetOptions)
+         2. [RequireOptions](https://github.com/ngocnicholas/airtable.net/wiki/RequireOptions)
 
 <br>[Airtable]: http://www.airtable.com
