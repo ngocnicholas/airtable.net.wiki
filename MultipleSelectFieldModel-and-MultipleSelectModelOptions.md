@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class MultipleSelectFieldModel
+public class MultipleSelectFieldModel : FieldModel<MultipleSelectdModelOptions>
 
 The MultipleSelectFieldModel type exposes the following members.
 
@@ -13,7 +13,7 @@ The MultipleSelectFieldModel type exposes the following members.
 Default constructor
 
 ## Syntax
-public class MultipleSelectdModelOptions
+public class MultipleSelectdModelOptions: ChoiceModelOptions
 
 The MultipleSelectdModelOptions type exposes the following members.
 
