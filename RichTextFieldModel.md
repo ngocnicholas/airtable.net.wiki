@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class RichTextFieldModel
+public class RichTextFieldModel : FieldModel
 
 The RichTextFieldModel type exposes the following members.
 
