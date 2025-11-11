@@ -4,9 +4,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class CollaboratorFieldConfig
+public class CollaboratorFieldConfig : FieldConfig
 
-The CollaboratorFieldConfig type exposes the following members.
+The CollaboratorFieldConfig type exposes the following members:
 
 ## Constructors
 Default constructor
