@@ -127,6 +127,12 @@
             6. [DurationFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/DurationFieldConfig)
                 1. [DurationConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/DurationModelOptions-and-DurationConfigOptions)
             7. [EmailFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/EmailFieldConfig)
-
+            8. [LinkToAnotherRecordFieldConfig-and-LinkToAnotherRecordConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/LinkToAnotherRecordFieldConfig-and-LinkToAnotherRecordConfigOptions)
+            9. [LongTextFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/LongTextFieldConfig)
+            10. [MultipleCollaboratorFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/MultipleCollaboratorFieldConfig)
+            11. [MultipleSelectFieldConfig-and-MultipleSelectdConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldConfig-and-MultipleSelectdConfigOptions)
+                 1. [ChoiceModelOptions-and-ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
+            12. [NumberFieldConfig-and-NumberConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldConfig-and-NumberConfigOptions)
+                 1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionConfigOptions)
 
 <br>[Airtable]: http://www.airtable.com
