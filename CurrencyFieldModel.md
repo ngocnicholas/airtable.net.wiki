@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class CurrencyFieldModel : FieldModel<CurrencyModelOptions>: 
+public class CurrencyFieldModel : FieldModel\<CurrencyModelOptions\> 
 
 The CurrencyFieldModel type exposes the following members.
 
