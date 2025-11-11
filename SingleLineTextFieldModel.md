@@ -1,4 +1,5 @@
 # SingleLineTextFieldModel Class
+
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
