@@ -102,7 +102,8 @@
                  1. [PrecisionModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
              25. [PercentFieldModel-and-PercentModelOptions)](https://github.com/ngocnicholas/airtable.net/wiki/PercentFieldModel-and-PercentModelOptions)
              26. [PhoneFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/PhoneFieldModel)
-             27. [RatingFieldModel-and-RatingModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/RatingFieldModel-and-RatingModelOptions)
+             27. [RatingFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/RatingFieldModel)
+                  1. [RatingModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/RatingModelOptions-and-RatingConfigOptions)
              28. [RichTextFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/RichTextFieldModel)
              29. [RollupFieldModel-and-RollupModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/RollupFieldModel-and-RollupModelOptions)
              30. [SingleLineTextFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/SingleLineTextFieldModel)
@@ -135,5 +136,8 @@
             12. [NumberFieldConfig-and-NumberConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldConfig-and-NumberConfigOptions)
                  1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
             13. [PercentFieldConfig-and-PercentConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PercentFieldConfig-and-PercentConfigOptions)
-            14. 
+            14. [RatingFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/RatingFieldConfig)
+                 1. [RatingConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/RatingModelOptions-and-RatingConfigOptions)
+
+
 <br>[Airtable]: http://www.airtable.com
