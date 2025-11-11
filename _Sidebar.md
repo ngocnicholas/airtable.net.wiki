@@ -140,8 +140,13 @@
             14. [NumberFieldConfig-and-NumberConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldConfig-and-NumberConfigOptions)
                  1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
             15. [PercentFieldConfig-and-PercentConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PercentFieldConfig-and-PercentConfigOptions)
-            16. [RatingFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/RatingFieldConfig)
+            16. [PhoneFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/PhoneFieldConfig)
+            17. [RatingFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/RatingFieldConfig)
                  1. [RatingConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/RatingModelOptions-and-RatingConfigOptions)
+            18. [RichTextFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/RichTextFieldConfig)
+            19. [SingleLineTextFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/SingleLineTextFieldConfig)
+            20. [SingleSelectFieldConfig-and-SingleSelectdConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/SingleSelectFieldConfig-and-SingleSelectdConfigOptions)
+            21. [UrlFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/UrlFieldConfig)
 
 
 <br>[Airtable]: http://www.airtable.com
