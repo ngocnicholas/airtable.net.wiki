@@ -13,7 +13,7 @@ The NumberFieldConfig type exposes the following members.
 Default constructor
 
 ## Syntax
-public class NumberConfigOptions : PrecisionConfigOptions
+public class NumberConfigOptions : [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
 
 The NumberConfigOptions type exposes the following members.
 
