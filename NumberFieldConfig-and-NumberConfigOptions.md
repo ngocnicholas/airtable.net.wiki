@@ -21,5 +21,5 @@ The NumberConfigOptions type exposes the following members.
 Default constructor
 
 ## Properties
-See [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionConfigOptions)
+See [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
 
