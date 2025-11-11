@@ -13,7 +13,7 @@ The MultipleSelectFieldConfig type exposes the following members.
 Default constructor
 
 ## Syntax
-public class MultipleSelectConfigOptions : ChoiceConfigOptions
+public class MultipleSelectConfigOptions : [ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
 
 The MultipleSelectConfigOptions type exposes the following members.
 
