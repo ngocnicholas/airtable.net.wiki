@@ -99,7 +99,7 @@
              23. [MultipleSelectFieldModel-and-MultipleSelectdModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldModel-and-MultipleSelectModelOptions)
                  1. [ChoiceModelOptions-and-ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
              24. [NumberFieldModel-and-NumberModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldModel-and-NumberModelOptions)
-                 1. [PrecisionModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions)
+                 1. [PrecisionModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
              25. [PercentFieldModel-and-PercentModelOptions)](https://github.com/ngocnicholas/airtable.net/wiki/PercentFieldModel-and-PercentModelOptions)
              26. [PhoneFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/PhoneFieldModel)
              27. [RatingFieldModel-and-RatingModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/RatingFieldModel-and-RatingModelOptions)
@@ -133,6 +133,6 @@
             11. [MultipleSelectFieldConfig-and-MultipleSelectdConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldConfig-and-MultipleSelectConfigOptions)
                  1. [ChoiceModelOptions-and-ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
             12. [NumberFieldConfig-and-NumberConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldConfig-and-NumberConfigOptions)
-                 1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionConfigOptions)
+                 1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
 
 <br>[Airtable]: http://www.airtable.com
