@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class SingleSelectFieldModel
+public class SingleSelectFieldModel : FieldModel\<SingleSelectdModelOptions\>
 
 The SingleSelectFieldModel type exposes the following members.
 
@@ -13,7 +13,7 @@ The SingleSelectFieldModel type exposes the following members.
 Default constructor
 
 ## Syntax
-public class SingleSelectdModelOptions
+public class SingleSelectdModelOptions : ChoiceModelOptions
 
 The SingleSelectdModelOptions type exposes the following members.
 
