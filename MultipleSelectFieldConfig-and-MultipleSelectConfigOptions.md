@@ -21,5 +21,5 @@ The MultipleSelectConfigOptions type exposes the following members.
 Default constructor
 
 ## Properties
-See [ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceConfigOptions)
+See [ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
 
