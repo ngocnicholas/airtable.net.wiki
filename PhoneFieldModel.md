@@ -4,7 +4,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class PhoneFieldModel
+public class PhoneFieldModel : FieldModel
 
 The PhoneFieldModel types expose the following members.
 
