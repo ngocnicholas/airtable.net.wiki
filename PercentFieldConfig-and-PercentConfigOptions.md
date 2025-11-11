@@ -12,7 +12,7 @@ The PercentFieldConfig types expose the following members.
 Default constructor
 
 ## Syntax
-public class PercentConfigOptions : PrecisionConfigOptions 
+public class PercentConfigOptions : [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions) 
 
 The PercentConfigOptions types expose the following members.
 
