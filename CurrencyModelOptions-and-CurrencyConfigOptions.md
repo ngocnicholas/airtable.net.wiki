@@ -7,7 +7,7 @@
 ## Syntax
 public class CurrencyModelOptions
 
-public class CurrencyConfigOptions 
+public class CurrencyConfigOptions : CurrencyModelOptions
 
 The CurrencyModelOptions and CurrencyConfigOptions types expose the following members.
 
