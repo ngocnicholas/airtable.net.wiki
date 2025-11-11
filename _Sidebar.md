@@ -130,7 +130,7 @@
             8. [LinkToAnotherRecordFieldConfig-and-LinkToAnotherRecordConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/LinkToAnotherRecordFieldConfig-and-LinkToAnotherRecordConfigOptions)
             9. [LongTextFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/LongTextFieldConfig)
             10. [MultipleCollaboratorFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/MultipleCollaboratorFieldConfig)
-            11. [MultipleSelectFieldConfig-and-MultipleSelectdConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldConfig-and-MultipleSelectdConfigOptions)
+            11. [MultipleSelectFieldConfig-and-MultipleSelectdConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldConfig-and-MultipleSelectConfigOptions)
                  1. [ChoiceModelOptions-and-ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
             12. [NumberFieldConfig-and-NumberConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldConfig-and-NumberConfigOptions)
                  1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionConfigOptions)
