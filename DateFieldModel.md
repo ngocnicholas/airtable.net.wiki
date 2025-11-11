@@ -1,5 +1,4 @@
-# DateFieldModel Class and DateModelOptions Class
-
+# DateFieldModel Class
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
@@ -19,9 +18,3 @@ The DateModelOptions type exposes the following members.
 
 ## Constructors
 Default constructor
-
-## Properties
-
-| Name | Description |
-| --- | --- |
-| DateFormat | 
