@@ -16,4 +16,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| ConfigOptions | options of the specific FieldConfig such as CheckboxConfigOptions, CurrencyConfigOptions, DateConfigOptions... |
+| ConfigOptions | options of the specific FieldConfig such as [CheckboxConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/CheckboxFieldConfig), [CurrencyConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/CurrencyModelOptions-and-CurrencyConfigOptions), [DateConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/DateFieldConfig) ... |
