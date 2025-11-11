@@ -1,4 +1,4 @@
-# DateFieldModel Class
+# DateFieldConfig Class
 **Namespace:** AirtableApiClient
 
 **Assembly:** AirtableApiClient.dll
