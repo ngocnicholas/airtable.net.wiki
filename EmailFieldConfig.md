@@ -4,7 +4,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class EmailFieldConfig 
+public class EmailFieldConfig : FieldConfig
 
 The EmailFieldConfig type exposes the following members.
 
