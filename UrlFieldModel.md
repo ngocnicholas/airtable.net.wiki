@@ -4,7 +4,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class UrlFieldModel
+public class UrlFieldModel : FieldModel
 
 The UrlFieldModel type exposes the following members.
 
