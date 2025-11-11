@@ -134,5 +134,6 @@
                  1. [ChoiceModelOptions-and-ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
             12. [NumberFieldConfig-and-NumberConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldConfig-and-NumberConfigOptions)
                  1. [PrecisionConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
-
+            13. [PercentFieldConfig-and-PercentConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/PercentFieldConfig-and-PercentConfigOptions)
+            14. 
 <br>[Airtable]: http://www.airtable.com
