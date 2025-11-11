@@ -96,7 +96,7 @@
              20. [LongTextFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/LongTextFieldModel)
              21. [LookupFieldModel-and-LookupModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/LookupFieldModel-and-LookupModelOptions)
              22. [MultipleCollaboratorFieldModel](https://github.com/ngocnicholas/airtable.net/wiki/MultipleCollaboratorFieldModel)
-             23. [MultipleSelectFieldModel-and-MultipleSelectdModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldModel-and-MultipleSelectdModelOptions)
+             23. [MultipleSelectFieldModel-and-MultipleSelectdModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/MultipleSelectFieldModel-and-MultipleSelectModelOptions)
                  1. [ChoiceModelOptions-and-ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
              24. [NumberFieldModel-and-NumberModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/NumberFieldModel-and-NumberModelOptions)
                  1. [PrecisionModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions)
