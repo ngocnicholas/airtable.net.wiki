@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class CountFieldModel
+public class CountFieldModel : FieldModel\<CountModelOptions\>
 
 The CountFieldModel type exposes the following members.
 
