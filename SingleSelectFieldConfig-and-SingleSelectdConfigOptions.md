@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class ingleSelectFieldConfig : FieldConfig<SingleSelectConfigOptions>
+public class SingleSelectFieldConfig : FieldConfig\<SingleSelectConfigOptions\>
 
 The ingleSelectFieldConfig type exposes the following members.
 
@@ -13,7 +13,7 @@ The ingleSelectFieldConfig type exposes the following members.
 Default constructor
 
 ## Syntax
-public class SingleSelectConfigOptions : ChoiceConfigOptions
+public class SingleSelectConfigOptions : [ChoiceConfigOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
 
 The SingleSelectConfigOptions type exposes the following members.
 
