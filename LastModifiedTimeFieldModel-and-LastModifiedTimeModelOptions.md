@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class LastModifiedTimeFieldModel
+public class LastModifiedTimeFieldModel : FieldModel\<LastModifiedTimeModelOptions\>
 
-The LastModifiedTimeFieldModel type exposes the following members.
+The LastModifiedTimeFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
@@ -15,7 +15,7 @@ Default constructor
 ## Syntax
 public class LastModifiedTimeModelOptions
 
-The LastModifiedTimeModelOptions type exposes the following members.
+The LastModifiedTimeModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
