@@ -16,4 +16,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Tables | an array of TableModel |
+| Tables | an array of [TableModel](https://github.com/ngocnicholas/airtable.net/wiki/TableModel) |
