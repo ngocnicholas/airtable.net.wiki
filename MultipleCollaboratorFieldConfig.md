@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class MultipleCollaboratorFieldConfig : FieldConfig
+public class MultipleCollaboratorFieldConfig : [FieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/FieldConfig)
 
 The MultipleCollaboratorFieldConfig type exposes the following members:
 
