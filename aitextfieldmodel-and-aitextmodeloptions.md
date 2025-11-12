@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class AiTextFieldModel 
+public sealed class AiTextFieldModel : FieldModel\<AiTextModelOptions\> 
 
 The AiTextFieldModel type exposes the following members.
 
@@ -24,7 +24,7 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| Prompt | heterogeneous types: optional<array of (strings | objects of the class PromptItem)> |
+| Prompt | heterogeneous types: optional\<array of (strings \| objects of the class PromptItem)\> |
 | ReferencedFieldIds | A list of Field IDs referred to in all the PromptItems of Prompt |
 
 ## Syntax
