@@ -4,9 +4,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class BarcodeFieldModel
+public class BarcodeFieldModel : FieldModel
 
-The BarcodeFieldModel type exposes the following members.
+The BarcodeFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
