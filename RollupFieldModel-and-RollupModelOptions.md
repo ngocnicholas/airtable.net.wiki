@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class RollupFieldModel
+public class RollupFieldModel : FieldModel\<RollupModelOptions\>
 
-The RollupFieldModel type exposes the following members.
+The RollupFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
@@ -15,7 +15,7 @@ Default constructor
 ## Syntax
 public class RollupModelOptions
 
-The RollupModelOptions type exposes the following members.
+The RollupModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
