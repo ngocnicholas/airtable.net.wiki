@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class LookupFieldModel
+public class LookupFieldModel : FieldModel\<LookupModelOptions\>
 
-The LookupFieldModel type exposes the following members.
+The LookupFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
@@ -15,7 +15,7 @@ Default constructor
 ## Syntax
 public class LookupModelOptions
 
-The LookupModelOptions exposes the following members.
+The LookupModelOptions exposes the following members:
 
 ## Constructors
 Default constructor
