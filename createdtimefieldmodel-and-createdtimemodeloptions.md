@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class CreatedTimeFieldModel
+public class CreatedTimeFieldModel : FieldModel\<CreatedTimeModelOptions\>
 
-The CreatedTimeFieldModel type exposes the following members.
+The CreatedTimeFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
@@ -15,7 +15,7 @@ Default constructor
 ## Syntax
 public class CreatedTimeModelOptions
 
-The CreatedTimeModelOptions type exposes the following members.
+The CreatedTimeModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
