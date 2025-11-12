@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class LinkToAnotherRecordFieldModel
+public class LinkToAnotherRecordFieldModel : FieldModel\<LinkToAnotherRecordModelOptions\>
 
-The LinkToAnotherRecordFieldModel type exposes the following members.
+The LinkToAnotherRecordFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
@@ -15,7 +15,7 @@ Default constructor
 ## Syntax
 public class LinkToAnotherRecordModelOptions
 
-The LinkToAnotherRecordModelOptions type exposes the following members.
+The LinkToAnotherRecordModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
