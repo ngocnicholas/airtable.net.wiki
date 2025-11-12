@@ -18,4 +18,4 @@ Default constructor
 | --- | --- |
 | Name | string |
 | Description | optional\<string\> |
-| Fields | array of IFieldConfig objects |
+| Fields | array of [IFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/IFieldConfig) objects |
