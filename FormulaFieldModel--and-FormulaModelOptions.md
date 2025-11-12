@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class FormulaFieldModel 
+public class FormulaFieldModel : FieldModel\<FormulaModelOptions\>
 
-The FormulaFieldModel type exposes the following members.
+The FormulaFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
@@ -15,7 +15,7 @@ Default constructor
 ## Syntax
 public class FormulaModelOptions
 
-The FormulaModelOptions type exposes the following members.
+The FormulaModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
