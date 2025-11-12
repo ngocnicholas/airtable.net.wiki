@@ -20,7 +20,7 @@ The AirtableBase type exposes the following members.
 | [GetUserIdAndScopes(CancellationToken) ](#getUseridandscopes-method) | Get the user ID of the access token and the scopes granted to this user ID. |
 | [ListBases(string?, CancellationToken) ](#listbases-method) | Returns the list of bases the token can access as an asynchronous operation, 1000 bases at a time. If there is another page to request, pass the offset in your next call to this method. |
 | [GetBaseSchema(string?, BaseSchemaInclude[]?, CancellationToken) ](#getbaseschema-method) | Returns the schema of the tables in the specified base as an asynchronous operation. If no base ID is passed in, the base ID already set in AirtableBase will be used. |
-| [CreateBase(string, string, TableConfig[], CancellationToken) ](#createbase-method) | Creates a new base with the provided tables and returns the schema for the newly created base as an asynchronous operation. |
+| [CreateBase(string, string, [TableConfig](https://github.com/ngocnicholas/airtable.net/wiki/TableConfig)[], CancellationToken) ](#createbase-method) | Creates a new base with the provided tables and returns the schema for the newly created base as an asynchronous operation. |
 | [ListRecords(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecords-method) | Get a list of records in a specific table as an asynchronous operation. |
 | [ListRecords`<T>`(string, string, IEnumerable<string>, string int?, int?, IEnumerable<Sort>, string, string, string, string, bool, bool?, CancellationToken)](#listrecordst-method) | Get a list of record`<T>` in a specific table as an asynchronous operation. The fields of each record are deserialized to type `<T>`. |
 | [RetrieveRecord(string, string, string, string, bool), CancellationToken](#retrieverecord-method) | Retrieve a record with a specific id from a specific table as an asynchronous operation. |
@@ -439,7 +439,7 @@ A default grid view will be created with all fields visible for each provided ta
     ID of workspace that the base to be created will be in
 
 ### tablesToCreate
-    Type: TableConfig[]
+    Type: [TableConfig](https://github.com/ngocnicholas/airtable.net/wiki/TableConfig)[]
     Array of TableConfig, each element of the array contains the list of fields for each table to be created in the new base.
 
 ### token
