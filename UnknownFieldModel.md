@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class UnknownFieldModel
+public class UnknownFieldModel : [FieldModel](https://github.com/ngocnicholas/airtable.net/wiki/FieldModel)
 
-The UnknownFieldModel type exposes the following members.
+The UnknownFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
