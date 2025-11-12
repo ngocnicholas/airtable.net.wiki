@@ -7,6 +7,8 @@
 ## Syntax
 public class DateModelOptions 
 
+public class DateModelOptions
+
 public class DateConfigOptions : DateModelOptions
 
 The DateModelOptions and DateConfigOptions types expose the following members.
@@ -18,4 +20,4 @@ Default constructor
 
 | Name | Description |
 | --- | --- |
-| DateFormat | 
+| [DateFormat](https://github.com/ngocnicholas/airtable.net/wiki/DateFormat) | 
