@@ -116,7 +116,7 @@
          2. [RequireOptions](https://github.com/ngocnicholas/airtable.net/wiki/RequireOptions)
 16. [TableConfig](https://github.com/ngocnicholas/airtable.net/wiki/TableConfig)
      1. [IFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/IFieldConfig)
-         1. [Filed](https://github.com/ngocnicholas/airtable.net/wiki/Field)
+         1. [Field](https://github.com/ngocnicholas/airtable.net/wiki/Field)
          2. [FieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/FieldConfig)
             1. [AttachmentFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/AttachmentFieldConfig)
             2. [BarcodeFieldConfig](https://github.com/ngocnicholas/airtable.net/wiki/BarcodeFieldConfig)
