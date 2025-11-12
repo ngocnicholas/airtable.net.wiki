@@ -5,9 +5,9 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class MultipleCollaboratorFieldModel
+public class MultipleCollaboratorFieldModel : FieldModel
 
-The MultipleCollaboratorFieldModel type exposes the following members.
+The MultipleCollaboratorFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
