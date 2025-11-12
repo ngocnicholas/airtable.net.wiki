@@ -5,7 +5,7 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class AttachmentFieldModel 
+public class AttachmentFieldModel : FieldModel\<AttachmentModelOptions\>
 
 The AttachmentFieldModel  type exposes the following members.
 
