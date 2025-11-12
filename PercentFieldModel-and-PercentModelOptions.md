@@ -4,17 +4,17 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class PercentFieldModel 
+public class PercentFieldModel : FieldModel\<PercentModelOptions\> 
 
-The PercentFieldModel types expose the following members.
+The PercentFieldModel types expose the following members:
 
 ## Constructors
 Default constructor
 
 ## Syntax
-public class PercentModelOptions 
+public class PercentModelOptions : [PrecisionModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions)
 
-The PercentModelOptions types expose the following members.
+The PercentModelOptions types expose the following members:
 
 ## Constructors
 Default constructor
