@@ -18,8 +18,8 @@ Default constructor
 | --- | --- |
 | Id | string |
 | PrimaryFieldId | string - The first column in the table and every view |
-| DateDependencySettings | The date dependency settings for the table, if they exist. |
+| [DateDependencySettings](https://github.com/ngocnicholas/airtable.net/wiki/DateDependencySettings) | The date dependency settings for the table, if they exist. |
 | Name | string |
 | Description | optional\<string\> |
-| Fields | array of FieldModel objects |
-| Views | array of ViewModel objects |
+| Fields | array of [FieldModel](https://github.com/ngocnicholas/airtable.net/wiki/FieldModel) objects |
+| Views | array of [ViewModel](https://github.com/ngocnicholas/airtable.net/wiki/ViewModel) objects |
