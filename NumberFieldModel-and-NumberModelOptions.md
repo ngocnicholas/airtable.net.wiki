@@ -5,17 +5,17 @@
 **Assembly:** AirtableApiClient.dll
 
 ## Syntax
-public class NumberFieldModel
+public class NumberFieldModel : FieldModel\<NumberModelOptions\> 
 
-The NumberFieldModel type exposes the following members.
+The NumberFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
 
 ## Syntax
-public class NumberModelOptions
+public class NumberModelOptions : [PrecisionModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/PrecisionModelOptions-and-PrecisionConfigOptions)
 
-The NumberModelOptions type exposes the following members.
+The NumberModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
