@@ -7,7 +7,7 @@
 ## Syntax
 public class DateTimeModelOptions
 
-public class DateTimeConfigOptions
+public class DateTimeConfigOptions : DateTimeModelOptions
 
 The DateTimeModelOptions and DateTimeConfigOptions types expose the following members.
 
