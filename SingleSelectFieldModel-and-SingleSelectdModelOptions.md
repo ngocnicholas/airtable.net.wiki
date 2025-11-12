@@ -7,15 +7,15 @@
 ## Syntax
 public class SingleSelectFieldModel : FieldModel\<SingleSelectdModelOptions\>
 
-The SingleSelectFieldModel type exposes the following members.
+The SingleSelectFieldModel type exposes the following members:
 
 ## Constructors
 Default constructor
 
 ## Syntax
-public class SingleSelectdModelOptions : ChoiceModelOptions
+public class SingleSelectdModelOptions : [ChoiceModelOptions](https://github.com/ngocnicholas/airtable.net/wiki/ChoiceModelOptions-and-ChoiceConfigOptions)
 
-The SingleSelectdModelOptions type exposes the following members.
+The SingleSelectdModelOptions type exposes the following members:
 
 ## Constructors
 Default constructor
